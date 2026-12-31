@@ -1,6 +1,6 @@
 {
-"name": "Mijn Dagboek",
-"short_name": "Dagboek",
+"name": "YljApp",
+"short_name": "YljApp",
 "start_url": "./index.html",
 "display": "standalone",
 "background_color": "#FFF1EB",
