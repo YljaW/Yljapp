@@ -369,9 +369,9 @@
                 </div>
             </div>
 
-            <!-- Subtle local preview notice for mobile -->
-            <p class="text-center text-[11px] text-slate-400 pt-1">
-                <span id="sync-status-label">Beveiligd & gekoppeld aan jouw Google Sheet</span>
+            <!-- Subtle local preview notice for mobile (alleen zichtbaar zonder verbinding) -->
+            <p id="sync-status-wrap" class="hidden text-center text-[11px] text-amber-600 font-medium pt-1">
+                <span id="sync-status-label"></span>
             </p>
         </section>
 
@@ -730,126 +730,134 @@
             home: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>`,
             messageCircle: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>`,
             coffee: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" x2="6" y1="2" y2="4"></line><line x1="10" x2="10" y1="2" y2="4"></line><line x1="14" x2="14" y1="2" y2="4"></line></svg>`,
-            palette: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>`
+            palette: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>`,
+            book: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>`,
+            dumbbell: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11"></path><path d="m21 21-1-1"></path><path d="m3 3 1 1"></path><path d="m18 22 4-4"></path><path d="m2 6 4-4"></path><path d="m3 10 7-7"></path><path d="m14 21 7-7"></path></svg>`,
+            bike: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"></circle><circle cx="5.5" cy="17.5" r="3.5"></circle><circle cx="15" cy="5" r="1"></circle><path d="M12 17.5V14l-3-3 4-3 2 3h2"></path></svg>`,
+            music: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>`,
+            moon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`,
+            phone: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`,
+            pen: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>`,
+            sprout: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"></path><path d="M10 20c5.5-2.5.8-6.4 3-10"></path><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path></svg>`,
+            film: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg>`
         };
 
-        // ---------- OPTIONS CONFIG ----------
+        // Kiest automatisch een passend icoontje op basis van de naam van de activiteit
+        function guessActivityIcon(label, fallbackIcon = 'sparkles') {
+            const lower = (label || '').toLowerCase();
+            if (/wandel|loop|ren|jog|stappen/.test(lower)) return 'footprints';
+            if (/fiets|wielren|mountainbike/.test(lower)) return 'bike';
+            if (/sport|fitness|gym|train|kracht|zwem|yoga|pilates/.test(lower)) return 'dumbbell';
+            if (/lees|boek|studie|studeer|leren|cursus/.test(lower)) return 'book';
+            if (/muziek|gitaar|piano|luister|podcast|zing/.test(lower)) return 'music';
+            if (/slaap|dutje|rust|bed|medit|adem/.test(lower)) return 'moon';
+            if (/koffie|thee|pauze|drink/.test(lower)) return 'coffee';
+            if (/eet|eten|kook|koken|bakken|lunch|diner|ontbijt|gezond/.test(lower)) return 'utensils';
+            if (/bel|bellen|telefoon/.test(lower)) return 'phone';
+            if (/vriend|famil|sociaal|afspr|praat|gesprek|koffiedate|samen/.test(lower)) return 'users';
+            if (/schrijf|dagboek|notit|teken|schilder|hobby|creatief|knutsel|brei|haak/.test(lower)) return 'palette';
+            if (/tuin|plant|buiten|natuur|bos|strand/.test(lower)) return 'sprout';
+            if (/film|serie|tv|bioscoop|netflix|kijk/.test(lower)) return 'film';
+            if (/opruim|schoon|was|huis|boodschap/.test(lower)) return 'home';
+            if (/werk|mail|project|kantoor|vergader/.test(lower)) return 'briefcase';
+            return fallbackIcon;
+        }
+
+        // ---------- DATA & STATE ----------
+        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwbwujFM5LSYyPXWukYnqP5VhMIKdqi3c38JSSwjqOPjOv17Fi7gqlm2FLiVaYpjJ47og/exec';
+        const STORAGE_KEY = 'yljapp_entries_v1';
+        const ACTIVITIES_STORAGE_KEY = 'yljapp_activities_v1';
+        const WEIGHTS_STORAGE_KEY = 'yljapp_weights_v1';
+        const CACHE_CLEANUP_KEY = 'yljapp_dummy_cleaned_v1';
+
         const EMOTIONS = [
-            { id: 'blij', label: 'Heel blij', icon: 'faceGreat', color: '#10B981', bg: 'bg-emerald-50', text: 'text-emerald-600', ring: 'ring-emerald-400', border: 'border-emerald-300' },
-            { id: 'rustig', label: 'Goed / Rustig', icon: 'faceGood', color: '#0EA5E9', bg: 'bg-sky-50', text: 'text-sky-600', ring: 'ring-sky-400', border: 'border-sky-300' },
-            { id: 'neutraal', label: 'Neutraal', icon: 'faceNeutral', color: '#64748B', bg: 'bg-slate-100', text: 'text-slate-600', ring: 'ring-slate-400', border: 'border-slate-300' },
-            { id: 'moe', label: 'Moe', icon: 'faceTired', color: '#F97316', bg: 'bg-orange-50', text: 'text-orange-600', ring: 'ring-orange-400', border: 'border-orange-300' },
-            { id: 'gespannen', label: 'Gespannen', icon: 'faceStressed', color: '#8B5CF6', bg: 'bg-purple-50', text: 'text-purple-600', ring: 'ring-purple-400', border: 'border-purple-300' }
+            { id: 'blij', label: 'Blij / Dankbaar', icon: 'faceGreat', color: '#F59E0B', bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-300', ring: 'ring-amber-400/30' },
+            { id: 'rustig', label: 'Rustig / Tevreden', icon: 'faceGood', color: '#10B981', bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-300', ring: 'ring-emerald-400/30' },
+            { id: 'neutraal', label: 'Neutraal / Gewoon', icon: 'faceNeutral', color: '#0EA5E9', bg: 'bg-sky-50', text: 'text-sky-600', border: 'border-sky-300', ring: 'ring-sky-400/30' },
+            { id: 'moe', label: 'Moe / Leeg', icon: 'faceTired', color: '#8B5CF6', bg: 'bg-violet-50', text: 'text-violet-600', border: 'border-violet-300', ring: 'ring-violet-400/30' },
+            { id: 'gespannen', label: 'Gespannen / Overprikkeld', icon: 'faceStressed', color: '#F43F5E', bg: 'bg-rose-50', text: 'text-rose-600', border: 'border-rose-300', ring: 'ring-rose-400/30' }
         ];
 
         const VALUES = [
-            { id: 'zelfzorg', label: 'Zelfzorg', icon: 'shield', color: '#10B981', bg: 'bg-emerald-50', text: 'text-emerald-600' },
-            { id: 'verbinding', label: 'Verbinding', icon: 'users', color: '#EC4899', bg: 'bg-pink-50', text: 'text-pink-600' },
-            { id: 'bijdrage', label: 'Bijdrage / Werk', icon: 'briefcase', color: '#2563EB', bg: 'bg-blue-50', text: 'text-blue-600' },
-            { id: 'groei', label: 'Groei', icon: 'trendingUp', color: '#8B5CF6', bg: 'bg-purple-50', text: 'text-purple-600' },
-            { id: 'plezier', label: 'Plezier / Rust', icon: 'sparkles', color: '#F97316', bg: 'bg-orange-50', text: 'text-orange-600' }
+            { id: 'zelfzorg', label: 'Zelfzorg', icon: 'shield', color: '#10B981', bg: 'bg-emerald-50', text: 'text-emerald-700' },
+            { id: 'verbinding', label: 'Verbinding', icon: 'users', color: '#EC4899', bg: 'bg-pink-50', text: 'text-pink-700' },
+            { id: 'bijdrage', label: 'Bijdrage / Werk', icon: 'briefcase', color: '#2563EB', bg: 'bg-blue-50', text: 'text-blue-700' },
+            { id: 'groei', label: 'Groei', icon: 'trendingUp', color: '#8B5CF6', bg: 'bg-violet-50', text: 'text-violet-700' },
+            { id: 'plezier', label: 'Plezier / Rust', icon: 'sparkles', color: '#F97316', bg: 'bg-orange-50', text: 'text-orange-700' }
         ];
 
-        // Activities automatically map to one or more ACT values behind the scenes
         const ACTIVITIES = [
-            { id: 'wandelen', label: 'Wandelen / Bewegen', icon: 'footprints', values: ['zelfzorg'] },
-            { id: 'koken', label: 'Gezond eten / Koken', icon: 'utensils', values: ['zelfzorg'] },
-            { id: 'opruimen', label: 'Opruimen / Huis', icon: 'home', values: ['bijdrage'] },
-            { id: 'sociaal', label: 'Vrienden / Familie', icon: 'messageCircle', values: ['verbinding'] },
-            { id: 'rustmoment', label: 'Rustmoment', icon: 'coffee', values: ['plezier', 'zelfzorg'] },
-            { id: 'creatief', label: 'Creatief / Hobby', icon: 'palette', values: ['plezier'] }
+            { id: 'wandelen', label: 'Wandelen', icon: 'footprints', values: ['zelfzorg', 'plezier'] },
+            { id: 'sporten', label: 'Sporten', icon: 'dumbbell', values: ['zelfzorg', 'groei'] },
+            { id: 'lezen', label: 'Lezen', icon: 'book', values: ['plezier', 'groei'] },
+            { id: 'vrienden', label: 'Vrienden / Familie', icon: 'users', values: ['verbinding'] },
+            { id: 'rust', label: 'Rustmoment', icon: 'moon', values: ['zelfzorg', 'plezier'] },
+            { id: 'werk', label: 'Werk / Studie', icon: 'briefcase', values: ['bijdrage', 'groei'] },
+            { id: 'koken', label: 'Koken / Eten', icon: 'utensils', values: ['zelfzorg'] },
+            { id: 'creatief', label: 'Creatief bezig', icon: 'palette', values: ['plezier', 'groei'] }
         ];
 
-        // ---------- ACT & SCHEMATHERAPIE INSIGHTS ----------
         const INSIGHTS_BY_EMOTION = {
             blij: [
-                "Wat fijn dat je vandaag ruimte voor blijdschap of energie hebt gevoeld. Sta er even bewust bij stil: vanuit de schematherapie voedt dit je gezonde, vitale kant.",
-                "Mooi om te merken wat je vandaag energie gaf. Probeer dit gevoel even vast te houden zonder dat je meteen door hoeft naar het volgende."
+                'Wat fijn dat je dit lichtpuntje hebt opgemerkt. Je hoeft het niet vast te houden om het waardevol te laten zijn.',
+                'Een mooie dag mag er precies zo zijn als hij is — zonder dat je hem hoeft te verklaren.'
             ],
             rustig: [
-                "Rust en tevredenheid zijn waardevolle signalen dat je genoeg in het moment bent geweest. In ACT noemen we dat ankeren in het hier en nu.",
-                "Een rustige dag is vaak stiekem heel waardevol. Goed dat je dit moment van balans hebt opgemerkt."
+                'Rust is geen stilstand; het is de ruimte waarin je weer kunt ademen.',
+                'Fijn dat er vandaag wat meer kalmte was. Neem dat rustige tempo gerust mee.'
             ],
             neutraal: [
-                "Niet elke dag hoeft groots of uitgesproken te zijn. Een gewone, rustige dag gewoon laten zijn zoals hij is — dat is een fijne vorm van acceptatie.",
-                "Goed dat je ook op een neutrale dag even incheckt bij jezelf. Dat bouwt een sterke, milde gewoonte op."
+                'Een gewone dag is ook een geslaagde dag. Niet alles hoeft groots of bijzonder te zijn.',
+                'Even inchecken op een neutrale dag helpt je om ook de subtiele signalen te blijven horen.'
             ],
             moe: [
-                "Je mag moe zijn. In plaats van tegen de vermoeidheid te vechten, geeft mild erkennen (ACT-acceptatie) vaak juist iets meer lucht. Wat heb je nu nodig om op te laden?",
-                "Een lege batterij is geen falen, maar een eerlijk signaal van je lijf. Geef jezelf vandaag toestemming om het tempo bewust laag te houden."
+                'Vermoeidheid is een signaal, geen falen. Je hoeft vandaag niet alles op te lossen.',
+                'Zelfs een kleine stap — of juist even niets — is genoeg voor vandaag.'
             ],
             gespannen: [
-                "Spanning hoort er soms bij — het betekent vaak dat iets belangrijk voor je is of dat je veel ballen hooghoudt. Probeer je gedachten even voorbij te laten drijven als wolkjes.",
-                "Merk je dat de kritische stem of onrust luid was vandaag? Je hebt hem gezien, en dat alleen al is een krachtige stap richting rust en regie."
+                'Er zat spanning in je dag. Je mag die spanning erkennen zonder er meteen tegen te vechten.',
+                'Even vertragen en je schouders laten zakken is al een vorm van zorg.'
             ]
         };
 
         const VALUE_ADDONS = {
-            zelfzorg: "Je koos vandaag bewust voor zelfzorg — een mooi cadeau aan jezelf.",
-            verbinding: "Mooi dat je aandacht had voor verbinding; relaties zijn een krachtige waarde.",
-            bijdrage: "Fijn dat je op jouw manier iets hebt kunnen bijdragen vandaag.",
-            groei: "Elke kleine stap in groei telt, ook als het niet perfect ging.",
-            plezier: "Heel goed dat je ruimte maakte voor plezier of rust; dat houdt je in balans."
+            zelfzorg: 'Je gaf aandacht aan zelfzorg.',
+            verbinding: 'Je zocht verbinding met anderen.',
+            bijdrage: 'Je leverde een bijdrage op jouw manier.',
+            groei: 'Je liet ruimte voor groei.',
+            plezier: 'Je maakte plek voor plezier of ontspanning.'
         };
 
         const INSPIRING_QUOTES = [
-            "“Je hoeft niet de hele trap te zien om de eerste stap te zetten.”",
-            "“Zachtheid voor jezelf is geen zwakte, maar de basis om te kunnen groeien.”",
-            "“Gedachten zijn als het weer: ze komen en gaan, jij bent de lucht waar ze doorheen drijven.”",
-            "“Kleine, bewuste stappen in de richting van wat jij belangrijk vindt, maken op de lange termijn het grootste verschil.”",
-            "“Je bent niet je emoties; je bent degene die ze opmerkt en er mild ruimte voor maakt.”",
-            "“Ook een dag waarop je alleen maar voor jezelf hebt gezorgd, is een waardevolle dag.”",
-            "“Progressie gaat niet over perfectie, maar over steeds weer met vriendelijkheid opnieuw beginnen.”",
-            "“Wat je vandaag aandacht geeft, krijgt ruimte om te bloeien.”"
+            '“Wees net zo mild voor jezelf als voor iemand van wie je houdt.”',
+            '“Kleine stappen in de richting van wat je belangrijk vindt, tellen altijd.”',
+            '“Je hoeft niet eerst alles opgelost te hebben om een goed moment te mogen ervaren.”',
+            '“Aandacht geven aan wat er is, is al een vorm van moed.”'
         ];
 
-        // ---------- STATE ----------
-        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwbwujFM5LSYyPXWukYnqP5VhMIKdqi3c38JSSwjqOPjOv17Fi7gqlm2FLiVaYpjJ47og/exec';
-        const STORAGE_KEY = 'mijn_dagboek_entries_v1';
-        const ACTIVITIES_STORAGE_KEY = 'mijn_dagboek_activities_v1';
-        const WEIGHTS_STORAGE_KEY = 'yljapp_weights_v1';
-        let selectedEmotions = new Set();
-        let selectedActivities = new Set();
-        let currentStep = 1;
-        let currentStatsTab = 'values';
-        let currentPeriod = 'week';
-        let activeDateStr = null;
+        const WEIGHT_FEEDBACK_MESSAGES = [
+            'Een getal op de weegschaal is maar één momentopname — het zegt niets over jouw waarde.',
+            'Mooi dat je rustig blijft kijken zonder oordeel. Eén week zegt minder dan het grotere geheel.',
+            'Gewoon noteren, ademhalen en weer verder met de rest van je dag.'
+        ];
+
         let entries = [];
         let activitiesList = [];
         let weights = [];
-
-        const WEIGHT_FEEDBACK_MESSAGES = [
-            'Elke stap telt, en een getal zegt niet alles over hoe goed je voor jezelf zorgt.',
-            'Goed dat je even hebt stilgestaan bij jezelf, helemaal mild en zonder oordeel.',
-            'Je bent meer dan een cijfer op de weegschaal — blijf zacht voor jezelf.',
-            'Consistentie en mildheid brengen je veel verder dan strengheid.'
-        ];
+        let selectedEmotions = new Set();
+        let selectedActivities = new Set();
+        let currentStep = 1;
+        let currentPeriod = 'week';
+        let currentStatsTab = 'values';
+        let activeDateStr = null;
 
         function getDateStr(offsetDays = 0) {
             const d = new Date();
-            d.setHours(12, 0, 0, 0);
             d.setDate(d.getDate() + offsetDays);
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }
-
-        // Laad opgeslagen check-ins (zonder dummy data)
-        function loadEntries() {
-            try {
-                // Eenmalig oude voorbeeld-data uit het geheugen halen
-                if (!localStorage.getItem('yljapp_cleaned_v1')) {
-                    localStorage.removeItem(STORAGE_KEY);
-                    localStorage.setItem('yljapp_cleaned_v1', '1');
-                }
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    entries = JSON.parse(raw);
-                    return;
-                }
-            } catch (e) {
-                console.warn('Kon localStorage niet lezen:', e);
-            }
-
-            entries = [];
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
         }
 
         function formatDutchDate(dateStr) {
@@ -858,14 +866,89 @@
         }
 
         function capitalize(str) {
+            if (!str) return '';
             return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        function loadEntries() {
+            try {
+                if (!localStorage.getItem(CACHE_CLEANUP_KEY)) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    localStorage.setItem(CACHE_CLEANUP_KEY, '1');
+                }
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        entries = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Kon dagboekgegevens niet lezen:', e);
+            }
+            entries = [];
         }
 
         function saveEntriesToStorage() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
             } catch (e) {
-                console.warn('Kon niet opslaan in localStorage:', e);
+                console.warn('Kon dagboekgegevens niet opslaan:', e);
+            }
+        }
+
+        function setSyncStatus(text, isOffline = false) {
+            const wrap = document.getElementById('sync-status-wrap');
+            const el = document.getElementById('sync-status-label');
+            if (!wrap || !el) return;
+            if (isOffline && text) {
+                el.textContent = text;
+                wrap.classList.remove('hidden');
+            } else {
+                el.textContent = '';
+                wrap.classList.add('hidden');
+            }
+        }
+
+        async function syncToGoogleSheet(payload) {
+            if (!GOOGLE_SHEET_URL) return;
+            try {
+                await fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                setSyncStatus('', false);
+            } catch (e) {
+                console.warn('Cloudsync mislukt (lokaal wel opgeslagen):', e);
+                setSyncStatus('Geen verbinding — lokaal opgeslagen', true);
+            }
+        }
+
+        async function loadFromGoogleSheet() {
+            if (!GOOGLE_SHEET_URL) return;
+            try {
+                const res = await fetch(GOOGLE_SHEET_URL);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (Array.isArray(data.entries) && data.entries.length > 0) {
+                    entries = data.entries.sort((a, b) => b.date.localeCompare(a.date));
+                    saveEntriesToStorage();
+                }
+                if (Array.isArray(data.weights)) {
+                    weights = data.weights.sort((a, b) => a.date.localeCompare(b.date));
+                    saveWeightsToStorage();
+                }
+                hydrateTodayForm(activeDateStr);
+                updateWeightReminder();
+                if (!document.getElementById('view-overzicht').classList.contains('hidden')) renderOverzicht();
+                if (!document.getElementById('view-gewicht').classList.contains('hidden')) renderGewicht();
+                setSyncStatus('', false);
+            } catch (e) {
+                console.warn('Kon Google Sheet nog niet ophalen:', e);
+                setSyncStatus('Geen verbinding — lokaal opgeslagen', true);
             }
         }
 
@@ -968,51 +1051,125 @@
             card.classList.toggle('hidden', !show);
         }
 
-        function setSyncStatus(text) {
-            const el = document.getElementById('sync-status-label');
-            if (el) el.textContent = text;
-        }
-
-        async function syncToGoogleSheet(payload) {
-            if (!GOOGLE_SHEET_URL) return;
-            try {
-                setSyncStatus('Opslaan in Google Sheet...');
-                await fetch(GOOGLE_SHEET_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
-                });
-                setSyncStatus('Bijgewerkt in jouw Google Sheet');
-            } catch (e) {
-                console.warn('Cloudsync mislukt (lokaal wel opgeslagen):', e);
-                setSyncStatus('Lokaal opgeslagen (geen verbinding)');
+        function renderGewicht() {
+            const dateInput = document.getElementById('weight-date-input');
+            if (dateInput && !dateInput.value) {
+                dateInput.value = getDateStr(0);
             }
-        }
 
-        async function loadFromGoogleSheet() {
-            if (!GOOGLE_SHEET_URL) return;
-            try {
-                setSyncStatus('Synchroniseren met Google Sheet...');
-                const res = await fetch(GOOGLE_SHEET_URL);
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const data = await res.json();
-                if (Array.isArray(data.entries) && data.entries.length > 0) {
-                    entries = data.entries.sort((a, b) => b.date.localeCompare(a.date));
-                    saveEntriesToStorage();
+            const sorted = [...weights].sort((a, b) => a.date.localeCompare(b.date));
+            const latestEl = document.getElementById('weight-latest-stat');
+            const diffEl = document.getElementById('weight-diff-stat');
+            const countEl = document.getElementById('weight-chart-count');
+            const listLabelEl = document.getElementById('weight-list-label');
+            const chartContainer = document.getElementById('weight-chart-container');
+            const historyList = document.getElementById('weight-history-list');
+
+            if (countEl) countEl.textContent = `${sorted.length} ${sorted.length === 1 ? 'meting' : 'metingen'}`;
+            if (listLabelEl) listLabelEl.textContent = `${sorted.length} bewaard`;
+
+            if (sorted.length === 0) {
+                if (latestEl) latestEl.textContent = '—';
+                if (diffEl) diffEl.textContent = '—';
+                if (chartContainer) {
+                    chartContainer.innerHTML = `<p class="text-xs text-slate-400">Nog geen metingen om een lijn van te tekenen.</p>`;
                 }
-                if (Array.isArray(data.weights)) {
-                    weights = data.weights.sort((a, b) => a.date.localeCompare(b.date));
-                    saveWeightsToStorage();
+                if (historyList) {
+                    historyList.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center border border-slate-100 shadow-card"><p class="text-xs text-slate-500">Vul hierboven je eerste gewicht in — elke zaterdag (en 1 januari) herinneren we je mild.</p></div>`;
                 }
-                hydrateTodayForm(activeDateStr);
-                updateWeightReminder();
-                if (!document.getElementById('view-overzicht').classList.contains('hidden')) renderOverzicht();
-                if (!document.getElementById('view-gewicht').classList.contains('hidden')) renderGewicht();
-                setSyncStatus('Gesynchroniseerd met jouw Google Sheet');
-            } catch (e) {
-                console.warn('Kon Google Sheet nog niet ophalen:', e);
-                setSyncStatus('Lokaal opgeslagen (geen verbinding)');
+                return;
+            }
+
+            const latest = sorted[sorted.length - 1];
+            if (latestEl) latestEl.textContent = `${latest.weight.toFixed(1)} kg`;
+
+            if (diffEl) {
+                if (sorted.length >= 2) {
+                    const prev = sorted[sorted.length - 2];
+                    const diff = latest.weight - prev.weight;
+                    const sign = diff > 0 ? '+' : '';
+                    diffEl.textContent = `${sign}${diff.toFixed(1)} kg`;
+                    diffEl.className = `text-2xl font-extrabold ${diff < 0 ? 'text-emerald-600' : diff > 0 ? 'text-amber-600' : 'text-navy-900'}`;
+                } else {
+                    diffEl.textContent = '—';
+                    diffEl.className = 'text-2xl font-extrabold text-navy-900';
+                }
+            }
+
+            // SVG lijngrafiek
+            if (chartContainer) {
+                const width = 560;
+                const height = 160;
+                const padX = 28;
+                const padY = 22;
+                const vals = sorted.map(w => w.weight);
+                const minV = Math.min(...vals);
+                const maxV = Math.max(...vals);
+                const range = Math.max(0.6, maxV - minV);
+
+                const points = sorted.map((w, i) => {
+                    const x = sorted.length === 1
+                        ? width / 2
+                        : padX + (i / (sorted.length - 1)) * (width - padX * 2);
+                    const y = height - padY - ((w.weight - minV) / range) * (height - padY * 2);
+                    return { x, y, w };
+                });
+
+                const polylinePts = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+                const dots = points.map(p => `
+                    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5" />
+                `).join('');
+
+                chartContainer.innerHTML = `
+                    <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
+                        <defs>
+                            <linearGradient id="weightLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#FB923C" />
+                                <stop offset="100%" stop-color="#F43F5E" />
+                            </linearGradient>
+                        </defs>
+                        <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="#E2E8F0" stroke-width="1.5" />
+                        ${sorted.length > 1 ? `<polyline fill="none" stroke="url(#weightLineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />` : ''}
+                        ${dots}
+                    </svg>
+                `;
+            }
+
+            // Historie (nieuwste eerst)
+            if (historyList) {
+                const desc = [...sorted].reverse();
+                historyList.innerHTML = desc.map((item, idx) => {
+                    const prev = desc[idx + 1];
+                    let diffHtml = '';
+                    if (prev) {
+                        const d = item.weight - prev.weight;
+                        const sign = d > 0 ? '+' : '';
+                        const cls = d < 0 ? 'text-emerald-600 bg-emerald-50' : d > 0 ? 'text-amber-700 bg-amber-50' : 'text-slate-500 bg-slate-100';
+                        diffHtml = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${cls}">${sign}${d.toFixed(1)} kg</span>`;
+                    }
+                    return `
+                        <div class="bg-white rounded-2xl px-4 py-3 shadow-card border border-white flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-bold text-navy-900">${item.weight.toFixed(1)} kg</p>
+                                <p class="text-[11px] text-slate-400 capitalize">${formatDutchDate(item.date)}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${diffHtml}
+                                <button
+                                    type="button"
+                                    onclick="deleteWeightEntry('${item.date}')"
+                                    aria-label="Verwijder meting"
+                                    class="w-7 h-7 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center transition-all cursor-pointer"
+                                >
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             }
         }
 
@@ -1123,15 +1280,6 @@
             renderSelectedEmotionsPreview();
         }
 
-        function selectEmotion(id) {
-            selectedEmotions = new Set([id]);
-            renderEmotions();
-            renderSelectedEmotionsPreview();
-            setTimeout(() => {
-                goToStep(2);
-            }, 180);
-        }
-
         function toggleGratitudeSuggestions() {
             const el = document.getElementById('gratitude-suggestions');
             if (el) el.classList.toggle('hidden');
@@ -1231,7 +1379,7 @@
             activitiesList.push({
                 id,
                 label,
-                icon: valueObj ? valueObj.icon : 'sparkles',
+                icon: guessActivityIcon(label, valueObj ? valueObj.icon : 'sparkles'),
                 values: [valId]
             });
 
