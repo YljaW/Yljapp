@@ -1,0 +1,15 @@
+{
+"name": "Mijn Dagboek",
+"short_name": "Dagboek",
+"start_url": "./index.html",
+"display": "standalone",
+"background_color": "#FFF1EB",
+"theme_color": "#F43F5E",
+"icons": [
+{
+"src": "https://cdn-icons-png.flaticon.com/512/2917/2917995.png",
+"sizes": "512x512",
+"type": "image/png"
+}
+]
+}
