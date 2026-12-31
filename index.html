@@ -583,12 +583,6 @@
                 </div>
             </div>
 
-            <!-- Inspirerende quote / mooie gedachte -->
-            <div class="w-full rounded-2xl bg-gradient-to-br from-orange-50 via-rose-50 to-sky-50 border border-white px-4 py-3.5 text-left space-y-1">
-                <p class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Gedachte om mee te nemen</p>
-                <p id="modal-quote" class="text-xs italic font-medium text-navy-800 leading-relaxed"></p>
-            </div>
-
             <div class="grid grid-cols-2 gap-3 pt-2">
                 <button
                     type="button"
@@ -875,8 +869,26 @@
             return `${y}-${m}-${day}`;
         }
 
+        function normalizeDateStr(value) {
+            if (!value) return '';
+            const raw = String(value).trim();
+            const match = raw.match(/^(\d{4}-\d{2}-\d{2})/);
+            if (match) return match[1];
+            const parsed = new Date(raw);
+            if (!isNaN(parsed.getTime())) {
+                const y = parsed.getFullYear();
+                const m = String(parsed.getMonth() + 1).padStart(2, '0');
+                const day = String(parsed.getDate()).padStart(2, '0');
+                return `${y}-${m}-${day}`;
+            }
+            return '';
+        }
+
         function formatDutchDate(dateStr) {
-            const d = new Date(dateStr + 'T12:00:00');
+            const norm = normalizeDateStr(dateStr);
+            if (!norm) return 'Onbekende datum';
+            const d = new Date(norm + 'T12:00:00');
+            if (isNaN(d.getTime())) return 'Onbekende datum';
             return d.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
         }
 
@@ -895,7 +907,9 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed)) {
-                        entries = parsed;
+                        entries = parsed
+                            .map(e => ({ ...e, date: normalizeDateStr(e && e.date) }))
+                            .filter(e => Boolean(e.date));
                         return;
                     }
                 }
@@ -949,11 +963,17 @@
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
                 if (Array.isArray(data.entries) && data.entries.length > 0) {
-                    entries = data.entries.sort((a, b) => b.date.localeCompare(a.date));
+                    entries = data.entries
+                        .map(e => ({ ...e, date: normalizeDateStr(e && e.date) }))
+                        .filter(e => Boolean(e.date))
+                        .sort((a, b) => b.date.localeCompare(a.date));
                     saveEntriesToStorage();
                 }
                 if (Array.isArray(data.weights)) {
-                    weights = data.weights.sort((a, b) => a.date.localeCompare(b.date));
+                    weights = data.weights
+                        .map(w => ({ ...w, date: normalizeDateStr(w && w.date) }))
+                        .filter(w => Boolean(w.date) && !isNaN(parseFloat(w.weight)))
+                        .sort((a, b) => a.date.localeCompare(b.date));
                     saveWeightsToStorage();
                 }
                 hydrateTodayForm(activeDateStr);
