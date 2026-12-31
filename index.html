@@ -423,6 +423,110 @@
             </div>
         </section>
 
+        <!-- ============================================== -->
+        <!-- VIEW 3: GEWICHT (Wekelijkse tracker)           -->
+        <!-- ============================================== -->
+        <section id="view-gewicht" class="hidden view-section space-y-5">
+            <div class="flex items-end justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-brand-blue mb-1">Wekelijkse check-in</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Gewicht</h2>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white shadow-card border border-white text-slate-500">
+                    Elke zaterdag
+                </span>
+            </div>
+
+            <!-- Invoerkaart voor wekelijks gewicht -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-bold text-navy-900" id="weight-form-title">Gewicht invullen</h3>
+                        <p class="text-xs text-slate-500 mt-0.5" id="weight-form-subtitle">Geen streefgewicht — alleen rustig bijhouden</p>
+                    </div>
+                    <span class="w-10 h-10 rounded-2xl bg-sky-50 text-brand-sky flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3a9 9 0 1 0 9 9"></path>
+                            <path d="M12 7v5l3 3"></path>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="weight-date-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Datum</label>
+                        <input
+                            type="date"
+                            id="weight-date-input"
+                            class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-sky/25 focus:border-brand-sky transition-all"
+                        >
+                    </div>
+                    <div>
+                        <label for="weight-value-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Gewicht (kg)</label>
+                        <input
+                            type="number"
+                            step="0.1"
+                            inputmode="decimal"
+                            id="weight-value-input"
+                            placeholder="Bijv. 78.5"
+                            class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm font-semibold text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-sky/25 focus:border-brand-sky transition-all"
+                        >
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    onclick="saveWeightEntry()"
+                    class="btn-sunrise w-full py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn cursor-pointer flex items-center justify-center gap-2"
+                >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>Opslaan</span>
+                </button>
+
+                <!-- Milde feedback melding na opslaan -->
+                <div id="weight-feedback-box" class="hidden rounded-2xl bg-gradient-to-br from-orange-50 via-rose-50 to-sky-50 border border-white px-4 py-3.5 space-y-1">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Milde gedachte</p>
+                    <p id="weight-feedback-text" class="text-xs font-medium text-navy-800 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Korte samenvatting: laatste meting & verschil -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white rounded-3xl p-4 shadow-card border border-white">
+                    <p class="text-[11px] font-semibold text-slate-400 mb-1">Laatste meting</p>
+                    <p class="text-2xl font-extrabold text-navy-900" id="weight-latest-stat">—</p>
+                </div>
+                <div class="bg-white rounded-3xl p-4 shadow-card border border-white">
+                    <p class="text-[11px] font-semibold text-slate-400 mb-1">T.o.v. vorige keer</p>
+                    <p class="text-2xl font-extrabold text-navy-900" id="weight-diff-stat">—</p>
+                </div>
+            </div>
+
+            <!-- Grafiek -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-base font-bold text-navy-900">Verloop</h3>
+                    <span class="text-xs font-medium text-slate-400" id="weight-chart-count">0 metingen</span>
+                </div>
+                <div id="weight-chart-container" class="w-full h-44 flex items-center justify-center">
+                    <!-- Populated dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Lijst van weegmomenten -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-base font-bold text-navy-900">Eerdere metingen</h3>
+                    <span class="text-xs font-semibold text-slate-400" id="weight-list-label">0 bewaard</span>
+                </div>
+                <div id="weight-history-list" class="space-y-2.5">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- ============================================== -->
@@ -545,9 +649,9 @@
     <!-- BOTTOM NAVIGATION BAR (FIXED, NATIVE FEEL)     -->
     <!-- ============================================== -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-100 shadow-nav nav-safe">
-        <div class="max-w-md mx-auto flex items-center justify-around px-6 py-2.5">
+        <div class="max-w-md mx-auto flex items-center justify-around px-4 py-2.5">
             
-            <button id="nav-btn-vandaag" onclick="switchView('vandaag')" class="flex flex-col items-center gap-1 px-5 py-1.5 rounded-2xl text-brand-blue bg-blue-50/80 transition-all cursor-pointer">
+            <button id="nav-btn-vandaag" onclick="switchView('vandaag')" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-brand-rose bg-rose-50/90 transition-all cursor-pointer">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 20h9"></path>
                     <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
@@ -555,7 +659,7 @@
                 <span class="text-[11px] font-bold">Vandaag</span>
             </button>
 
-            <button id="nav-btn-overzicht" onclick="switchView('overzicht')" class="flex flex-col items-center gap-1 px-5 py-1.5 rounded-2xl text-slate-400 hover:text-navy-800 transition-all cursor-pointer">
+            <button id="nav-btn-overzicht" onclick="switchView('overzicht')" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 hover:text-navy-800 transition-all cursor-pointer">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 3v18h18"></path>
                     <path d="M18 17V9"></path>
@@ -563,6 +667,14 @@
                     <path d="M8 17v-3"></path>
                 </svg>
                 <span class="text-[11px] font-bold">Overzicht</span>
+            </button>
+
+            <button id="nav-btn-gewicht" onclick="switchView('gewicht')" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 hover:text-navy-800 transition-all cursor-pointer">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 17l6-6 4 4 8-8"></path>
+                    <path d="M14 7h7v7"></path>
+                </svg>
+                <span class="text-[11px] font-bold">Gewicht</span>
             </button>
 
         </div>
@@ -671,6 +783,7 @@
         // ---------- STATE ----------
         const STORAGE_KEY = 'mijn_dagboek_entries_v1';
         const ACTIVITIES_STORAGE_KEY = 'mijn_dagboek_activities_v1';
+        const WEIGHTS_STORAGE_KEY = 'yljapp_weights_v1';
         let selectedEmotions = new Set();
         let selectedActivities = new Set();
         let currentStep = 1;
@@ -678,7 +791,14 @@
         let currentPeriod = 'week';
         let activeDateStr = null;
         let entries = [];
+        let weights = [];
         let activitiesList = [...ACTIVITIES];
+        const WEIGHT_FEEDBACK_MESSAGES = [
+            "Mooi dat je even hebt ingecheckt. Een getal op de weegschaal zegt niet alles over hoe goed je voor jezelf zorgt.",
+            "Elke kleine stap telt. Blijf mild voor jezelf, ook als een week anders loopt dan gehoopt.",
+            "Gezond bezig zijn is geen sprint maar een zacht pad. Fijn dat je hier vandaag bewust bij stilstaat.",
+            "Schommelingen horen er helemaal bij — je lichaam is geen robot. Goed dat je dit met vriendelijkheid bijhoudt."
+        ];
         function getDateStr(offsetDays = 0) {
             const d = new Date();
             d.setDate(d.getDate() + offsetDays);
@@ -772,6 +892,182 @@
                 localStorage.setItem(ACTIVITIES_STORAGE_KEY, JSON.stringify(activitiesList));
             } catch (e) {
                 console.warn('Kon activiteiten niet opslaan:', e);
+            }
+        }
+
+        function loadWeights() {
+            try {
+                const raw = localStorage.getItem(WEIGHTS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        weights = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Kon gewichten niet lezen:', e);
+            }
+            weights = [];
+        }
+
+        function saveWeightsToStorage() {
+            try {
+                localStorage.setItem(WEIGHTS_STORAGE_KEY, JSON.stringify(weights));
+            } catch (e) {
+                console.warn('Kon gewichten niet opslaan:', e);
+            }
+        }
+
+        function isWeightCheckInDay(dateStr) {
+            const d = new Date(dateStr + 'T12:00:00');
+            const isSaturday = d.getDay() === 6;
+            const isJanFirst = d.getMonth() === 0 && d.getDate() === 1;
+            return isSaturday || isJanFirst;
+        }
+
+        function saveWeightEntry() {
+            const dateInput = document.getElementById('weight-date-input');
+            const valInput = document.getElementById('weight-value-input');
+            const dateStr = dateInput.value || getDateStr(0);
+            const rawVal = parseFloat(String(valInput.value).replace(',', '.'));
+            if (isNaN(rawVal) || rawVal <= 0) return;
+
+            const existingIdx = weights.findIndex(w => w.date === dateStr);
+            if (existingIdx >= 0) {
+                weights[existingIdx].weight = rawVal;
+            } else {
+                weights.push({ date: dateStr, weight: rawVal });
+            }
+            weights.sort((a, b) => a.date.localeCompare(b.date));
+            saveWeightsToStorage();
+
+            const fbBox = document.getElementById('weight-feedback-box');
+            const fbText = document.getElementById('weight-feedback-text');
+            if (fbBox && fbText) {
+                fbText.textContent = WEIGHT_FEEDBACK_MESSAGES[Math.floor(Math.random() * WEIGHT_FEEDBACK_MESSAGES.length)];
+                fbBox.classList.remove('hidden');
+            }
+            renderGewicht();
+        }
+
+        function deleteWeightEntry(dateStr) {
+            weights = weights.filter(w => w.date !== dateStr);
+            saveWeightsToStorage();
+            renderGewicht();
+        }
+
+        function renderGewicht() {
+            const dateInput = document.getElementById('weight-date-input');
+            if (dateInput && !dateInput.value) {
+                dateInput.value = getDateStr(0);
+            }
+
+            const sortedAsc = [...weights].sort((a, b) => a.date.localeCompare(b.date));
+            const sortedDesc = [...sortedAsc].reverse();
+
+            const latestEl = document.getElementById('weight-latest-stat');
+            const diffEl = document.getElementById('weight-diff-stat');
+            const chartCountEl = document.getElementById('weight-chart-count');
+            const listLabelEl = document.getElementById('weight-list-label');
+
+            if (sortedAsc.length > 0) {
+                const latest = sortedAsc[sortedAsc.length - 1];
+                latestEl.textContent = `${latest.weight.toFixed(1)} kg`;
+                if (sortedAsc.length > 1) {
+                    const prev = sortedAsc[sortedAsc.length - 2];
+                    const diff = latest.weight - prev.weight;
+                    const sign = diff > 0 ? '+' : '';
+                    diffEl.textContent = `${sign}${diff.toFixed(1)} kg`;
+                    diffEl.className = `text-2xl font-extrabold ${diff <= 0 ? 'text-emerald-600' : 'text-orange-500'}`;
+                } else {
+                    diffEl.textContent = 'Start';
+                    diffEl.className = 'text-2xl font-extrabold text-slate-400';
+                }
+            } else {
+                latestEl.textContent = '—';
+                diffEl.textContent = '—';
+                diffEl.className = 'text-2xl font-extrabold text-navy-900';
+            }
+
+            chartCountEl.textContent = `${sortedAsc.length} ${sortedAsc.length === 1 ? 'meting' : 'metingen'}`;
+            listLabelEl.textContent = `${sortedAsc.length} bewaard`;
+
+            // Render SVG line chart
+            const chartContainer = document.getElementById('weight-chart-container');
+            if (sortedAsc.length === 0) {
+                chartContainer.innerHTML = `<p class="text-xs text-slate-400 text-center px-4">Zodra je je eerste gewicht invult (bijv. op 1 januari), zie je hier vanzelf je verloop.</p>`;
+            } else if (sortedAsc.length === 1) {
+                const only = sortedAsc[0];
+                chartContainer.innerHTML = `
+                    <div class="text-center space-y-1">
+                        <span class="inline-flex w-4 h-4 rounded-full bg-brand-rose shadow-sm"></span>
+                        <p class="text-xs font-bold text-navy-900">${only.weight.toFixed(1)} kg</p>
+                        <p class="text-[11px] text-slate-400">Vul volgende week nog een meting in om een lijn te zien.</p>
+                    </div>
+                `;
+            } else {
+                const w = 320, h = 140, padX = 28, padY = 20;
+                const vals = sortedAsc.map(x => x.weight);
+                const minV = Math.min(...vals) - 0.5;
+                const maxV = Math.max(...vals) + 0.5;
+                const rangeV = Math.max(1, maxV - minV);
+
+                const points = sortedAsc.map((item, i) => {
+                    const x = padX + (i / (sortedAsc.length - 1)) * (w - padX * 2);
+                    const y = padY + (1 - (item.weight - minV) / rangeV) * (h - padY * 2);
+                    return { x, y, ...item };
+                });
+
+                const polyline = points.map(p => `${p.x},${p.y}`).join(' ');
+                const area = `${points[0].x},${h - padY} ${polyline} ${points[points.length - 1].x},${h - padY}`;
+
+                chartContainer.innerHTML = `
+                    <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
+                        <defs>
+                            <linearGradient id="wArea" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.22"/>
+                                <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="${area}" fill="url(#wArea)" />
+                        <polyline points="${polyline}" fill="none" stroke="#F43F5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                        ${points.map(p => `
+                            <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#FFFFFF" stroke="#F43F5E" stroke-width="2.5" />
+                            <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">${p.weight.toFixed(1)}</text>
+                        `).join('')}
+                    </svg>
+                `;
+            }
+
+            // Render history list
+            const listEl = document.getElementById('weight-history-list');
+            if (sortedDesc.length === 0) {
+                listEl.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-xs text-slate-500 border border-slate-100 shadow-card">Nog geen weegmomenten opgeslagen.</div>`;
+            } else {
+                listEl.innerHTML = sortedDesc.map((item, idx) => {
+                    const prev = sortedDesc[idx + 1];
+                    let diffBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Start</span>`;
+                    if (prev) {
+                        const diff = item.weight - prev.weight;
+                        const sign = diff > 0 ? '+' : '';
+                        diffBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${diff <= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-orange-50 text-orange-700'}">${sign}${diff.toFixed(1)} kg</span>`;
+                    }
+                    return `
+                        <div class="bg-white rounded-2xl px-4 py-3 shadow-card border border-slate-100/80 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-sm font-bold text-navy-900">${item.weight.toFixed(1)} kg</p>
+                                <p class="text-xs text-slate-400">${capitalize(formatDutchDate(item.date))}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${diffBadge}
+                                <button type="button" onclick="deleteWeightEntry('${item.date}')" aria-label="Verwijder meting" class="w-7 h-7 rounded-xl bg-slate-50 text-slate-400 hover:text-red-500 flex items-center justify-center transition-colors cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
             }
         }
 
@@ -1163,24 +1459,38 @@
         function switchView(viewName) {
             const viewVandaag = document.getElementById('view-vandaag');
             const viewOverzicht = document.getElementById('view-overzicht');
+            const viewGewicht = document.getElementById('view-gewicht');
             const btnVandaag = document.getElementById('nav-btn-vandaag');
             const btnOverzicht = document.getElementById('nav-btn-overzicht');
+            const btnGewicht = document.getElementById('nav-btn-gewicht');
+
+            const activeBtnClass = 'flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-brand-rose bg-rose-50/90 transition-all duration-300 cursor-pointer';
+            const inactiveBtnClass = 'flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 hover:text-navy-800 transition-all duration-300 cursor-pointer';
+
+            viewVandaag.classList.add('hidden');
+            viewOverzicht.classList.add('hidden');
+            if (viewGewicht) viewGewicht.classList.add('hidden');
+            btnVandaag.className = inactiveBtnClass;
+            btnOverzicht.className = inactiveBtnClass;
+            if (btnGewicht) btnGewicht.className = inactiveBtnClass;
 
             if (viewName === 'vandaag') {
                 viewVandaag.classList.remove('hidden', 'step-animate-in');
                 void viewVandaag.offsetWidth;
                 viewVandaag.classList.add('step-animate-in');
-                viewOverzicht.classList.add('hidden');
-                btnVandaag.className = 'flex flex-col items-center gap-1 px-5 py-1.5 rounded-2xl text-brand-rose bg-rose-50/90 transition-all duration-300 cursor-pointer';
-                btnOverzicht.className = 'flex flex-col items-center gap-1 px-5 py-1.5 rounded-2xl text-slate-400 hover:text-navy-800 transition-all duration-300 cursor-pointer';
-            } else {
-                viewVandaag.classList.add('hidden');
+                btnVandaag.className = activeBtnClass;
+            } else if (viewName === 'overzicht') {
                 viewOverzicht.classList.remove('hidden', 'step-animate-in');
                 void viewOverzicht.offsetWidth;
                 viewOverzicht.classList.add('step-animate-in');
-                btnOverzicht.className = 'flex flex-col items-center gap-1 px-5 py-1.5 rounded-2xl text-brand-rose bg-rose-50/90 transition-all duration-300 cursor-pointer';
-                btnVandaag.className = 'flex flex-col items-center gap-1 px-5 py-1.5 rounded-2xl text-slate-400 hover:text-navy-800 transition-all duration-300 cursor-pointer';
+                btnOverzicht.className = activeBtnClass;
                 renderOverzicht();
+            } else if (viewName === 'gewicht' && viewGewicht) {
+                viewGewicht.classList.remove('hidden', 'step-animate-in');
+                void viewGewicht.offsetWidth;
+                viewGewicht.classList.add('step-animate-in');
+                if (btnGewicht) btnGewicht.className = activeBtnClass;
+                renderGewicht();
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1426,6 +1736,7 @@
         window.onload = function() {
             loadActivities();
             loadEntries();
+            loadWeights();
             hydrateTodayForm();
 
             if ('serviceWorker' in navigator) {
