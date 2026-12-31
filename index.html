@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl">
-<head>
+<head>A
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>YljApp</title>
@@ -165,7 +165,7 @@
                     <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
                     <path d="m9 12 2 2 4-4"></path>
                 </svg>
-                <span id="streak-count">4 check-ins</span>
+                <span id="streak-count">0 check-ins</span>
             </span>
             <button
                 type="button"
@@ -815,30 +815,24 @@
         let currentPeriod = 'week';
         let activeDateStr = null;
         let entries = [];
+        let activitiesList = [];
         let weights = [];
-        let activitiesList = [...ACTIVITIES];
+
         const WEIGHT_FEEDBACK_MESSAGES = [
-            "Mooi dat je even hebt ingecheckt. Een getal op de weegschaal zegt niet alles over hoe goed je voor jezelf zorgt.",
-            "Elke kleine stap telt. Blijf mild voor jezelf, ook als een week anders loopt dan gehoopt.",
-            "Gezond bezig zijn is geen sprint maar een zacht pad. Fijn dat je hier vandaag bewust bij stilstaat.",
-            "Schommelingen horen er helemaal bij — je lichaam is geen robot. Goed dat je dit met vriendelijkheid bijhoudt."
+            'Elke stap telt, en een getal zegt niet alles over hoe goed je voor jezelf zorgt.',
+            'Goed dat je even hebt stilgestaan bij jezelf, helemaal mild en zonder oordeel.',
+            'Je bent meer dan een cijfer op de weegschaal — blijf zacht voor jezelf.',
+            'Consistentie en mildheid brengen je veel verder dan strengheid.'
         ];
+
         function getDateStr(offsetDays = 0) {
             const d = new Date();
+            d.setHours(12, 0, 0, 0);
             d.setDate(d.getDate() + offsetDays);
-            return d.toISOString().split('T')[0];
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
-        function formatDutchDate(dateStr) {
-            const d = new Date(dateStr + 'T12:00:00');
-            return d.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
-        }
-
-        function capitalize(str) {
-            return str.charAt(0).toUpperCase() + str.slice(1);
-        }
-
-        // Seed realistic Dutch sample entries so Overzicht looks vibrant right away
+        // Laad opgeslagen check-ins (zonder dummy data)
         function loadEntries() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -850,41 +844,16 @@
                 console.warn('Kon localStorage niet lezen:', e);
             }
 
-            entries = [
-                {
-                    date: getDateStr(-1),
-                    emotions: ['rustig', 'dankbaar'],
-                    values: ['zelfzorg', 'plezier'],
-                    activities: ['wandelen', 'rustmoment'],
-                    note: 'Even lekker uitgewaaid zonder telefoon.',
-                    gratitude: 'Het zonnetje tijdens de middagwandeling en warme thee daarna.'
-                },
-                {
-                    date: getDateStr(-2),
-                    emotions: ['moe', 'gespannen'],
-                    values: ['bijdrage', 'zelfzorg'],
-                    activities: ['opruimen', 'koken'],
-                    note: 'Drukke dag gehad, maar op tijd gestopt.',
-                    gratitude: 'Dat ik mezelf toestond om vroeg naar bed te gaan.'
-                },
-                {
-                    date: getDateStr(-3),
-                    emotions: ['blij', 'dankbaar'],
-                    values: ['verbinding', 'plezier'],
-                    activities: ['sociaal', 'koken'],
-                    note: 'Samen gegeten en veel gelachen.',
-                    gratitude: 'Een goed en eerlijk gesprek aan tafel.'
-                },
-                {
-                    date: getDateStr(-5),
-                    emotions: ['rustig'],
-                    values: ['groei', 'zelfzorg'],
-                    activities: ['creatief', 'rustmoment'],
-                    note: 'Een hoofdstuk gelezen voor mijn eigen ontwikkeling.',
-                    gratitude: 'Een rustige avond zonder haast.'
-                }
-            ];
-            saveEntriesToStorage();
+            entries = [];
+        }
+
+        function formatDutchDate(dateStr) {
+            const d = new Date(dateStr + 'T12:00:00');
+            return d.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+        }
+
+        function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
         }
 
         function saveEntriesToStorage() {
