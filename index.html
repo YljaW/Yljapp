@@ -884,6 +884,24 @@
             return '';
         }
 
+        function dedupeEntriesByDate(list) {
+            const map = new Map();
+            (Array.isArray(list) ? list : []).forEach(rawEntry => {
+                const date = normalizeDateStr(rawEntry && rawEntry.date);
+                if (!date) return;
+                // Latere/nieuwere entry op dezelfde datum overschrijft de vorige
+                map.set(date, {
+                    date,
+                    emotions: Array.isArray(rawEntry.emotions) ? rawEntry.emotions : [],
+                    values: Array.isArray(rawEntry.values) ? rawEntry.values : [],
+                    activities: Array.isArray(rawEntry.activities) ? rawEntry.activities : [],
+                    note: String(rawEntry.note || ''),
+                    gratitude: String(rawEntry.gratitude || '')
+                });
+            });
+            return Array.from(map.values()).sort((a, b) => b.date.localeCompare(a.date));
+        }
+
         function formatDutchDate(dateStr) {
             const norm = normalizeDateStr(dateStr);
             if (!norm) return 'Onbekende datum';
@@ -907,9 +925,8 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed)) {
-                        entries = parsed
-                            .map(e => ({ ...e, date: normalizeDateStr(e && e.date) }))
-                            .filter(e => Boolean(e.date));
+                        entries = dedupeEntriesByDate(parsed);
+                        saveEntriesToStorage();
                         return;
                     }
                 }
@@ -962,18 +979,18 @@
                 const res = await fetch(GOOGLE_SHEET_URL);
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
-                if (Array.isArray(data.entries) && data.entries.length > 0) {
-                    entries = data.entries
-                        .map(e => ({ ...e, date: normalizeDateStr(e && e.date) }))
-                        .filter(e => Boolean(e.date))
-                        .sort((a, b) => b.date.localeCompare(a.date));
+                if (Array.isArray(data.entries)) {
+                    entries = dedupeEntriesByDate(data.entries);
                     saveEntriesToStorage();
                 }
                 if (Array.isArray(data.weights)) {
-                    weights = data.weights
-                        .map(w => ({ ...w, date: normalizeDateStr(w && w.date) }))
-                        .filter(w => Boolean(w.date) && !isNaN(parseFloat(w.weight)))
-                        .sort((a, b) => a.date.localeCompare(b.date));
+                    const wMap = new Map();
+                    data.weights.forEach(w => {
+                        const date = normalizeDateStr(w && w.date);
+                        const val = parseFloat(w && w.weight);
+                        if (date && !isNaN(val)) wMap.set(date, { date, weight: val });
+                    });
+                    weights = Array.from(wMap.values()).sort((a, b) => a.date.localeCompare(b.date));
                     saveWeightsToStorage();
                 }
                 hydrateTodayForm(activeDateStr);
@@ -1518,6 +1535,26 @@
             switchView('vandaag');
         }
 
+        function deleteEntry(dateStr, event) {
+            if (event) event.stopPropagation();
+            const norm = normalizeDateStr(dateStr);
+            if (!norm) return;
+
+            entries = entries.filter(e => e.date !== norm);
+            saveEntriesToStorage();
+            syncToGoogleSheet({ type: 'deleteEntry', date: norm });
+
+            if (activeDateStr === norm) {
+                hydrateTodayForm(getDateStr(0));
+            } else {
+                updateStreakBadge();
+            }
+
+            if (!document.getElementById('view-overzicht').classList.contains('hidden')) {
+                renderOverzicht();
+            }
+        }
+
         function updateStreakBadge() {
             const count = entries.length;
             document.getElementById('streak-count').textContent = `${count} ${count === 1 ? 'check-in' : 'check-ins'}`;
@@ -1868,7 +1905,23 @@
                             ${ICONS[primaryEm.icon]}
                         </div>
                         <div class="flex-1 min-w-0">
-                            <p class="text-xs font-bold text-slate-400 mb-1">${dateTitle}</p>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <p class="text-xs font-bold text-slate-400">${dateTitle}</p>
+                                <button
+                                    type="button"
+                                    onclick="deleteEntry('${entry.date}', event)"
+                                    aria-label="Verwijder check-in van ${dateTitle}"
+                                    title="Verwijderen"
+                                    class="w-7 h-7 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center shrink-0 transition-all cursor-pointer"
+                                >
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                        <path d="M10 11v6"></path>
+                                        <path d="M14 11v6"></path>
+                                    </svg>
+                                </button>
+                            </div>
                             <div class="flex flex-wrap gap-1.5 mb-2">
                                 ${emBadges}
                                 ${valChips}
