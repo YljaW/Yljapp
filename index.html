@@ -119,9 +119,52 @@
         .animate-modal {
             animation: fadeInScale 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+        /* Subtiel laadscherm */
+        #app-loader {
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #app-loader.loader-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        @keyframes loaderPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.04); opacity: 0.9; }
+        }
+        .loader-icon {
+            animation: loaderPulse 2s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- SUBTIEL LAADSCHERM -->
+    <div id="app-loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FFF1EB] px-6 text-center">
+        <div class="loader-icon w-20 h-20 rounded-3xl overflow-hidden mb-4">
+            <svg viewBox="0 0 512 512" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="loaderGrad" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="452" y2="452">
+                        <stop offset="0%" stop-color="#38BDF8"/>
+                        <stop offset="55%" stop-color="#F43F5E"/>
+                        <stop offset="100%" stop-color="#FB923C"/>
+                    </linearGradient>
+                    <mask id="loaderMask">
+                        <rect width="512" height="512" fill="white"/>
+                        <line x1="256" y1="295" x2="130" y2="495" stroke="black" stroke-width="110" stroke-linecap="butt"/>
+                    </mask>
+                </defs>
+                <rect width="512" height="512" rx="112" fill="#FFF1EB"/>
+                <circle cx="256" cy="256" r="168" fill="none" stroke="url(#loaderGrad)" stroke-width="44" mask="url(#loaderMask)"/>
+                <path d="M186 196 Q206 168 226 196" fill="none" stroke="url(#loaderGrad)" stroke-width="26" stroke-linecap="round"/>
+                <path d="M286 196 Q306 168 326 196" fill="none" stroke="url(#loaderGrad)" stroke-width="26" stroke-linecap="round"/>
+                <path d="M180 245 A76 72 0 0 0 332 245" fill="none" stroke="url(#loaderGrad)" stroke-width="46" stroke-linecap="round"/>
+                <path d="M242 328 L162 456" fill="none" stroke="url(#loaderGrad)" stroke-width="46" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <p class="text-sm font-bold text-navy-800 tracking-tight">YljApp</p>
+        <p class="text-xs text-slate-500 mt-1">Even je gegevens ophalen…</p>
+    </div>
 
     <header class="w-full max-w-2xl mx-auto px-5 pt-6 pb-2 flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -220,14 +263,6 @@
                     <p class="text-xs text-slate-500 mt-1">Kies wat vandaag aandacht kreeg (meerdere mogelijk)</p>
                 </div>
                 <div id="activities-container" class="flex flex-wrap gap-2"></div>
-                <div>
-                    <input
-                        type="text"
-                        id="note-input"
-                        placeholder="Kort noteren wat je nog kwijt wilt (optioneel)"
-                        class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-rose/20 focus:border-brand-rose transition-all"
-                    >
-                </div>
                 <div class="grid grid-cols-2 gap-3 pt-1">
                     <button type="button" onclick="goToStep(1)" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer">
                         Vorige
@@ -837,46 +872,46 @@
             });
             return Array.from(map.values()).sort((a, b) => b.date.localeCompare(a.date));
         }
-
-        function formatDutchDate(dateStr) {
-            const norm = normalizeDateStr(dateStr);
-            if (!norm) return 'Onbekende datum';
-            const d = new Date(norm + 'T12:00:00');
-            if (isNaN(d.getTime())) return 'Onbekende datum';
-            return d.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
-        }
-
-        function capitalize(str) {
-            if (!str) return '';
-            return str.charAt(0).toUpperCase() + str.slice(1);
-        }
-
-        function loadEntries() {
-            try {
-                if (!localStorage.getItem(CACHE_CLEANUP_KEY)) {
-                    localStorage.removeItem(STORAGE_KEY);
-                    localStorage.setItem(CACHE_CLEANUP_KEY, '1');
-                }
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) {
-                        entries = dedupeEntriesByDate(parsed);
-                        saveEntriesToStorage();
-                        return;
-                    }
-                }
-            } catch (e) {
-                console.warn('Kon dagboekgegevens niet lezen:', e);
+        function hideAppLoader() {
+            const loader = document.getElementById('app-loader');
+            if (loader && !loader.classList.contains('loader-hidden')) {
+                loader.classList.add('loader-hidden');
             }
-            entries = [];
         }
 
-        function saveEntriesToStorage() {
+        async function loadFromGoogleSheet() {
+            if (!GOOGLE_SHEET_URL) {
+                hideAppLoader();
+                return;
+            }
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+                const res = await fetch(GOOGLE_SHEET_URL);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (Array.isArray(data.entries)) {
+                    entries = dedupeEntriesByDate(data.entries);
+                    saveEntriesToStorage();
+                }
+                if (Array.isArray(data.weights)) {
+                    const wMap = new Map();
+                    data.weights.forEach(w => {
+                        const date = normalizeDateStr(w && w.date);
+                        const val = parseFloat(String(w && w.weight).replace(',', '.'));
+                        if (date && !isNaN(val)) wMap.set(date, { date, weight: val });
+                    });
+                    weights = Array.from(wMap.values()).sort((a, b) => a.date.localeCompare(b.date));
+                    saveWeightsToStorage();
+                }
+                hydrateTodayForm(activeDateStr);
+                updateWeightReminder();
+                if (!document.getElementById('view-overzicht').classList.contains('hidden')) renderOverzicht();
+                if (!document.getElementById('view-gewicht').classList.contains('hidden')) renderGewicht();
+                setSyncStatus('', false);
             } catch (e) {
-                console.warn('Kon dagboekgegevens niet opslaan:', e);
+                console.warn('Kon Google Sheet nog niet ophalen:', e);
+                setSyncStatus('Geen verbinding — lokaal opgeslagen', true);
+            } finally {
+                hideAppLoader();
             }
         }
 
@@ -926,17 +961,21 @@
             container.innerHTML = activitiesList.map(act => {
                 const isSelected = selectedActivities.has(act.id);
                 const iconSvg = ICONS[act.icon] || ICONS.sparkles;
+                const primaryValId = Array.isArray(act.values) ? act.values[0] : null;
+                const valObj = VALUES.find(v => v.id === primaryValId);
+                const iconColor = isSelected ? '#FFFFFF' : (valObj ? valObj.color : '#F43F5E');
+                const iconBgClass = isSelected ? 'bg-white/20' : (valObj ? valObj.bg : 'bg-rose-50');
                 return `
                     <button
                         type="button"
                         onclick="toggleActivity('${act.id}')"
-                        class="chip-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border text-xs font-bold cursor-pointer ${
+                        class="chip-btn inline-flex items-center gap-2 pl-2 pr-3.5 py-2 rounded-2xl border text-xs font-bold cursor-pointer ${
                             isSelected
                                 ? 'bg-gradient-to-r from-orange-400 to-rose-500 text-white border-transparent shadow-sm'
                                 : 'bg-slate-50 text-navy-800 border-slate-200/70 hover:bg-white'
                         }"
                     >
-                        <span>${iconSvg}</span>
+                        <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 ${iconBgClass}" style="color: ${iconColor}">${iconSvg}</span>
                         <span>${act.label}</span>
                     </button>
                 `;
@@ -1443,6 +1482,7 @@
             const modal = document.getElementById('settings-modal');
             if (!modal) return;
             newActivityIcon = null;
+            editingActivityId = null;
             onNewActivityInput();
             renderSettingsActivities();
             modal.classList.remove('hidden');
@@ -1487,31 +1527,153 @@
         function deleteCustomActivity(id) {
             activitiesList = activitiesList.filter(a => a.id !== id);
             selectedActivities.delete(id);
+            if (editingActivityId === id) editingActivityId = null;
             saveActivitiesToStorage();
             renderSettingsActivities();
+            renderActivities();
+        }
+
+        function startEditActivity(id) {
+            editingActivityId = editingActivityId === id ? null : id;
+            renderSettingsActivities();
+        }
+
+        function updateActivityValue(id, valueId) {
+            const act = activitiesList.find(a => a.id === id);
+            if (!act) return;
+            act.values = [valueId];
+            saveActivitiesToStorage();
+            renderSettingsActivities();
+            renderActivities();
+        }
+
+        function updateActivityIcon(id, iconKey) {
+            const act = activitiesList.find(a => a.id === id);
+            if (!act) return;
+            act.icon = iconKey;
+            saveActivitiesToStorage();
+            renderSettingsActivities();
+            renderActivities();
+        }
+
+        function updateActivityLabel(id, newLabel) {
+            const act = activitiesList.find(a => a.id === id);
+            const trimmed = (newLabel || '').trim();
+            if (!act || !trimmed) return;
+            act.label = trimmed;
+            saveActivitiesToStorage();
             renderActivities();
         }
 
         function renderSettingsActivities() {
             const list = document.getElementById('settings-activities-list');
             if (!list) return;
-            list.innerHTML = activitiesList.map(act => `
-                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-slate-50 border border-slate-100">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-8 h-8 rounded-xl bg-white text-brand-rose flex items-center justify-center shadow-sm shrink-0">${ICONS[act.icon] || ICONS.sparkles}</span>
-                        <span class="text-xs font-bold text-navy-900 truncate">${act.label}</span>
+            list.innerHTML = activitiesList.map(act => {
+                const isEditing = editingActivityId === act.id;
+                const valId = (Array.isArray(act.values) && act.values[0]) || 'zelfzorg';
+                const valObj = VALUES.find(v => v.id === valId) || VALUES[0];
+
+                if (isEditing) {
+                    const suggested = getSuggestedIconKeys(act.label, valId, act.icon);
+                    return `
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-brand-blue/30 space-y-2.5">
+                            <input
+                                type="text"
+                                id="edit-activity-name-${act.id}"
+                                value="${String(act.label || '').replace(/"/g, '&quot;')}"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+                            >
+                            <select
+                                id="edit-activity-value-${act.id}"
+                                onchange="updateEditingActivityValue('${act.id}', this.value)"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy-800 focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
+                            >
+                                ${VALUES.map(v => `<option value="${v.id}" ${v.id === valId ? 'selected' : ''}>Waarde: ${v.label}</option>`).join('')}
+                            </select>
+                            <div>
+                                <p class="text-[10px] font-semibold text-slate-500 mb-1">Icoon kiezen:</p>
+                                ${renderIconPickerHtml(act.icon, suggested, k => `updateEditingActivityIcon('${act.id}', '${k}')`)}
+                            </div>
+                            <div class="flex items-center justify-end gap-2 pt-1">
+                                <button type="button" onclick="cancelEditActivity()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-[11px] font-bold hover:bg-slate-100 cursor-pointer">Annuleren</button>
+                                <button type="button" onclick="saveEditedActivity('${act.id}')" class="px-3.5 py-1.5 rounded-xl bg-brand-blue text-white text-[11px] font-bold shadow-sm hover:bg-blue-700 cursor-pointer">Opslaan</button>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-xl ${valObj.bg} ${valObj.text} flex items-center justify-center shadow-sm shrink-0">${ICONS[act.icon] || ICONS.sparkles}</span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-navy-900 truncate">${act.label}</p>
+                                <p class="text-[10px] font-medium ${valObj.text}">${valObj.label}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="startEditActivity('${act.id}')" aria-label="Bewerk ${act.label}" title="Bewerken" class="w-7 h-7 rounded-xl bg-white hover:bg-blue-50 text-slate-400 hover:text-brand-blue flex items-center justify-center transition-all cursor-pointer">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                </svg>
+                            </button>
+                            <button type="button" onclick="deleteCustomActivity('${act.id}')" aria-label="Verwijder ${act.label}" title="Verwijderen" class="w-7 h-7 rounded-xl bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center transition-all cursor-pointer">
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
-                    <button type="button" onclick="deleteCustomActivity('${act.id}')" aria-label="Verwijder ${act.label}" class="w-7 h-7 rounded-xl bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center shrink-0 transition-all cursor-pointer">
-                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="18" y1="6" x2="6" y2="18"></line>
-                            <line x1="6" y1="6" x2="18" y2="18"></line>
-                        </svg>
-                    </button>
-                </div>
-            `).join('');
+                `;
+            }).join('');
+        }
+
+        function startEditActivity(id) {
+            editingActivityId = id;
+            renderSettingsActivities();
+        }
+
+        function cancelEditActivity() {
+            editingActivityId = null;
+            renderSettingsActivities();
+        }
+
+        function updateEditingActivityValue(id, newValId) {
+            const act = activitiesList.find(a => a.id === id);
+            if (!act) return;
+            act.values = [newValId];
+            saveActivitiesToStorage();
+            renderSettingsActivities();
+            renderActivities();
+        }
+
+        function updateEditingActivityIcon(id, newIconKey) {
+            const act = activitiesList.find(a => a.id === id);
+            if (!act) return;
+            act.icon = newIconKey;
+            saveActivitiesToStorage();
+            renderSettingsActivities();
+            renderActivities();
+        }
+
+        function saveEditedActivity(id) {
+            const act = activitiesList.find(a => a.id === id);
+            if (!act) return;
+            const nameInput = document.getElementById(`edit-activity-name-${id}`);
+            const valSelect = document.getElementById(`edit-activity-value-${id}`);
+            const newName = (nameInput?.value || '').trim();
+            if (newName) act.label = newName;
+            if (valSelect && valSelect.value) act.values = [valSelect.value];
+            saveActivitiesToStorage();
+            editingActivityId = null;
+            renderSettingsActivities();
+            renderActivities();
         }
 
         function closeSettingsModal() {
+            editingActivityId = null;
             const modal = document.getElementById('settings-modal');
             if (modal) {
                 modal.classList.add('hidden');
@@ -1632,6 +1794,42 @@
             }
         }
 
+        function loadEntries() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        entries = dedupeEntriesByDate(parsed);
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn('Kon check-ins niet lezen:', e);
+            }
+            entries = [];
+        }
+
+        function saveEntriesToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+            } catch (e) {
+                console.warn('Kon check-ins niet opslaan:', e);
+            }
+        }
+
+        function formatDutchDate(dateStr) {
+            if (!dateStr) return '';
+            const d = new Date(dateStr + 'T12:00:00');
+            if (isNaN(d.getTime())) return String(dateStr);
+            return d.toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
+        }
+
+        function capitalize(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
         function isWeightCheckInDay(dateStr) {
             const d = new Date(dateStr + 'T12:00:00');
             return d.getDay() === 6 || (d.getMonth() === 0 && d.getDate() === 1);
@@ -1670,6 +1868,8 @@
             loadWeights();
             hydrateTodayForm();
             updateWeightReminder();
+            // Vangnet zodat het laadscherm altijd binnen 2,5 seconden verdwijnt
+            setTimeout(hideAppLoader, 2500);
             loadFromGoogleSheet();
             if ('serviceWorker' in navigator) {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
