@@ -7,10 +7,8 @@
     <meta name="theme-color" content="#F43F5E" />
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='60' y1='60' x2='452' y2='452'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='55%25' stop-color='%23F43F5E'/%3E%3Cstop offset='100%25' stop-color='%23FB923C'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='512' height='512' fill='white'/%3E%3Cline x1='256' y1='295' x2='130' y2='495' stroke='black' stroke-width='110' stroke-linecap='butt'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%23FFF1EB'/%3E%3Ccircle cx='256' cy='256' r='168' fill='none' stroke='url(%23g)' stroke-width='44' mask='url(%23m)'/%3E%3Cpath d='M186 196 Q206 168 226 196' fill='none' stroke='url(%23g)' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M286 196 Q306 168 326 196' fill='none' stroke='url(%23g)' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M180 245 A76 72 0 0 0 332 245' fill='none' stroke='url(%23g)' stroke-width='46' stroke-linecap='round'/%3E%3Cpath d='M242 328 L162 456' fill='none' stroke='url(%23g)' stroke-width='46' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='60' y1='60' x2='452' y2='452'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='55%25' stop-color='%23F43F5E'/%3E%3Cstop offset='100%25' stop-color='%23FB923C'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='512' height='512' fill='white'/%3E%3Cline x1='256' y1='295' x2='130' y2='495' stroke='black' stroke-width='110' stroke-linecap='butt'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%23FFF1EB'/%3E%3Ccircle cx='256' cy='256' r='168' fill='none' stroke='url(%23g)' stroke-width='44' mask='url(%23m)'/%3E%3Cpath d='M186 196 Q206 168 226 196' fill='none' stroke='url(%23g)' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M286 196 Q306 168 326 196' fill='none' stroke='url(%23g)' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M180 245 A76 72 0 0 0 332 245' fill='none' stroke='url(%23g)' stroke-width='46' stroke-linecap='round'/%3E%3Cpath d='M242 328 L162 456' fill='none' stroke='url(%23g)' stroke-width='46' stroke-linecap='round'/%3E%3C/svg%3E" />
-    <!-- Tailwind CSS -->
+    <link rel="apple-touch-icon" href="./icon-512.png" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Plus Jakarta Sans Font (Ochtendgloren stijl) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -53,19 +51,14 @@
             color: #1E293B;
             -webkit-tap-highlight-color: transparent;
         }
-
-        /* Glassy white cards for Ochtendgloren */
         .bg-white {
             background-color: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
-
-        /* Smooth subtle transitions */
         .view-section {
             transition: opacity 0.3s ease, transform 0.3s ease;
         }
-
         .chip-btn {
             transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
                         box-shadow 0.22s ease,
@@ -80,15 +73,11 @@
         .chip-btn:active {
             transform: scale(0.95);
         }
-
-        /* Selected ring states */
         .selected-card {
             background-color: #FFFFFF;
             box-shadow: 0 10px 24px -6px rgba(249, 115, 22, 0.25);
             transform: translateY(-2px) scale(1.03);
         }
-
-        /* Subtle step & view enter animation */
         @keyframes stepFadeSlide {
             from { opacity: 0; transform: translateY(14px) scale(0.985); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -96,8 +85,6 @@
         .step-animate-in {
             animation: stepFadeSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
-        /* Gentle pulse for active sun/check badge */
         @keyframes gentleGlow {
             0%, 100% { box-shadow: 0 6px 20px -4px rgba(249, 115, 22, 0.12); }
             50% { box-shadow: 0 6px 24px -2px rgba(244, 63, 94, 0.22); }
@@ -105,8 +92,6 @@
         .glow-pill {
             animation: gentleGlow 4s ease-in-out infinite;
         }
-
-        /* Subtle button sheen / lift */
         .btn-sunrise {
             background: linear-gradient(135deg, #FB923C 0%, #F43F5E 100%);
             transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease;
@@ -119,32 +104,14 @@
         .btn-sunrise:active {
             transform: scale(0.97);
         }
-
-        /* Progress bar animation */
         .progress-fill {
             transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        /* Custom subtle scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #FECDD3;
-            border-radius: 9999px;
-        }
-        
-        /* Safe area for mobile bottom nav */
-        .pb-safe {
-            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-        }
-        .nav-safe {
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-        }
-
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #FECDD3; border-radius: 9999px; }
+        .pb-safe { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+        .nav-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
         @keyframes fadeInScale {
             from { opacity: 0; transform: scale(0.94) translateY(12px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
@@ -156,9 +123,7 @@
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- Top Subtle App Header (Adapts for desktop & mobile) -->
     <header class="w-full max-w-2xl mx-auto px-5 pt-6 pb-2 flex items-center justify-between">
-        <!-- Subtle mild counter pill & Settings button -->
         <div class="flex items-center gap-2">
             <span id="streak-badge" class="glow-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-card border border-white text-xs font-semibold text-navy-800">
                 <svg class="w-3.5 h-3.5 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -183,11 +148,8 @@
     </header>
 
     <main class="w-full max-w-2xl mx-auto px-5 pt-2 pb-safe flex-1">
-        <!-- ============================================== -->
-        <!-- VIEW 1: VANDAAG (Check-in in 3 stappen)        -->
-        <!-- ============================================== -->
+        <!-- VIEW 1: VANDAAG -->
         <section id="view-vandaag" class="view-section space-y-5">
-                    <!-- Date & Step Progress -->
             <div class="space-y-3">
                 <div class="flex items-end justify-between">
                     <div>
@@ -206,13 +168,11 @@
                         <span id="step-indicator" class="text-xs font-bold text-slate-400">Stap 1 van 3</span>
                     </div>
                 </div>
-                <!-- Subtle Step Progress Bar -->
                 <div class="w-full h-1.5 bg-white/70 rounded-full overflow-hidden">
                     <div id="step-progress-bar" class="h-full bg-gradient-to-r from-orange-400 to-rose-500 rounded-full transition-all duration-500 ease-out" style="width: 33.33%"></div>
                 </div>
             </div>
 
-            <!-- Automatische weeg-herinnering (alleen zichtbaar op zaterdag & 1 januari) -->
             <div id="weight-reminder-card" class="hidden bg-white rounded-3xl p-4 shadow-card border border-sky-100 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                     <span class="w-10 h-10 rounded-2xl bg-sky-50 text-brand-sky flex items-center justify-center shrink-0">
@@ -235,30 +195,22 @@
                 </button>
             </div>
 
-            <!-- STEP 1: Gevoel (5 strakke gezichtjes naast elkaar, zonder tekst) -->
+            <!-- STEP 1 -->
             <div id="step-card-1" class="step-animate-in bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-6">
                 <div>
                     <h3 class="text-lg font-bold text-navy-900">Hoe voelde ik me vandaag?</h3>
                     <p class="text-xs text-slate-500 mt-1">Tik op het gezichtje dat het beste past bij jouw dag</p>
                 </div>
-
-                <!-- 5 Faces side by side (no text) -->
-                <div id="emotions-grid" class="grid grid-cols-5 gap-2 sm:gap-3 py-2">
-                    <!-- Populated dynamically -->
-                </div>
+                <div id="emotions-grid" class="grid grid-cols-5 gap-2 sm:gap-3 py-2"></div>
             </div>
 
-            <!-- STEP 2: Wat heb ik gedaan? (Alleen activiteiten, ACT-waarden worden automatisch gekoppeld) -->
+            <!-- STEP 2 -->
             <div id="step-card-2" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-5">
                 <div>
                     <h3 class="text-lg font-bold text-navy-900">Wat heb ik gedaan?</h3>
                 </div>
-
-                <!-- Subtiele link om eventueel een tweede gevoel bij te voegen (ACT: emotionele flexibiliteit) -->
                 <div class="flex items-center justify-between bg-slate-50/90 border border-slate-100 rounded-2xl px-3.5 py-2">
-                    <div id="selected-emotions-preview" class="flex items-center gap-2 text-xs text-slate-600 font-medium">
-                        <!-- Gevulde emotie-icoontjes -->
-                    </div>
+                    <div id="selected-emotions-preview" class="flex items-center gap-2 text-xs text-slate-600 font-medium"></div>
                     <button
                         type="button"
                         onclick="toggleSecondEmotionPicker()"
@@ -267,39 +219,18 @@
                         + Nog een gevoel?
                     </button>
                 </div>
-
-                <!-- Uitklapbaar 2e gevoel picker -->
                 <div id="second-emotion-picker" class="hidden bg-slate-50/60 border border-slate-100 rounded-2xl p-3">
                     <p class="text-[11px] font-medium text-slate-500 mb-2">Je mag je meerdere dingen tegelijk voelen:</p>
-                    <div id="second-emotions-grid" class="grid grid-cols-5 gap-2">
-                        <!-- Populated dynamically -->
-                    </div>
+                    <div id="second-emotions-grid" class="grid grid-cols-5 gap-2"></div>
                 </div>
-
-                <!-- Alledaagse Activiteiten -->
-                <div id="activities-grid" class="flex flex-wrap gap-2.5">
-                    <!-- Populated dynamically -->
-                </div>
-
+                <div id="activities-grid" class="flex flex-wrap gap-2.5"></div>
                 <div class="grid grid-cols-2 gap-3 pt-1">
-                    <button
-                        type="button"
-                        onclick="goToStep(1)"
-                        class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer"
-                    >
-                        Vorige
-                    </button>
-                    <button
-                        type="button"
-                        onclick="goToStep(3)"
-                        class="btn-sunrise py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn cursor-pointer"
-                    >
-                        Volgende
-                    </button>
+                    <button type="button" onclick="goToStep(1)" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer">Vorige</button>
+                    <button type="button" onclick="goToStep(3)" class="btn-sunrise py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn cursor-pointer">Volgende</button>
                 </div>
             </div>
 
-            <!-- STEP 3: Dankbaarheid -->
+            <!-- STEP 3 -->
             <div id="step-card-3" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-5">
                 <div class="flex items-center gap-3">
                     <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-pink-50 text-brand-pink shrink-0">
@@ -312,30 +243,18 @@
                         <p class="text-xs text-slate-500">Eén klein lichtpuntje maakt al verschil</p>
                     </div>
                 </div>
-
-                <input 
-                    type="text" 
-                    id="gratitude-input" 
+                <input
+                    type="text"
+                    id="gratitude-input"
                     placeholder="Bijv. een fijn kopje koffie in de zon, of even rust..."
                     class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-pink/20 focus:border-brand-pink transition-all"
                 >
-
-                <!-- Micro-bevestiging / suggesties voor zwaardere dagen -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <button
-                            type="button"
-                            onclick="toggleGratitudeSuggestions()"
-                            class="text-xs font-semibold text-slate-400 hover:text-brand-pink transition-colors cursor-pointer"
-                        >
+                        <button type="button" onclick="toggleGratitudeSuggestions()" class="text-xs font-semibold text-slate-400 hover:text-brand-pink transition-colors cursor-pointer">
                             Weet je het even niet? Bekijk kleine suggesties
                         </button>
-                        <button
-                            id="refresh-gratitude-btn"
-                            type="button"
-                            onclick="refreshGratitudeSuggestions()"
-                            class="hidden inline-flex items-center gap-1 text-xs font-semibold text-brand-pink hover:underline cursor-pointer"
-                        >
+                        <button id="refresh-gratitude-btn" type="button" onclick="refreshGratitudeSuggestions()" class="hidden inline-flex items-center gap-1 text-xs font-semibold text-brand-pink hover:underline cursor-pointer">
                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
                                 <path d="M21 3v6h-6"></path>
@@ -343,25 +262,11 @@
                             <span>Nieuwe suggesties</span>
                         </button>
                     </div>
-                    <div id="gratitude-suggestions" class="hidden flex flex-wrap gap-2">
-                        <!-- Populated dynamically -->
-                    </div>
+                    <div id="gratitude-suggestions" class="hidden flex flex-wrap gap-2"></div>
                 </div>
-
                 <div class="grid grid-cols-3 gap-3 pt-1">
-                    <button
-                        type="button"
-                        onclick="goToStep(2)"
-                        class="col-span-1 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer"
-                    >
-                        Vorige
-                    </button>
-                    <button 
-                        id="save-btn"
-                        type="button"
-                        onclick="saveEntry()"
-                        class="btn-sunrise col-span-2 py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn flex items-center justify-center gap-2 cursor-pointer"
-                    >
+                    <button type="button" onclick="goToStep(2)" class="col-span-1 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer">Vorige</button>
+                    <button id="save-btn" type="button" onclick="saveEntry()" class="btn-sunrise col-span-2 py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn flex items-center justify-center gap-2 cursor-pointer">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="20 6 9 17 4 12"></polyline>
                         </svg>
@@ -370,22 +275,18 @@
                 </div>
             </div>
 
-            <!-- Subtle local preview notice for mobile (alleen zichtbaar zonder verbinding) -->
             <p id="sync-status-wrap" class="hidden text-center text-[11px] text-amber-600 font-medium pt-1">
                 <span id="sync-status-label"></span>
             </p>
         </section>
 
-        <!-- ============================================== -->
-        <!-- VIEW 2: OVERZICHT (HERSTELD)                   -->
-        <!-- ============================================== -->
+        <!-- VIEW 2: OVERZICHT -->
         <section id="view-overzicht" class="hidden view-section space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-brand-blue mb-1">Jouw patronen</p>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Overzicht</h2>
                 </div>
-                <!-- Periode schakelaar: Week / Maand / Jaar -->
                 <div class="inline-flex p-1 rounded-2xl bg-white/90 shadow-card border border-white text-xs font-bold self-start">
                     <button id="period-week" type="button" onclick="switchPeriod('week')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-orange-400 to-rose-500 text-white shadow-sm transition-all cursor-pointer">Week</button>
                     <button id="period-month" type="button" onclick="switchPeriod('month')" class="px-3.5 py-1.5 rounded-xl text-slate-500 hover:text-navy-900 transition-all cursor-pointer">Maand</button>
@@ -393,18 +294,14 @@
                 </div>
             </div>
 
-            <!-- Dagen-grid om gemiste dagen alsnog in te vullen -->
             <div id="period-calendar-card" class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100/80 space-y-3">
                 <div class="flex items-center justify-between">
                     <h3 id="calendar-card-title" class="text-sm font-bold text-navy-900">Tik op een dag om in te vullen</h3>
                     <span class="text-[11px] font-medium text-slate-400">Gemiste dagen aanvullen</span>
                 </div>
-                <div id="period-calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
-                    <!-- Populated dynamically -->
-                </div>
+                <div id="period-calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
             </div>
 
-            <!-- Balkjes per Waarde / Gevoel -->
             <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-slate-100/80 space-y-5">
                 <div class="flex items-center justify-between gap-2">
                     <h3 class="text-base font-bold text-navy-900">Waar ging je aandacht naar uit?</h3>
@@ -413,23 +310,17 @@
                         <button id="toggle-emotions" type="button" onclick="switchStatsTab('emotions')" class="px-3 py-1 rounded-lg text-slate-500 transition-all cursor-pointer">Gevoel</button>
                     </div>
                 </div>
-                <div id="stats-bars-container" class="space-y-4">
-                    <!-- Populated dynamically -->
-                </div>
+                <div id="stats-bars-container" class="space-y-4"></div>
             </div>
 
-            <!-- Tijdlijn -->
             <div class="space-y-3">
                 <div class="flex items-center justify-between px-1">
                     <h3 class="text-base font-bold text-navy-900">Terugblik</h3>
                     <span id="total-entries-label" class="text-xs font-semibold text-slate-400">0 dagen bewaard</span>
                 </div>
-                <div id="timeline-container" class="space-y-3">
-                    <!-- Populated dynamically -->
-                </div>
+                <div id="timeline-container" class="space-y-3"></div>
             </div>
 
-            <!-- Subtiele periode voortgangsmeter onderaan -->
             <div class="bg-white/75 rounded-2xl px-4 py-3.5 border border-white shadow-card flex items-center gap-4">
                 <div class="relative w-12 h-12 shrink-0 flex items-center justify-center">
                     <svg id="progress-ring-svg" class="w-full h-full -rotate-90" viewBox="0 0 120 120"></svg>
@@ -447,21 +338,16 @@
             </div>
         </section>
 
-        <!-- ============================================== -->
-        <!-- VIEW 3: GEWICHT (Wekelijkse tracker)           -->
-        <!-- ============================================== -->
+        <!-- VIEW 3: GEWICHT -->
         <section id="view-gewicht" class="hidden view-section space-y-5">
             <div class="flex items-end justify-between">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-brand-blue mb-1">Wekelijkse check-in</p>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Gewicht</h2>
                 </div>
-                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white shadow-card border border-white text-slate-500">
-                    Elke zaterdag
-                </span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white shadow-card border border-white text-slate-500">Elke zaterdag</span>
             </div>
 
-            <!-- Invoerkaart voor wekelijks gewicht -->
             <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-4">
                 <div class="flex items-center justify-between gap-2">
                     <div>
@@ -475,48 +361,28 @@
                         </svg>
                     </span>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="weight-date-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Datum</label>
-                        <input
-                            type="date"
-                            id="weight-date-input"
-                            class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-sky/25 focus:border-brand-sky transition-all"
-                        >
+                        <input type="date" id="weight-date-input" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-brand-sky/25 focus:border-brand-sky transition-all">
                     </div>
                     <div>
                         <label for="weight-value-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Gewicht (kg)</label>
-                        <input
-                            type="number"
-                            step="0.1"
-                            inputmode="decimal"
-                            id="weight-value-input"
-                            placeholder="Bijv. 78.5"
-                            class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm font-semibold text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-sky/25 focus:border-brand-sky transition-all"
-                        >
+                        <input type="number" step="0.1" inputmode="decimal" id="weight-value-input" placeholder="Bijv. 78.5" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm font-semibold text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-sky/25 focus:border-brand-sky transition-all">
                     </div>
                 </div>
-
-                <button
-                    type="button"
-                    onclick="saveWeightEntry()"
-                    class="btn-sunrise w-full py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn cursor-pointer flex items-center justify-center gap-2"
-                >
+                <button type="button" onclick="saveWeightEntry()" class="btn-sunrise w-full py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn cursor-pointer flex items-center justify-center gap-2">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                     <span>Opslaan</span>
                 </button>
-
-                <!-- Milde feedback melding na opslaan -->
                 <div id="weight-feedback-box" class="hidden rounded-2xl bg-gradient-to-br from-orange-50 via-rose-50 to-sky-50 border border-white px-4 py-3.5 space-y-1">
                     <p class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Milde gedachte</p>
                     <p id="weight-feedback-text" class="text-xs font-medium text-navy-800 leading-relaxed"></p>
                 </div>
             </div>
 
-            <!-- Korte samenvatting: laatste meting & verschil -->
             <div class="grid grid-cols-2 gap-3">
                 <div class="bg-white rounded-3xl p-4 shadow-card border border-white">
                     <p class="text-[11px] font-semibold text-slate-400 mb-1">Laatste meting</p>
@@ -528,83 +394,50 @@
                 </div>
             </div>
 
-            <!-- Grafiek -->
             <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-3">
                 <div class="flex items-center justify-between">
                     <h3 class="text-base font-bold text-navy-900">Verloop</h3>
                     <span class="text-xs font-medium text-slate-400" id="weight-chart-count">0 metingen</span>
                 </div>
-                <div id="weight-chart-container" class="w-full h-44 flex items-center justify-center">
-                    <!-- Populated dynamically by JS -->
-                </div>
+                <div id="weight-chart-container" class="w-full h-44 flex items-center justify-center"></div>
             </div>
 
-            <!-- Lijst van weegmomenten -->
             <div class="space-y-3">
                 <div class="flex items-center justify-between px-1">
                     <h3 class="text-base font-bold text-navy-900">Eerdere metingen</h3>
                     <span class="text-xs font-semibold text-slate-400" id="weight-list-label">0 bewaard</span>
                 </div>
-                <div id="weight-history-list" class="space-y-2.5">
-                    <!-- Populated dynamically -->
-                </div>
+                <div id="weight-history-list" class="space-y-2.5"></div>
             </div>
         </section>
-
     </main>
 
-    <!-- ============================================== -->
-    <!-- MODAL: INZICHT & BEMOEDIGING (HERSTELD)        -->
-    <!-- ============================================== -->
+    <!-- MODAL: INZICHT -->
     <div id="insight-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-navy-900/40 backdrop-blur-sm">
         <div class="animate-modal bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-100 text-center space-y-4">
             <div class="flex justify-center">
-                <div id="modal-icon-badge" class="w-14 h-14 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center shadow-sm">
-                    <!-- Icon populated dynamically -->
-                </div>
+                <div id="modal-icon-badge" class="w-14 h-14 rounded-2xl bg-blue-50 text-brand-blue flex items-center justify-center shadow-sm"></div>
             </div>
-
-            <!-- Prominente gedachte bovenaan -->
             <div class="w-full rounded-2xl bg-gradient-to-br from-orange-50 via-rose-50 to-sky-50 border border-white px-4 py-4 text-center space-y-1 shadow-card">
                 <p class="text-[10px] font-bold uppercase tracking-wider text-rose-500">Gedachte om mee te nemen</p>
                 <p id="modal-quote" class="text-sm sm:text-base italic font-semibold text-navy-900 leading-relaxed"></p>
             </div>
-
             <div class="space-y-1.5">
                 <h3 id="modal-title" class="text-lg font-extrabold text-navy-900">Fijn dat je er even bij stilstond</h3>
                 <p id="modal-text" class="text-sm text-slate-600 leading-relaxed"></p>
             </div>
-
-            <!-- Gekoppelde ACT-waarden badges -->
             <div id="modal-values-wrap" class="hidden pt-1">
                 <p class="text-[11px] font-semibold text-slate-400 mb-2">Vandaag gaf je aandacht aan:</p>
-                <div id="modal-values-badges" class="flex flex-wrap justify-center gap-1.5">
-                    <!-- Populated dynamically -->
-                </div>
+                <div id="modal-values-badges" class="flex flex-wrap justify-center gap-1.5"></div>
             </div>
-
             <div class="grid grid-cols-2 gap-3 pt-2">
-                <button
-                    type="button"
-                    onclick="closeInsightAndGoTo('vandaag')"
-                    class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer"
-                >
-                    Aanpassen
-                </button>
-                <button
-                    type="button"
-                    onclick="closeInsightAndGoTo('overzicht')"
-                    class="py-3 rounded-2xl bg-brand-blue hover:bg-blue-700 text-white font-bold text-sm shadow-btn transition-all cursor-pointer"
-                >
-                    Naar Overzicht
-                </button>
+                <button type="button" onclick="closeInsightAndGoTo('vandaag')" class="py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer">Aanpassen</button>
+                <button type="button" onclick="closeInsightAndGoTo('overzicht')" class="py-3 rounded-2xl bg-brand-blue hover:bg-blue-700 text-white font-bold text-sm shadow-btn transition-all cursor-pointer">Naar Overzicht</button>
             </div>
         </div>
     </div>
 
-    <!-- ============================================== -->
-    <!-- MODAL: INSTELLINGEN (ACTIVITEITEN BEHEREN)     -->
-    <!-- ============================================== -->
+    <!-- MODAL: INSTELLINGEN -->
     <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-navy-900/40 backdrop-blur-sm">
         <div class="animate-modal bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-100 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-4">
@@ -612,69 +445,34 @@
                     <h3 class="text-lg font-extrabold text-navy-900">Activiteiten beheren</h3>
                     <p class="text-xs text-slate-500">Voeg opties toe of verwijder wat niet past</p>
                 </div>
-                <button
-                    type="button"
-                    onclick="closeSettingsModal()"
-                    aria-label="Sluiten"
-                    class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 transition-all cursor-pointer"
-                >
+                <button type="button" onclick="closeSettingsModal()" aria-label="Sluiten" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 transition-all cursor-pointer">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
                     </svg>
                 </button>
             </div>
-
-            <!-- Add new activity form -->
             <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 mb-4 space-y-2.5">
-                <input
-                    type="text"
-                    id="new-activity-name"
-                    placeholder="Nieuwe activiteit, bijv. Lezen of Sporten..."
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue"
-                >
+                <input type="text" id="new-activity-name" placeholder="Nieuwe activiteit, bijv. Lezen of Sporten..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue">
                 <div class="flex items-center gap-2">
-                    <select
-                        id="new-activity-value"
-                        class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy-800 focus:outline-none focus:ring-2 focus:ring-brand-blue/20"
-                    >
+                    <select id="new-activity-value" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy-800 focus:outline-none focus:ring-2 focus:ring-brand-blue/20">
                         <option value="zelfzorg">Waarde: Zelfzorg</option>
                         <option value="verbinding">Waarde: Verbinding</option>
                         <option value="bijdrage">Waarde: Bijdrage / Werk</option>
                         <option value="groei">Waarde: Groei</option>
                         <option value="plezier">Waarde: Plezier / Rust</option>
                     </select>
-                    <button
-                        type="button"
-                        onclick="addCustomActivity()"
-                        class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
-                    >
-                        Toevoegen
-                    </button>
+                    <button type="button" onclick="addCustomActivity()" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">Toevoegen</button>
                 </div>
             </div>
-
-            <!-- Existing activities list -->
-            <div id="settings-activities-list" class="space-y-2 overflow-y-auto flex-1 pr-1">
-                <!-- Populated dynamically -->
-            </div>
-
-            <button
-                type="button"
-                onclick="closeSettingsModal()"
-                class="mt-4 w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer"
-            >
-                Klaar
-            </button>
+            <div id="settings-activities-list" class="space-y-2 overflow-y-auto flex-1 pr-1"></div>
+            <button type="button" onclick="closeSettingsModal()" class="mt-4 w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer">Klaar</button>
         </div>
     </div>
 
-    <!-- ============================================== -->
-    <!-- BOTTOM NAVIGATION BAR (FIXED, NATIVE FEEL)     -->
-    <!-- ============================================== -->
+    <!-- BOTTOM NAV -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-100 shadow-nav nav-safe">
         <div class="max-w-md mx-auto flex items-center justify-around px-4 py-2.5">
-            
             <button id="nav-btn-vandaag" onclick="switchView('vandaag')" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-brand-rose bg-rose-50/90 transition-all cursor-pointer">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 20h9"></path>
@@ -682,7 +480,6 @@
                 </svg>
                 <span class="text-[11px] font-bold">Vandaag</span>
             </button>
-
             <button id="nav-btn-overzicht" onclick="switchView('overzicht')" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 hover:text-navy-800 transition-all cursor-pointer">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 3v18h18"></path>
@@ -692,7 +489,6 @@
                 </svg>
                 <span class="text-[11px] font-bold">Overzicht</span>
             </button>
-
             <button id="nav-btn-gewicht" onclick="switchView('gewicht')" class="flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 hover:text-navy-800 transition-all cursor-pointer">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 17l6-6 4 4 8-8"></path>
@@ -700,27 +496,17 @@
                 </svg>
                 <span class="text-[11px] font-bold">Gewicht</span>
             </button>
-
         </div>
     </nav>
 
-    <!-- ============================================== -->
-    <!-- JAVASCRIPT LOGIC & DATA                        -->
-    <!-- ============================================== -->
     <script>
-        // ---------- VECTOR SVG ICONS (No emojis anywhere!) ----------
         const ICONS = {
             faceGreat: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 3 4 3 4-3 4-3"></path><path d="M8 9.5a1 1 0 0 1 2 0"></path><path d="M14 9.5a1 1 0 0 1 2 0"></path></svg>`,
             faceGood: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>`,
             faceNeutral: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="15" x2="16" y2="15"></line><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>`,
             faceTired: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 16s-1.5-2-4-2-4 2-4 2"></path><line x1="8" y1="9" x2="10" y2="9"></line><line x1="14" y1="9" x2="16" y2="9"></line></svg>`,
             faceStressed: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m8 16 1.3-1.2 1.4 1.2 1.3-1.2 1.3 1.2 1.4-1.2 1.3 1.2"></path><path d="m8 8 2 2"></path><path d="m16 8-2 2"></path></svg>`,
-            sun: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`,
-            leaf: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>`,
             heart: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>`,
-            batteryLow: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="10" x="2" y="7" rx="2" ry="2"></rect><line x1="22" x2="22" y1="11" y2="13"></line><line x1="6" x2="6" y1="11" y2="13"></line></svg>`,
-            zap: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>`,
-            cloudRain: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M16 14v6"></path><path d="M8 14v6"></path><path d="M12 16v6"></path></svg>`,
             shield: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
             users: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
             briefcase: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>`,
@@ -738,12 +524,10 @@
             music: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>`,
             moon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`,
             phone: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>`,
-            pen: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></svg>`,
             sprout: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"></path><path d="M10 20c5.5-2.5.8-6.4 3-10"></path><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path></svg>`,
             film: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg>`
         };
 
-        // Kiest automatisch een passend icoontje op basis van de naam van de activiteit
         function guessActivityIcon(label, fallbackIcon = 'sparkles') {
             const lower = (label || '').toLowerCase();
             if (/wandel|loop|ren|jog|stappen/.test(lower)) return 'footprints';
@@ -764,10 +548,10 @@
             return fallbackIcon;
         }
 
-        // ---------- DATA & STATE ----------
         const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwbwujFM5LSYyPXWukYnqP5VhMIKdqi3c38JSSwjqOPjOv17Fi7gqlm2FLiVaYpjJ47og/exec';
         const STORAGE_KEY = 'yljapp_entries_v1';
         const ACTIVITIES_STORAGE_KEY = 'yljapp_activities_v1';
+        const ACTIVITIES_PRESET_KEY = 'yljapp_activities_preset_v2';
         const WEIGHTS_STORAGE_KEY = 'yljapp_weights_v1';
         const CACHE_CLEANUP_KEY = 'yljapp_dummy_cleaned_v1';
 
@@ -789,13 +573,15 @@
 
         const ACTIVITIES = [
             { id: 'wandelen', label: 'Wandelen', icon: 'footprints', values: ['zelfzorg', 'plezier'] },
-            { id: 'sporten', label: 'Sporten', icon: 'dumbbell', values: ['zelfzorg', 'groei'] },
-            { id: 'lezen', label: 'Lezen', icon: 'book', values: ['plezier', 'groei'] },
-            { id: 'vrienden', label: 'Vrienden / Familie', icon: 'users', values: ['verbinding'] },
+            { id: 'coralien', label: 'Tijd met Coralien', icon: 'heart', values: ['verbinding', 'plezier'] },
+            { id: 'kinderen', label: 'Tijd met kind(eren)', icon: 'users', values: ['verbinding'] },
             { id: 'rust', label: 'Rustmoment', icon: 'moon', values: ['zelfzorg', 'plezier'] },
-            { id: 'werk', label: 'Werk / Studie', icon: 'briefcase', values: ['bijdrage', 'groei'] },
-            { id: 'koken', label: 'Koken / Eten', icon: 'utensils', values: ['zelfzorg'] },
-            { id: 'creatief', label: 'Creatief bezig', icon: 'palette', values: ['plezier', 'groei'] }
+            { id: 'slaap', label: 'Goed geslapen', icon: 'sparkles', values: ['zelfzorg'] },
+            { id: 'werk', label: 'Werk', icon: 'briefcase', values: ['bijdrage', 'groei'] },
+            { id: 'gezond_eten', label: 'Gezond gegeten', icon: 'utensils', values: ['zelfzorg'] },
+            { id: 'creatief', label: 'Creatief bezig', icon: 'palette', values: ['plezier', 'groei'] },
+            { id: 'therapie', label: 'Therapie', icon: 'shield', values: ['groei', 'zelfzorg'] },
+            { id: 'sociaal', label: 'Sociaal contact', icon: 'messageCircle', values: ['verbinding'] }
         ];
 
         const INSIGHTS_BY_EMOTION = {
@@ -889,7 +675,6 @@
             (Array.isArray(list) ? list : []).forEach(rawEntry => {
                 const date = normalizeDateStr(rawEntry && rawEntry.date);
                 if (!date) return;
-                // Latere/nieuwere entry op dezelfde datum overschrijft de vorige
                 map.set(date, {
                     date,
                     emotions: Array.isArray(rawEntry.emotions) ? rawEntry.emotions : [],
@@ -987,7 +772,7 @@
                     const wMap = new Map();
                     data.weights.forEach(w => {
                         const date = normalizeDateStr(w && w.date);
-                        const val = parseFloat(w && w.weight);
+                        const val = parseFloat(String(w && w.weight).replace(',', '.'));
                         if (date && !isNaN(val)) wMap.set(date, { date, weight: val });
                     });
                     weights = Array.from(wMap.values()).sort((a, b) => a.date.localeCompare(b.date));
@@ -1006,6 +791,10 @@
 
         function loadActivities() {
             try {
+                if (!localStorage.getItem(ACTIVITIES_PRESET_KEY)) {
+                    localStorage.removeItem(ACTIVITIES_STORAGE_KEY);
+                    localStorage.setItem(ACTIVITIES_PRESET_KEY, '1');
+                }
                 const raw = localStorage.getItem(ACTIVITIES_STORAGE_KEY);
                 if (raw) {
                     const parsed = JSON.parse(raw);
@@ -1018,6 +807,7 @@
                 console.warn('Kon activiteiten niet lezen:', e);
             }
             activitiesList = [...ACTIVITIES];
+            saveActivitiesToStorage();
         }
 
         function saveActivitiesToStorage() {
@@ -1054,24 +844,19 @@
 
         function isWeightCheckInDay(dateStr) {
             const d = new Date(dateStr + 'T12:00:00');
-            const isSaturday = d.getDay() === 6;
-            const isJanFirst = d.getMonth() === 0 && d.getDate() === 1;
-            return isSaturday || isJanFirst;
+            return d.getDay() === 6 || (d.getMonth() === 0 && d.getDate() === 1);
         }
 
         function saveWeightEntry() {
             const dateInput = document.getElementById('weight-date-input');
             const valInput = document.getElementById('weight-value-input');
-            const dateStr = dateInput.value || getDateStr(0);
+            const dateStr = normalizeDateStr(dateInput.value) || getDateStr(0);
             const rawVal = parseFloat(String(valInput.value).replace(',', '.'));
             if (isNaN(rawVal) || rawVal <= 0) return;
 
             const existingIdx = weights.findIndex(w => w.date === dateStr);
-            if (existingIdx >= 0) {
-                weights[existingIdx].weight = rawVal;
-            } else {
-                weights.push({ date: dateStr, weight: rawVal });
-            }
+            if (existingIdx >= 0) weights[existingIdx].weight = rawVal;
+            else weights.push({ date: dateStr, weight: rawVal });
             weights.sort((a, b) => a.date.localeCompare(b.date));
             saveWeightsToStorage();
             syncToGoogleSheet({ type: 'weight', weight: { date: dateStr, weight: rawVal } });
@@ -1099,15 +884,12 @@
             if (!card) return;
             const todayStr = getDateStr(0);
             const alreadyLogged = weights.some(w => w.date === todayStr);
-            const show = isWeightCheckInDay(todayStr) && !alreadyLogged;
-            card.classList.toggle('hidden', !show);
+            card.classList.toggle('hidden', !(isWeightCheckInDay(todayStr) && !alreadyLogged));
         }
 
         function renderGewicht() {
             const dateInput = document.getElementById('weight-date-input');
-            if (dateInput && !dateInput.value) {
-                dateInput.value = getDateStr(0);
-            }
+            if (dateInput && !dateInput.value) dateInput.value = getDateStr(0);
 
             const sorted = [...weights].sort((a, b) => a.date.localeCompare(b.date));
             const latestEl = document.getElementById('weight-latest-stat');
@@ -1123,12 +905,8 @@
             if (sorted.length === 0) {
                 if (latestEl) latestEl.textContent = '—';
                 if (diffEl) diffEl.textContent = '—';
-                if (chartContainer) {
-                    chartContainer.innerHTML = `<p class="text-xs text-slate-400">Nog geen metingen om een lijn van te tekenen.</p>`;
-                }
-                if (historyList) {
-                    historyList.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center border border-slate-100 shadow-card"><p class="text-xs text-slate-500">Vul hierboven je eerste gewicht in — elke zaterdag (en 1 januari) herinneren we je mild.</p></div>`;
-                }
+                if (chartContainer) chartContainer.innerHTML = `<p class="text-xs text-slate-400">Nog geen metingen om een lijn van te tekenen.</p>`;
+                if (historyList) historyList.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center border border-slate-100 shadow-card"><p class="text-xs text-slate-500">Vul hierboven je eerste gewicht in — elke zaterdag (en 1 januari) herinneren we je mild.</p></div>`;
                 return;
             }
 
@@ -1148,30 +926,18 @@
                 }
             }
 
-            // SVG lijngrafiek
             if (chartContainer) {
-                const width = 560;
-                const height = 160;
-                const padX = 28;
-                const padY = 22;
+                const width = 560, height = 160, padX = 28, padY = 22;
                 const vals = sorted.map(w => w.weight);
-                const minV = Math.min(...vals);
-                const maxV = Math.max(...vals);
+                const minV = Math.min(...vals), maxV = Math.max(...vals);
                 const range = Math.max(0.6, maxV - minV);
-
-                const points = sorted.map((w, i) => {
-                    const x = sorted.length === 1
-                        ? width / 2
-                        : padX + (i / (sorted.length - 1)) * (width - padX * 2);
-                    const y = height - padY - ((w.weight - minV) / range) * (height - padY * 2);
-                    return { x, y, w };
-                });
-
+                const points = sorted.map((w, i) => ({
+                    x: sorted.length === 1 ? width / 2 : padX + (i / (sorted.length - 1)) * (width - padX * 2),
+                    y: height - padY - ((w.weight - minV) / range) * (height - padY * 2),
+                    w
+                }));
                 const polylinePts = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-                const dots = points.map(p => `
-                    <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5" />
-                `).join('');
-
+                const dots = points.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5" />`).join('');
                 chartContainer.innerHTML = `
                     <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
                         <defs>
@@ -1187,7 +953,6 @@
                 `;
             }
 
-            // Historie (nieuwste eerst)
             if (historyList) {
                 const desc = [...sorted].reverse();
                 historyList.innerHTML = desc.map((item, idx) => {
@@ -1207,12 +972,7 @@
                             </div>
                             <div class="flex items-center gap-2">
                                 ${diffHtml}
-                                <button
-                                    type="button"
-                                    onclick="deleteWeightEntry('${item.date}')"
-                                    aria-label="Verwijder meting"
-                                    class="w-7 h-7 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center transition-all cursor-pointer"
-                                >
+                                <button type="button" onclick="deleteWeightEntry('${item.date}')" aria-label="Verwijder meting" class="w-7 h-7 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center transition-all cursor-pointer">
                                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="3 6 5 6 21 6"></polyline>
                                         <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
@@ -1231,17 +991,9 @@
             grid.innerHTML = EMOTIONS.map(em => {
                 const isSelected = selectedEmotions.has(em.id);
                 return `
-                    <button
-                        type="button"
-                        onclick="selectEmotion('${em.id}')"
-                        aria-label="${em.label}"
-                        title="${em.label}"
-                        class="chip-btn aspect-square w-full rounded-2xl border flex items-center justify-center cursor-pointer transition-all ${
-                            isSelected
-                                ? `selected-card ${em.bg} ${em.text} ${em.border} ring-2 ${em.ring}`
-                                : 'bg-slate-50/80 text-slate-400 border-slate-200/60 hover:bg-white hover:border-slate-300'
-                        }"
-                    >
+                    <button type="button" onclick="selectEmotion('${em.id}')" aria-label="${em.label}" title="${em.label}" class="chip-btn aspect-square w-full rounded-2xl border flex items-center justify-center cursor-pointer transition-all ${
+                        isSelected ? `selected-card ${em.bg} ${em.text} ${em.border} ring-2 ${em.ring}` : 'bg-slate-50/80 text-slate-400 border-slate-200/60 hover:bg-white hover:border-slate-300'
+                    }">
                         ${ICONS[em.icon]}
                     </button>
                 `;
@@ -1253,23 +1005,14 @@
             grid.innerHTML = activitiesList.map(act => {
                 const isSelected = selectedActivities.has(act.id);
                 const iconKey = ICONS[act.icon] ? act.icon : 'sparkles';
-                const primaryValId = (act.values || [])[0];
-                const valObj = VALUES.find(v => v.id === primaryValId);
+                const valObj = VALUES.find(v => v.id === (act.values || [])[0]);
                 const valBg = valObj ? valObj.bg : 'bg-slate-100';
                 const valText = valObj ? valObj.text : 'text-slate-500';
                 return `
-                    <button 
-                        type="button"
-                        onclick="toggleActivity('${act.id}')"
-                        class="chip-btn inline-flex items-center gap-2 pl-2 pr-3.5 py-2 rounded-2xl border text-xs font-semibold cursor-pointer ${
-                            isSelected
-                                ? 'bg-brand-blue text-white border-brand-blue shadow-sm'
-                                : 'bg-white text-slate-700 border-slate-200/70 hover:border-slate-300 shadow-card'
-                        }"
-                    >
-                        <span class="w-7 h-7 rounded-xl inline-flex items-center justify-center shrink-0 ${isSelected ? 'bg-white/20 text-white' : `${valBg} ${valText}`}">
-                            ${ICONS[iconKey]}
-                        </span>
+                    <button type="button" onclick="toggleActivity('${act.id}')" class="chip-btn inline-flex items-center gap-2 pl-2 pr-3.5 py-2 rounded-2xl border text-xs font-semibold cursor-pointer ${
+                        isSelected ? 'bg-brand-blue text-white border-brand-blue shadow-sm' : 'bg-white text-slate-700 border-slate-200/70 hover:border-slate-300 shadow-card'
+                    }">
+                        <span class="w-7 h-7 rounded-xl inline-flex items-center justify-center shrink-0 ${isSelected ? 'bg-white/20 text-white' : `${valBg} ${valText}`}">${ICONS[iconKey]}</span>
                         <span>${act.label}</span>
                     </button>
                 `;
@@ -1284,11 +1027,7 @@
                 preview.innerHTML = '<span>Nog geen gevoel gekozen</span>';
                 return;
             }
-            preview.innerHTML = list.map(em => `
-                <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl ${em.bg} ${em.text}" title="${em.label}">
-                    ${ICONS[em.icon].replace('w-8 h-8', 'w-4 h-4')}
-                </span>
-            `).join('') + `<span class="text-slate-500">${list.map(e => e.label).join(' & ')}</span>`;
+            preview.innerHTML = list.map(em => `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl ${em.bg} ${em.text}" title="${em.label}">${ICONS[em.icon].replace('w-8 h-8', 'w-4 h-4')}</span>`).join('') + `<span class="text-slate-500">${list.map(e => e.label).join(' & ')}</span>`;
         }
 
         function renderSecondEmotionsGrid() {
@@ -1296,21 +1035,9 @@
             if (!grid) return;
             grid.innerHTML = EMOTIONS.map(em => {
                 const isSelected = selectedEmotions.has(em.id);
-                return `
-                    <button
-                        type="button"
-                        onclick="toggleAdditionalEmotion('${em.id}')"
-                        aria-label="${em.label}"
-                        title="${em.label}"
-                        class="chip-btn aspect-square w-full rounded-xl border flex items-center justify-center cursor-pointer transition-all ${
-                            isSelected
-                                ? `selected-card ${em.bg} ${em.text} ${em.border} ring-2 ${em.ring}`
-                                : 'bg-white text-slate-400 border-slate-200/60 hover:border-slate-300'
-                        }"
-                    >
-                        ${ICONS[em.icon].replace('w-8 h-8', 'w-6 h-6')}
-                    </button>
-                `;
+                return `<button type="button" onclick="toggleAdditionalEmotion('${em.id}')" aria-label="${em.label}" title="${em.label}" class="chip-btn aspect-square w-full rounded-xl border flex items-center justify-center cursor-pointer transition-all ${
+                    isSelected ? `selected-card ${em.bg} ${em.text} ${em.border} ring-2 ${em.ring}` : 'bg-white text-slate-400 border-slate-200/60 hover:border-slate-300'
+                }">${ICONS[em.icon].replace('w-8 h-8', 'w-6 h-6')}</button>`;
             }).join('');
         }
 
@@ -1322,11 +1049,8 @@
         }
 
         function toggleAdditionalEmotion(id) {
-            if (selectedEmotions.has(id) && selectedEmotions.size > 1) {
-                selectedEmotions.delete(id);
-            } else {
-                selectedEmotions.add(id);
-            }
+            if (selectedEmotions.has(id) && selectedEmotions.size > 1) selectedEmotions.delete(id);
+            else selectedEmotions.add(id);
             renderEmotions();
             renderSecondEmotionsGrid();
             renderSelectedEmotionsPreview();
@@ -1351,31 +1075,18 @@
             const el = document.getElementById('gratitude-suggestions');
             if (!el) return;
             const set = GRATITUDE_SUGGESTION_SETS[gratitudeSuggestionIndex] || GRATITUDE_SUGGESTION_SETS[0];
-            el.innerHTML = set.map(text => `
-                <button
-                    type="button"
-                    onclick="useGratitudeSuggestion('${text.replace(/'/g, "\\'")}')"
-                    class="px-3 py-1.5 rounded-xl bg-pink-50/70 text-brand-pink text-xs font-semibold hover:bg-pink-100 transition-all cursor-pointer"
-                >
-                    ${text}
-                </button>
-            `).join('');
+            el.innerHTML = set.map(text => `<button type="button" onclick="useGratitudeSuggestion('${text.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-pink-50/70 text-brand-pink text-xs font-semibold hover:bg-pink-100 transition-all cursor-pointer">${text}</button>`).join('');
         }
 
         function useGratitudeSuggestion(text) {
             const input = document.getElementById('gratitude-input');
-            if (input) {
-                input.value = text;
-                input.focus();
-            }
+            if (input) { input.value = text; input.focus(); }
         }
 
         function selectEmotion(id) {
             selectedEmotions = new Set([id]);
             renderEmotions();
-            setTimeout(() => {
-                goToStep(2);
-            }, 180);
+            setTimeout(() => goToStep(2), 180);
         }
 
         function toggleActivity(id) {
@@ -1388,9 +1099,7 @@
             const derived = new Set();
             activityIds.forEach(actId => {
                 const act = activitiesList.find(a => a.id === actId);
-                if (act && act.values) {
-                    act.values.forEach(v => derived.add(v));
-                }
+                if (act && act.values) act.values.forEach(v => derived.add(v));
             });
             return Array.from(derived);
         }
@@ -1412,10 +1121,7 @@
             const listEl = document.getElementById('settings-activities-list');
             listEl.innerHTML = activitiesList.map(act => {
                 const iconKey = ICONS[act.icon] ? act.icon : 'sparkles';
-                const valLabels = (act.values || [])
-                    .map(vId => VALUES.find(v => v.id === vId)?.label)
-                    .filter(Boolean)
-                    .join(', ');
+                const valLabels = (act.values || []).map(vId => VALUES.find(v => v.id === vId)?.label).filter(Boolean).join(', ');
                 return `
                     <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-100">
                         <div class="flex items-center gap-2.5 min-w-0">
@@ -1425,12 +1131,7 @@
                                 <p class="text-[11px] text-slate-400 truncate">${valLabels || 'Geen waarde'}</p>
                             </div>
                         </div>
-                        <button
-                            type="button"
-                            onclick="deleteCustomActivity('${act.id}')"
-                            aria-label="Verwijder ${act.label}"
-                            class="w-7 h-7 rounded-xl bg-white border border-slate-200/70 text-slate-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center shrink-0 transition-all cursor-pointer"
-                        >
+                        <button type="button" onclick="deleteCustomActivity('${act.id}')" aria-label="Verwijder ${act.label}" class="w-7 h-7 rounded-xl bg-white border border-slate-200/70 text-slate-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center shrink-0 transition-all cursor-pointer">
                             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="3 6 5 6 21 6"></polyline>
                                 <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
@@ -1448,18 +1149,14 @@
             const valueSelect = document.getElementById('new-activity-value');
             const label = nameInput.value.trim();
             if (!label) return;
-
-            const id = 'act_' + Date.now();
             const valId = valueSelect.value;
             const valueObj = VALUES.find(v => v.id === valId);
-
             activitiesList.push({
-                id,
+                id: 'act_' + Date.now(),
                 label,
                 icon: guessActivityIcon(label, valueObj ? valueObj.icon : 'sparkles'),
                 values: [valId]
             });
-
             nameInput.value = '';
             saveActivitiesToStorage();
             renderActivities();
@@ -1475,9 +1172,7 @@
         }
 
         function goToStep(step) {
-            if (step > 1 && selectedEmotions.size === 0) {
-                return;
-            }
+            if (step > 1 && selectedEmotions.size === 0) return;
             currentStep = step;
             [1, 2, 3].forEach(s => {
                 const card = document.getElementById(`step-card-${s}`);
@@ -1490,19 +1185,13 @@
                     card.classList.add('hidden');
                 }
             });
-
             const indicator = document.getElementById('step-indicator');
             if (indicator) indicator.textContent = `Stap ${step} van 3`;
-
             const bar = document.getElementById('step-progress-bar');
             if (bar) bar.style.width = `${(step / 3) * 100}%`;
-
-            if (step === 2) {
-                renderSelectedEmotionsPreview();
-            }
+            if (step === 2) renderSelectedEmotionsPreview();
         }
 
-        // Pre-fill form for a given date (defaults to today)
         function hydrateTodayForm(targetDateStr = null) {
             const todayStr = getDateStr(0);
             activeDateStr = targetDateStr || todayStr;
@@ -1539,20 +1228,12 @@
             if (event) event.stopPropagation();
             const norm = normalizeDateStr(dateStr);
             if (!norm) return;
-
             entries = entries.filter(e => e.date !== norm);
             saveEntriesToStorage();
             syncToGoogleSheet({ type: 'deleteEntry', date: norm });
-
-            if (activeDateStr === norm) {
-                hydrateTodayForm(getDateStr(0));
-            } else {
-                updateStreakBadge();
-            }
-
-            if (!document.getElementById('view-overzicht').classList.contains('hidden')) {
-                renderOverzicht();
-            }
+            if (activeDateStr === norm) hydrateTodayForm(getDateStr(0));
+            else updateStreakBadge();
+            if (!document.getElementById('view-overzicht').classList.contains('hidden')) renderOverzicht();
         }
 
         function updateStreakBadge() {
@@ -1560,34 +1241,21 @@
             document.getElementById('streak-count').textContent = `${count} ${count === 1 ? 'check-in' : 'check-ins'}`;
         }
 
-        // ---------- SAVE & GENERATE INSIGHT ----------
         function saveEntry() {
-            if (selectedEmotions.size === 0) {
-                goToStep(1);
-                return;
-            }
-
+            if (selectedEmotions.size === 0) { goToStep(1); return; }
             const entryDate = activeDateStr || getDateStr(0);
             const activityArr = Array.from(selectedActivities);
-            const derivedValues = deriveValuesFromActivities(activityArr);
-
             const newEntry = {
                 date: entryDate,
                 emotions: Array.from(selectedEmotions),
-                values: derivedValues,
+                values: deriveValuesFromActivities(activityArr),
                 activities: activityArr,
                 note: '',
                 gratitude: document.getElementById('gratitude-input').value.trim()
             };
-
             const existingIdx = entries.findIndex(e => e.date === entryDate);
-            if (existingIdx >= 0) {
-                entries[existingIdx] = newEntry;
-            } else {
-                entries.unshift(newEntry);
-            }
-
-            // Sort newest first
+            if (existingIdx >= 0) entries[existingIdx] = newEntry;
+            else entries.unshift(newEntry);
             entries.sort((a, b) => b.date.localeCompare(a.date));
             saveEntriesToStorage();
             syncToGoogleSheet({ type: 'entry', entry: newEntry });
@@ -1600,40 +1268,27 @@
             const emotionObj = EMOTIONS.find(e => e.id === primaryEmotionId) || EMOTIONS[0];
             const pool = INSIGHTS_BY_EMOTION[primaryEmotionId] || INSIGHTS_BY_EMOTION.rustig;
             let text = pool[Math.floor(Math.random() * pool.length)];
-
-            // Append value affirmation if selected
-            if (entry.values && entry.values.length > 0) {
-                const firstVal = entry.values[0];
-                if (VALUE_ADDONS[firstVal]) {
-                    text += " " + VALUE_ADDONS[firstVal];
-                }
+            if (entry.values && entry.values.length > 0 && VALUE_ADDONS[entry.values[0]]) {
+                text += ' ' + VALUE_ADDONS[entry.values[0]];
             }
-
             const badge = document.getElementById('modal-icon-badge');
             badge.className = `w-14 h-14 rounded-2xl ${emotionObj.bg} ${emotionObj.text} flex items-center justify-center shadow-sm`;
             badge.innerHTML = ICONS[emotionObj.icon];
-
-            document.getElementById('modal-title').textContent = `Fijn dat je er even bij stilstond`;
+            document.getElementById('modal-title').textContent = 'Fijn dat je er even bij stilstond';
             document.getElementById('modal-text').textContent = text;
-
             const quoteEl = document.getElementById('modal-quote');
-            if (quoteEl) {
-                quoteEl.textContent = INSPIRING_QUOTES[Math.floor(Math.random() * INSPIRING_QUOTES.length)];
-            }
-
+            if (quoteEl) quoteEl.textContent = INSPIRING_QUOTES[Math.floor(Math.random() * INSPIRING_QUOTES.length)];
             const valuesWrap = document.getElementById('modal-values-wrap');
             const valuesBadges = document.getElementById('modal-values-badges');
             if (entry.values && entry.values.length > 0) {
                 valuesBadges.innerHTML = entry.values.map(vId => {
                     const vObj = VALUES.find(v => v.id === vId);
-                    if (!vObj) return '';
-                    return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${vObj.bg} ${vObj.text}">${ICONS[vObj.icon]}${vObj.label}</span>`;
+                    return vObj ? `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${vObj.bg} ${vObj.text}">${ICONS[vObj.icon]}${vObj.label}</span>` : '';
                 }).join('');
                 valuesWrap.classList.remove('hidden');
             } else {
                 valuesWrap.classList.add('hidden');
             }
-
             const modal = document.getElementById('insight-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1646,7 +1301,6 @@
             switchView(view);
         }
 
-        // ---------- NAVIGATION ----------
         function switchView(viewName) {
             const viewVandaag = document.getElementById('view-vandaag');
             const viewOverzicht = document.getElementById('view-overzicht');
@@ -1654,7 +1308,6 @@
             const btnVandaag = document.getElementById('nav-btn-vandaag');
             const btnOverzicht = document.getElementById('nav-btn-overzicht');
             const btnGewicht = document.getElementById('nav-btn-gewicht');
-
             const activeBtnClass = 'flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-brand-rose bg-rose-50/90 transition-all duration-300 cursor-pointer';
             const inactiveBtnClass = 'flex flex-col items-center gap-1 px-4 py-1.5 rounded-2xl text-slate-400 hover:text-navy-800 transition-all duration-300 cursor-pointer';
 
@@ -1686,17 +1339,14 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ---------- OVERZICHT RENDERING ----------
         function switchPeriod(period) {
             currentPeriod = period;
             ['week', 'month', 'year'].forEach(p => {
                 const btn = document.getElementById(`period-${p}`);
                 if (!btn) return;
-                if (p === period) {
-                    btn.className = 'px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-orange-400 to-rose-500 text-white shadow-sm transition-all cursor-pointer';
-                } else {
-                    btn.className = 'px-3.5 py-1.5 rounded-xl text-slate-500 hover:text-navy-900 transition-all cursor-pointer';
-                }
+                btn.className = p === period
+                    ? 'px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-orange-400 to-rose-500 text-white shadow-sm transition-all cursor-pointer'
+                    : 'px-3.5 py-1.5 rounded-xl text-slate-500 hover:text-navy-900 transition-all cursor-pointer';
             });
             renderOverzicht();
         }
@@ -1709,12 +1359,9 @@
                 return { list: entries.filter(e => last7.has(e.date)), totalDays: 7, label: 'deze week', title: 'Laatste 7 dagen' };
             }
             if (currentPeriod === 'month') {
-                const y = now.getFullYear();
-                const m = now.getMonth();
+                const y = now.getFullYear(), m = now.getMonth();
                 const prefix = `${y}-${String(m + 1).padStart(2, '0')}`;
-                const totalDays = new Date(y, m + 1, 0).getDate();
-                const monthName = capitalize(now.toLocaleDateString('nl-NL', { month: 'long' }));
-                return { list: entries.filter(e => e.date.startsWith(prefix)), totalDays, label: 'deze maand', title: monthName };
+                return { list: entries.filter(e => e.date.startsWith(prefix)), totalDays: new Date(y, m + 1, 0).getDate(), label: 'deze maand', title: capitalize(now.toLocaleDateString('nl-NL', { month: 'long' })) };
             }
             const yStr = String(now.getFullYear());
             return { list: entries.filter(e => e.date.startsWith(yStr)), totalDays: 365, label: 'dit jaar', title: `Jaar ${yStr}` };
@@ -1731,35 +1378,22 @@
             const { list, totalDays, label, title } = getPeriodEntries();
             const loggedCount = list.length;
             const pct = Math.min(100, Math.round((loggedCount / totalDays) * 100));
-
             document.getElementById('ring-percent').textContent = `${pct}%`;
             document.getElementById('ring-sublabel').textContent = label;
             document.getElementById('ring-title').textContent = title;
             document.getElementById('ring-days-count').textContent = `${loggedCount} ${loggedCount === 1 ? 'dag' : 'dagen'}`;
-
-            // Segmented SVG ring (7 crisp segments for week, smooth ring for month/year)
             const svg = document.getElementById('progress-ring-svg');
-            const radius = 48;
-            const circumference = 2 * Math.PI * radius;
-
+            const radius = 48, circumference = 2 * Math.PI * radius;
             if (currentPeriod === 'week') {
-                const segments = 7;
-                const gap = 8;
-                const segLen = (circumference / segments) - gap;
+                const segments = 7, gap = 8, segLen = (circumference / segments) - gap;
                 let paths = '';
                 for (let i = 0; i < segments; i++) {
-                    const offset = -(i * (circumference / segments));
-                    const isFilled = i < loggedCount;
-                    const color = isFilled ? '#F43F5E' : '#F1F5F9';
-                    paths += `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="${color}" stroke-width="11" stroke-linecap="butt" stroke-dasharray="${segLen} ${circumference}" stroke-dashoffset="${offset}" />`;
+                    paths += `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="${i < loggedCount ? '#F43F5E' : '#F1F5F9'}" stroke-width="11" stroke-linecap="butt" stroke-dasharray="${segLen} ${circumference}" stroke-dashoffset="${-(i * (circumference / segments))}" />`;
                 }
                 svg.innerHTML = paths;
             } else {
                 const dash = (pct / 100) * circumference;
-                svg.innerHTML = `
-                    <circle cx="60" cy="60" r="${radius}" fill="none" stroke="#F1F5F9" stroke-width="11" />
-                    <circle cx="60" cy="60" r="${radius}" fill="none" stroke="#F43F5E" stroke-width="11" stroke-linecap="round" stroke-dasharray="${dash} ${circumference}" />
-                `;
+                svg.innerHTML = `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="#F1F5F9" stroke-width="11" /><circle cx="60" cy="60" r="${radius}" fill="none" stroke="#F43F5E" stroke-width="11" stroke-linecap="round" stroke-dasharray="${dash} ${circumference}" />`;
             }
         }
 
@@ -1767,51 +1401,26 @@
             const card = document.getElementById('period-calendar-card');
             const grid = document.getElementById('period-calendar-grid');
             if (!card || !grid) return;
-
-            if (currentPeriod === 'year') {
-                card.classList.add('hidden');
-                return;
-            }
+            if (currentPeriod === 'year') { card.classList.add('hidden'); return; }
             card.classList.remove('hidden');
-
             const days = [];
             if (currentPeriod === 'week') {
-                for (let i = 6; i >= 0; i--) {
-                    days.push(getDateStr(-i));
-                }
+                for (let i = 6; i >= 0; i--) days.push(getDateStr(-i));
             } else {
-                const now = new Date();
-                const y = now.getFullYear();
-                const m = now.getMonth();
-                const total = now.getDate();
-                for (let d = 1; d <= total; d++) {
-                    days.push(`${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
-                }
+                const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+                for (let d = 1; d <= now.getDate(); d++) days.push(`${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
             }
-
             grid.innerHTML = days.map(dateStr => {
                 const entry = entries.find(e => e.date === dateStr);
                 const dObj = new Date(dateStr + 'T12:00:00');
-                const dayNum = dObj.getDate();
-                const dayShort = dObj.toLocaleDateString('nl-NL', { weekday: 'short' }).slice(0, 2);
                 const primaryEm = entry ? EMOTIONS.find(e => e.id === (entry.emotions || [])[0]) : null;
                 const isToday = dateStr === getDateStr(0);
-
                 return `
-                    <button
-                        type="button"
-                        onclick="editDate('${dateStr}')"
-                        title="${capitalize(formatDutchDate(dateStr))}${entry ? ' (ingevuld)' : ' (nog leeg)'}"
-                        class="chip-btn flex flex-col items-center justify-center rounded-2xl py-2 px-1 border text-xs cursor-pointer ${
-                            entry && primaryEm
-                                ? `${primaryEm.bg} ${primaryEm.text} border-transparent font-bold shadow-sm`
-                                : isToday
-                                    ? 'bg-white text-brand-rose border-rose-300 font-bold'
-                                    : 'bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-white hover:text-navy-800'
-                        }"
-                    >
-                        <span class="text-[9px] uppercase tracking-wider opacity-70">${dayShort}</span>
-                        <span class="text-sm font-extrabold leading-tight">${dayNum}</span>
+                    <button type="button" onclick="editDate('${dateStr}')" title="${capitalize(formatDutchDate(dateStr))}${entry ? ' (ingevuld)' : ' (nog leeg)'}" class="chip-btn flex flex-col items-center justify-center rounded-2xl py-2 px-1 border text-xs cursor-pointer ${
+                        entry && primaryEm ? `${primaryEm.bg} ${primaryEm.text} border-transparent font-bold shadow-sm` : isToday ? 'bg-white text-brand-rose border-rose-300 font-bold' : 'bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-white hover:text-navy-800'
+                    }">
+                        <span class="text-[9px] uppercase tracking-wider opacity-70">${dObj.toLocaleDateString('nl-NL', { weekday: 'short' }).slice(0, 2)}</span>
+                        <span class="text-sm font-extrabold leading-tight">${dObj.getDate()}</span>
                     </button>
                 `;
             }).join('');
@@ -1836,22 +1445,16 @@
             const items = currentStatsTab === 'values' ? VALUES : EMOTIONS;
             const { list: periodEntries } = getPeriodEntries();
             const totalEntries = Math.max(1, periodEntries.length);
-
-            const counts = items.map(item => {
-                const count = periodEntries.filter(e => {
-                    const arr = currentStatsTab === 'values' ? (e.values || []) : (e.emotions || []);
-                    return arr.includes(item.id);
-                }).length;
-                return { ...item, count };
-            }).sort((a, b) => b.count - a.count);
+            const counts = items.map(item => ({
+                ...item,
+                count: periodEntries.filter(e => (currentStatsTab === 'values' ? (e.values || []) : (e.emotions || [])).includes(item.id)).length
+            })).sort((a, b) => b.count - a.count);
 
             container.innerHTML = counts.map(item => {
                 const widthPct = Math.round((item.count / totalEntries) * 100);
                 return `
                     <div class="flex items-center gap-3.5">
-                        <span class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center text-white shadow-sm" style="background-color: ${item.color}">
-                            ${ICONS[item.icon]}
-                        </span>
+                        <span class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center text-white shadow-sm" style="background-color: ${item.color}">${ICONS[item.icon]}</span>
                         <div class="flex-1 min-w-0">
                             <div class="flex items-baseline justify-between mb-1.5">
                                 <span class="text-sm font-bold text-navy-900 truncate">${item.label}</span>
@@ -1869,51 +1472,31 @@
         function renderTimeline() {
             const container = document.getElementById('timeline-container');
             document.getElementById('total-entries-label').textContent = `${entries.length} ${entries.length === 1 ? 'dag' : 'dagen'} bewaard`;
-
             if (entries.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-8 text-center border border-slate-100 shadow-card">
-                        <p class="text-sm text-slate-500">Je hebt nog geen dagen opgeslagen. Vul je eerste check-in in bij Vandaag!</p>
-                    </div>
-                `;
+                container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-slate-100 shadow-card"><p class="text-sm text-slate-500">Je hebt nog geen dagen opgeslagen. Vul je eerste check-in in bij Vandaag!</p></div>`;
                 return;
             }
-
-            const todayStr = getDateStr(0);
-            const yesterdayStr = getDateStr(-1);
-
+            const todayStr = getDateStr(0), yesterdayStr = getDateStr(-1);
             container.innerHTML = entries.map(entry => {
                 let dateTitle = capitalize(formatDutchDate(entry.date));
                 if (entry.date === todayStr) dateTitle = `Vandaag — ${formatDutchDate(entry.date)}`;
                 else if (entry.date === yesterdayStr) dateTitle = `Gisteren — ${formatDutchDate(entry.date)}`;
-
                 const primaryEm = EMOTIONS.find(e => e.id === (entry.emotions || [])[0]) || EMOTIONS[0];
-                
                 const emBadges = (entry.emotions || []).map(id => {
                     const obj = EMOTIONS.find(e => e.id === id);
                     return obj ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${obj.bg} ${obj.text}">${obj.label.split(' / ')[0]}</span>` : '';
                 }).join('');
-
                 const valChips = (entry.values || []).map(id => {
                     const obj = VALUES.find(v => v.id === id);
                     return obj ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">${obj.label}</span>` : '';
                 }).join('');
-
                 return `
                     <article onclick="editDate('${entry.date}')" class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-100/80 flex gap-3.5 items-start hover:border-rose-200 transition-all cursor-pointer">
-                        <div class="w-11 h-11 rounded-2xl shrink-0 ${primaryEm.bg} ${primaryEm.text} flex items-center justify-center">
-                            ${ICONS[primaryEm.icon]}
-                        </div>
+                        <div class="w-11 h-11 rounded-2xl shrink-0 ${primaryEm.bg} ${primaryEm.text} flex items-center justify-center">${ICONS[primaryEm.icon]}</div>
                         <div class="flex-1 min-w-0">
                             <div class="flex items-center justify-between gap-2 mb-1">
                                 <p class="text-xs font-bold text-slate-400">${dateTitle}</p>
-                                <button
-                                    type="button"
-                                    onclick="deleteEntry('${entry.date}', event)"
-                                    aria-label="Verwijder check-in van ${dateTitle}"
-                                    title="Verwijderen"
-                                    class="w-7 h-7 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center shrink-0 transition-all cursor-pointer"
-                                >
+                                <button type="button" onclick="deleteEntry('${entry.date}', event)" aria-label="Verwijder check-in van ${dateTitle}" title="Verwijderen" class="w-7 h-7 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center shrink-0 transition-all cursor-pointer">
                                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="3 6 5 6 21 6"></polyline>
                                         <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
@@ -1922,24 +1505,15 @@
                                     </svg>
                                 </button>
                             </div>
-                            <div class="flex flex-wrap gap-1.5 mb-2">
-                                ${emBadges}
-                                ${valChips}
-                            </div>
+                            <div class="flex flex-wrap gap-1.5 mb-2">${emBadges}${valChips}</div>
                             ${entry.note ? `<p class="text-xs text-navy-800 font-medium mb-1.5 leading-relaxed">${entry.note}</p>` : ''}
-                            ${entry.gratitude ? `
-                                <div class="flex items-start gap-1.5 mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
-                                    <span class="text-brand-pink shrink-0 mt-0.5">${ICONS.heart.replace('w-5 h-5', 'w-3.5 h-3.5')}</span>
-                                    <span class="italic leading-relaxed">${entry.gratitude}</span>
-                                </div>
-                            ` : ''}
+                            ${entry.gratitude ? `<div class="flex items-start gap-1.5 mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600"><span class="text-brand-pink shrink-0 mt-0.5">${ICONS.heart.replace('w-5 h-5', 'w-3.5 h-3.5')}</span><span class="italic leading-relaxed">${entry.gratitude}</span></div>` : ''}
                         </div>
                     </article>
                 `;
             }).join('');
         }
 
-        // ---------- INIT ----------
         window.onload = function() {
             loadActivities();
             loadEntries();
@@ -1947,7 +1521,6 @@
             hydrateTodayForm();
             updateWeightReminder();
             loadFromGoogleSheet();
-
             if ('serviceWorker' in navigator) {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
             }
