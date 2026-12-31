@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl">
-<head>A
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>YljApp</title>
@@ -835,6 +835,11 @@
         // Laad opgeslagen check-ins (zonder dummy data)
         function loadEntries() {
             try {
+                // Eenmalig oude voorbeeld-data uit het geheugen halen
+                if (!localStorage.getItem('yljapp_cleaned_v1')) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    localStorage.setItem('yljapp_cleaned_v1', '1');
+                }
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     entries = JSON.parse(raw);
