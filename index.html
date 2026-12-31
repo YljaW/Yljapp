@@ -202,6 +202,15 @@
                     <p class="text-xs text-slate-500 mt-1">Tik op het gezichtje dat het beste past bij jouw dag</p>
                 </div>
                 <div id="emotions-grid" class="grid grid-cols-5 gap-2 sm:gap-3 py-2"></div>
+                <div id="step-1-next-wrap" class="hidden pt-1">
+                    <button
+                        type="button"
+                        onclick="goToStep(2)"
+                        class="btn-sunrise w-full py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn cursor-pointer"
+                    >
+                        Volgende
+                    </button>
+                </div>
             </div>
 
             <!-- STEP 2 -->
@@ -1165,6 +1174,10 @@
                     </button>
                 `;
             }).join('');
+            const nextWrap = document.getElementById('step-1-next-wrap');
+            if (nextWrap) {
+                nextWrap.classList.toggle('hidden', selectedEmotions.size === 0);
+            }
         }
 
         function renderActivities() {
