@@ -213,6 +213,58 @@
                 </div>
             </div>
 
+            <!-- STEP 2 -->
+            <div id="step-card-2" class="hidden step-animate-in bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-5">
+                <div>
+                    <h3 class="text-lg font-bold text-navy-900">Wat heb ik gedaan?</h3>
+                    <p class="text-xs text-slate-500 mt-1">Kies wat vandaag aandacht kreeg (meerdere mogelijk)</p>
+                </div>
+                <div id="activities-container" class="flex flex-wrap gap-2"></div>
+                <div>
+                    <input
+                        type="text"
+                        id="note-input"
+                        placeholder="Kort noteren wat je nog kwijt wilt (optioneel)"
+                        class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-rose/20 focus:border-brand-rose transition-all"
+                    >
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <button type="button" onclick="goToStep(1)" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer">
+                        Vorige
+                    </button>
+                    <button type="button" onclick="goToStep(3)" class="btn-sunrise py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn cursor-pointer">
+                        Volgende
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3 -->
+            <div id="step-card-3" class="hidden step-animate-in bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-5">
+                <div>
+                    <h3 class="text-lg font-bold text-navy-900">Waar ben ik dankbaar voor?</h3>
+                    <p class="text-xs text-slate-500 mt-1">Eén klein lichtpuntje is al genoeg</p>
+                </div>
+                <div id="gratitude-inputs-list" class="space-y-2.5"></div>
+                <button type="button" onclick="addGratitudeField()" class="text-xs font-bold text-brand-rose hover:text-rose-600 inline-flex items-center gap-1 cursor-pointer">
+                    <span>+ Nog een lichtpuntje toevoegen</span>
+                </button>
+                <div class="pt-1 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-slate-400">Inspiratie nodig?</span>
+                        <button type="button" onclick="refreshGratitudeSuggestions()" class="text-[11px] font-bold text-brand-blue hover:underline cursor-pointer">Andere ideetjes</button>
+                    </div>
+                    <div id="gratitude-suggestions" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button type="button" onclick="goToStep(2)" class="py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer">
+                        Vorige
+                    </button>
+                    <button type="button" onclick="saveEntry()" class="btn-sunrise py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn cursor-pointer">
+                        Opslaan
+                    </button>
+                </div>
+            </div>
+
             <p id="sync-status-wrap" class="hidden text-center text-[11px] text-amber-600 font-medium pt-1">
                 <span id="sync-status-label"></span>
             </p>
@@ -847,19 +899,172 @@
             if (backBtn) backBtn.classList.toggle('hidden', isToday);
 
             const existing = entries.find(e => e.date === activeDateStr);
+            const noteInput = document.getElementById('note-input');
             if (existing) {
                 selectedEmotions = new Set(Array.isArray(existing.emotions) ? existing.emotions : []);
                 selectedActivities = new Set(Array.isArray(existing.activities) ? existing.activities : []);
                 gratitudeItems = parseGratitudeText(existing.gratitude);
+                if (noteInput) noteInput.value = existing.note || '';
             } else {
                 selectedEmotions = new Set();
                 selectedActivities = new Set();
                 gratitudeItems = [''];
+                if (noteInput) noteInput.value = '';
             }
 
             renderEmotions();
+            renderActivities();
+            renderGratitudeFields();
+            renderGratitudeSuggestions();
             updateStreakBadge();
             if (typeof goToStep === 'function') goToStep(1);
+        }
+
+        function renderActivities() {
+            const container = document.getElementById('activities-container');
+            if (!container) return;
+            container.innerHTML = activitiesList.map(act => {
+                const isSelected = selectedActivities.has(act.id);
+                const iconSvg = ICONS[act.icon] || ICONS.sparkles;
+                return `
+                    <button
+                        type="button"
+                        onclick="toggleActivity('${act.id}')"
+                        class="chip-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border text-xs font-bold cursor-pointer ${
+                            isSelected
+                                ? 'bg-gradient-to-r from-orange-400 to-rose-500 text-white border-transparent shadow-sm'
+                                : 'bg-slate-50 text-navy-800 border-slate-200/70 hover:bg-white'
+                        }"
+                    >
+                        <span>${iconSvg}</span>
+                        <span>${act.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleActivity(id) {
+            if (selectedActivities.has(id)) selectedActivities.delete(id);
+            else selectedActivities.add(id);
+            renderActivities();
+        }
+
+        function renderGratitudeSuggestions() {
+            const container = document.getElementById('gratitude-suggestions');
+            if (!container) return;
+            const list = GRATITUDE_SUGGESTION_SETS[gratitudeSuggestionIndex % GRATITUDE_SUGGESTION_SETS.length];
+            container.innerHTML = list.map(text => `
+                <button
+                    type="button"
+                    onclick="useGratitudeSuggestion('${text.replace(/'/g, "\\'")}')"
+                    class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-brand-rose text-[11px] font-semibold transition-all cursor-pointer"
+                >
+                    + ${text}
+                </button>
+            `).join('');
+        }
+
+        function refreshGratitudeSuggestions() {
+            gratitudeSuggestionIndex = (gratitudeSuggestionIndex + 1) % GRATITUDE_SUGGESTION_SETS.length;
+            renderGratitudeSuggestions();
+        }
+
+        function useGratitudeSuggestion(text) {
+            const emptyIdx = gratitudeItems.findIndex(item => !String(item || '').trim());
+            if (emptyIdx !== -1) gratitudeItems[emptyIdx] = text;
+            else gratitudeItems.push(text);
+            renderGratitudeFields();
+        }
+
+        function saveEntry() {
+            const emotionsArr = Array.from(selectedEmotions);
+            if (emotionsArr.length === 0) {
+                goToStep(1);
+                return;
+            }
+            const activitiesArr = Array.from(selectedActivities);
+            const valueSet = new Set();
+            activitiesArr.forEach(actId => {
+                const act = activitiesList.find(a => a.id === actId);
+                if (act && Array.isArray(act.values)) act.values.forEach(v => valueSet.add(v));
+            });
+            const noteInput = document.getElementById('note-input');
+            const note = noteInput ? noteInput.value.trim() : '';
+            const gratitude = gratitudeItems.map(s => String(s || '').trim()).filter(Boolean).join('\n');
+
+            const entry = {
+                date: activeDateStr || getDateStr(0),
+                emotions: emotionsArr,
+                values: Array.from(valueSet),
+                activities: activitiesArr,
+                note,
+                gratitude
+            };
+
+            const idx = entries.findIndex(e => e.date === entry.date);
+            if (idx !== -1) entries[idx] = entry;
+            else entries.push(entry);
+            entries = dedupeEntriesByDate(entries);
+            saveEntriesToStorage();
+            updateStreakBadge();
+            syncToGoogleSheet({ type: 'entry', entry });
+            showInsightModal(entry);
+        }
+
+        function deleteEntry(dateStr, event) {
+            if (event) event.stopPropagation();
+            entries = entries.filter(e => e.date !== dateStr);
+            saveEntriesToStorage();
+            updateStreakBadge();
+            syncToGoogleSheet({ type: 'deleteEntry', date: dateStr });
+            renderOverzicht();
+        }
+
+        function showInsightModal(entry) {
+            const modal = document.getElementById('insight-modal');
+            if (!modal) return;
+            const primaryEmId = entry.emotions[0];
+            const primaryEm = EMOTIONS.find(e => e.id === primaryEmId) || EMOTIONS[0];
+            const iconBadge = document.getElementById('modal-icon-badge');
+            if (iconBadge) {
+                iconBadge.className = `w-14 h-14 rounded-2xl ${primaryEm.bg} ${primaryEm.text} flex items-center justify-center shadow-sm`;
+                iconBadge.innerHTML = ICONS[primaryEm.icon];
+            }
+            const quoteEl = document.getElementById('modal-quote');
+            if (quoteEl) quoteEl.textContent = INSPIRING_QUOTES[Math.floor(Math.random() * INSPIRING_QUOTES.length)];
+
+            const msgs = INSIGHTS_BY_EMOTION[primaryEmId] || INSIGHTS_BY_EMOTION.neutraal;
+            let text = msgs[Math.floor(Math.random() * msgs.length)];
+            if (entry.values.length > 0 && VALUE_ADDONS[entry.values[0]]) {
+                text += ' ' + VALUE_ADDONS[entry.values[0]];
+            }
+            const textEl = document.getElementById('modal-text');
+            if (textEl) textEl.textContent = text;
+
+            const wrap = document.getElementById('modal-values-wrap');
+            const badges = document.getElementById('modal-values-badges');
+            if (wrap && badges) {
+                if (entry.values.length > 0) {
+                    wrap.classList.remove('hidden');
+                    badges.innerHTML = entry.values.map(vId => {
+                        const v = VALUES.find(x => x.id === vId);
+                        return v ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${v.bg} ${v.text}">${v.label}</span>` : '';
+                    }).join('');
+                } else {
+                    wrap.classList.add('hidden');
+                }
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInsightAndGoTo(viewName) {
+            const modal = document.getElementById('insight-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            switchView(viewName);
         }
 
         function selectEmotion(id) {
@@ -869,6 +1074,29 @@
                 selectedEmotions.add(id);
             }
             renderEmotions();
+        }
+
+        function goToStep(step) {
+            const targetStep = Math.min(3, Math.max(1, Number(step) || 1));
+            currentStep = targetStep;
+
+            const indicator = document.getElementById('step-indicator');
+            const progressBar = document.getElementById('step-progress-bar');
+            if (indicator) indicator.textContent = `Stap ${currentStep} van 3`;
+            if (progressBar) progressBar.style.width = `${(currentStep / 3) * 100}%`;
+
+            [1, 2, 3].forEach(n => {
+                const card = document.getElementById(`step-card-${n}`);
+                if (card) {
+                    const isActive = n === currentStep;
+                    card.classList.toggle('hidden', !isActive);
+                    if (isActive) {
+                        card.classList.remove('step-animate-in');
+                        void card.offsetWidth;
+                        card.classList.add('step-animate-in');
+                    }
+                }
+            });
         }
 
         function editDate(dateStr) {
@@ -893,23 +1121,10 @@
         }
 
         function renderOverzicht() {
+            renderProgressRing();
             renderPeriodCalendar();
             renderStatsBars();
             renderTimeline();
-        }
-
-        function getPeriodEntries() {
-            if (currentPeriod === 'week') {
-                const cutoff = getDateStr(-6);
-                return { list: entries.filter(e => e.date >= cutoff) };
-            }
-            if (currentPeriod === 'month') {
-                const now = new Date();
-                const prefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-                return { list: entries.filter(e => e.date.startsWith(prefix)) };
-            }
-            const yearPrefix = `${new Date().getFullYear()}`;
-            return { list: entries.filter(e => e.date.startsWith(yearPrefix)) };
         }
 
         function switchPeriod(period) {
@@ -924,29 +1139,376 @@
             renderOverzicht();
         }
 
-        function deleteEntry(dateStr, event) {
-            if (event) event.stopPropagation();
-            entries = entries.filter(e => e.date !== dateStr);
-            saveEntriesToStorage();
-            syncToGoogleSheet({ type: 'deleteEntry', date: dateStr });
-            updateStreakBadge();
-            renderOverzicht();
+        function getPeriodEntries() {
+            const now = new Date();
+            if (currentPeriod === 'week') {
+                const cutoff = getDateStr(-6);
+                return {
+                    list: entries.filter(e => e.date >= cutoff && e.date <= getDateStr(0))
+                };
+            }
+            if (currentPeriod === 'month') {
+                const prefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+                return {
+                    list: entries.filter(e => e.date.startsWith(prefix))
+                };
+            }
+            const yearPrefix = `${now.getFullYear()}-`;
+            return {
+                list: entries.filter(e => e.date.startsWith(yearPrefix))
+            };
         }
 
-        function goToStep(step) {
-            currentStep = step;
-            const indicator = document.getElementById('step-indicator');
-            const bar = document.getElementById('step-progress-bar');
-            if (indicator) indicator.textContent = `Stap ${step} van 3`;
-            if (bar) bar.style.width = `${(step / 3) * 100}%`;
+        function renderProgressRing() {
+            const { list } = getPeriodEntries();
+            const now = new Date();
+            const totalDays = currentPeriod === 'week'
+                ? 7
+                : currentPeriod === 'month'
+                    ? new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate()
+                    : 365;
+            const label = currentPeriod === 'week' ? 'deze week' : currentPeriod === 'month' ? 'deze maand' : 'dit jaar';
+            const title = currentPeriod === 'week'
+                ? 'Laatste 7 dagen'
+                : currentPeriod === 'month'
+                    ? capitalize(now.toLocaleDateString('nl-NL', { month: 'long' }))
+                    : `Jaar ${now.getFullYear()}`;
+            const loggedCount = list.length;
+            const pct = Math.min(100, Math.round((loggedCount / totalDays) * 100));
+
+            const pctEl = document.getElementById('ring-percent');
+            const subEl = document.getElementById('ring-sublabel');
+            const titleEl = document.getElementById('ring-title');
+            const daysEl = document.getElementById('ring-days-count');
+            const svg = document.getElementById('progress-ring-svg');
+            if (pctEl) pctEl.textContent = `${pct}%`;
+            if (subEl) subEl.textContent = label;
+            if (titleEl) titleEl.textContent = title;
+            if (daysEl) daysEl.textContent = `${loggedCount} ${loggedCount === 1 ? 'dag' : 'dagen'}`;
+            if (!svg) return;
+
+            const radius = 48, circumference = 2 * Math.PI * radius;
+            if (currentPeriod === 'week') {
+                const segments = 7, gap = 8, segLen = (circumference / segments) - gap;
+                let paths = '';
+                for (let i = 0; i < segments; i++) {
+                    paths += `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="${i < loggedCount ? '#F43F5E' : '#F1F5F9'}" stroke-width="11" stroke-linecap="butt" stroke-dasharray="${segLen} ${circumference}" stroke-dashoffset="${-(i * (circumference / segments))}" />`;
+                }
+                svg.innerHTML = paths;
+            } else {
+                const dash = (pct / 100) * circumference;
+                svg.innerHTML = `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="#F1F5F9" stroke-width="11" /><circle cx="60" cy="60" r="${radius}" fill="none" stroke="#F43F5E" stroke-width="11" stroke-linecap="round" stroke-dasharray="${dash} ${circumference}" />`;
+            }
+        }
+
+        function renderPeriodCalendar() {
+            const card = document.getElementById('period-calendar-card');
+            const grid = document.getElementById('period-calendar-grid');
+            if (!card || !grid) return;
+            if (currentPeriod === 'year') { card.classList.add('hidden'); return; }
+            card.classList.remove('hidden');
+            const days = [];
+            if (currentPeriod === 'week') {
+                for (let i = 6; i >= 0; i--) days.push(getDateStr(-i));
+            } else {
+                const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+                for (let d = 1; d <= now.getDate(); d++) days.push(`${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+            }
+            grid.innerHTML = days.map(dateStr => {
+                const entry = entries.find(e => e.date === dateStr);
+                const dObj = new Date(dateStr + 'T12:00:00');
+                const primaryEm = entry ? EMOTIONS.find(e => e.id === (entry.emotions || [])[0]) : null;
+                const isToday = dateStr === getDateStr(0);
+                return `
+                    <button type="button" onclick="editDate('${dateStr}')" title="${capitalize(formatDutchDate(dateStr))}${entry ? ' (ingevuld)' : ' (nog leeg)'}" class="chip-btn flex flex-col items-center justify-center rounded-2xl py-2 px-1 border text-xs cursor-pointer ${
+                        entry && primaryEm ? `${primaryEm.bg} ${primaryEm.text} border-transparent font-bold shadow-sm` : isToday ? 'bg-white text-brand-rose border-rose-300 font-bold' : 'bg-slate-50 text-slate-400 border-slate-200/70 hover:bg-white hover:text-navy-800'
+                    }">
+                        <span class="text-[9px] uppercase tracking-wider opacity-70">${dObj.toLocaleDateString('nl-NL', { weekday: 'short' }).slice(0, 2)}</span>
+                        <span class="text-sm font-extrabold leading-tight">${dObj.getDate()}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function switchStatsTab(tab) {
+            currentStatsTab = tab;
+            const btnV = document.getElementById('toggle-values');
+            const btnE = document.getElementById('toggle-emotions');
+            if (btnV && btnE) {
+                if (tab === 'values') {
+                    btnV.className = 'px-3 py-1 rounded-lg bg-white text-navy-900 shadow-sm transition-all cursor-pointer';
+                    btnE.className = 'px-3 py-1 rounded-lg text-slate-500 transition-all cursor-pointer';
+                } else {
+                    btnE.className = 'px-3 py-1 rounded-lg bg-white text-navy-900 shadow-sm transition-all cursor-pointer';
+                    btnV.className = 'px-3 py-1 rounded-lg text-slate-500 transition-all cursor-pointer';
+                }
+            }
+            renderStatsBars();
+        }
+
+        function renderStatsBars() {
+            const container = document.getElementById('stats-bars-container');
+            if (!container) return;
+            const items = currentStatsTab === 'values' ? VALUES : EMOTIONS;
+            const { list: periodEntries } = getPeriodEntries();
+            const totalEntries = Math.max(1, periodEntries.length);
+            const counts = items.map(item => ({
+                ...item,
+                count: periodEntries.filter(e => (currentStatsTab === 'values' ? (e.values || []) : (e.emotions || [])).includes(item.id)).length
+            })).sort((a, b) => b.count - a.count);
+
+            container.innerHTML = counts.map(item => {
+                const widthPct = Math.round((item.count / totalEntries) * 100);
+                return `
+                    <div class="flex items-center gap-3.5">
+                        <span class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center text-white shadow-sm" style="background-color: ${item.color}">${ICONS[item.icon]}</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-baseline justify-between mb-1.5">
+                                <span class="text-sm font-bold text-navy-900 truncate">${item.label}</span>
+                                <span class="text-xs font-semibold text-slate-400 shrink-0 ml-2">${item.count} keer</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                <div class="h-full rounded-full progress-fill" style="width: ${widthPct}%; background-color: ${item.color}"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            const label = document.getElementById('total-entries-label');
+            if (label) label.textContent = `${entries.length} ${entries.length === 1 ? 'dag' : 'dagen'} bewaard`;
+            if (!container) return;
+            if (entries.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-slate-100 shadow-card"><p class="text-sm text-slate-500">Je hebt nog geen dagen opgeslagen. Vul je eerste check-in in bij Vandaag!</p></div>`;
+                return;
+            }
+            const todayStr = getDateStr(0), yesterdayStr = getDateStr(-1);
+            container.innerHTML = entries.map(entry => {
+                let dateTitle = capitalize(formatDutchDate(entry.date));
+                if (entry.date === todayStr) dateTitle = `Vandaag — ${formatDutchDate(entry.date)}`;
+                else if (entry.date === yesterdayStr) dateTitle = `Gisteren — ${formatDutchDate(entry.date)}`;
+                const primaryEm = EMOTIONS.find(e => e.id === (entry.emotions || [])[0]) || EMOTIONS[0];
+                const emBadges = (entry.emotions || []).map(id => {
+                    const obj = EMOTIONS.find(e => e.id === id);
+                    return obj ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${obj.bg} ${obj.text}">${obj.label.split(' / ')[0]}</span>` : '';
+                }).join('');
+                const valChips = (entry.values || []).map(id => {
+                    const obj = VALUES.find(v => v.id === id);
+                    return obj ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">${obj.label}</span>` : '';
+                }).join('');
+                return `
+                    <article onclick="editDate('${entry.date}')" class="bg-white rounded-3xl p-4 sm:p-5 shadow-card border border-slate-100/80 flex gap-3.5 items-start hover:border-rose-200 transition-all cursor-pointer">
+                        <div class="w-11 h-11 rounded-2xl shrink-0 ${primaryEm.bg} ${primaryEm.text} flex items-center justify-center">${ICONS[primaryEm.icon]}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <p class="text-xs font-bold text-slate-400">${dateTitle}</p>
+                                <button type="button" onclick="deleteEntry('${entry.date}', event)" aria-label="Verwijder check-in van ${dateTitle}" title="Verwijderen" class="w-7 h-7 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center shrink-0 transition-all cursor-pointer">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                                        <path d="M10 11v6"></path>
+                                        <path d="M14 11v6"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mb-2">${emBadges}${valChips}</div>
+                            ${entry.note ? `<p class="text-xs text-navy-800 font-medium mb-1.5 leading-relaxed">${entry.note}</p>` : ''}
+                            ${entry.gratitude ? `<div class="flex items-start gap-1.5 mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600"><span class="text-brand-pink shrink-0 mt-0.5">${ICONS.heart.replace('w-5 h-5', 'w-3.5 h-3.5')}</span><div class="space-y-0.5 italic leading-relaxed">${String(entry.gratitude).split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(line => `<p>${line}</p>`).join('')}</div></div>` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderGewicht() {
+            const dateInput = document.getElementById('weight-date-input');
+            if (dateInput && !dateInput.value) dateInput.value = getDateStr(0);
+
+            const sorted = [...weights].sort((a, b) => a.date.localeCompare(b.date));
+            const latestEl = document.getElementById('weight-latest-stat');
+            const diffEl = document.getElementById('weight-diff-stat');
+            const countEl = document.getElementById('weight-chart-count');
+            const listLabelEl = document.getElementById('weight-list-label');
+            const chartContainer = document.getElementById('weight-chart-container');
+            const historyList = document.getElementById('weight-history-list');
+
+            if (countEl) countEl.textContent = `${sorted.length} ${sorted.length === 1 ? 'meting' : 'metingen'}`;
+            if (listLabelEl) listLabelEl.textContent = `${sorted.length} bewaard`;
+
+            if (sorted.length === 0) {
+                if (latestEl) latestEl.textContent = '—';
+                if (diffEl) diffEl.textContent = '—';
+                if (chartContainer) chartContainer.innerHTML = `<p class="text-xs text-slate-400">Nog geen metingen om een lijn van te tekenen.</p>`;
+                if (historyList) historyList.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center border border-slate-100 shadow-card"><p class="text-xs text-slate-500">Vul hierboven je eerste gewicht in — elke zaterdag (en 1 januari) herinneren we je mild.</p></div>`;
+                return;
+            }
+
+            const latest = sorted[sorted.length - 1];
+            if (latestEl) latestEl.textContent = `${latest.weight.toFixed(1)} kg`;
+
+            if (diffEl) {
+                if (sorted.length >= 2) {
+                    const prev = sorted[sorted.length - 2];
+                    const diff = latest.weight - prev.weight;
+                    const sign = diff > 0 ? '+' : '';
+                    diffEl.textContent = `${sign}${diff.toFixed(1)} kg`;
+                    diffEl.className = `text-2xl font-extrabold ${diff < 0 ? 'text-emerald-600' : diff > 0 ? 'text-amber-600' : 'text-navy-900'}`;
+                } else {
+                    diffEl.textContent = '—';
+                    diffEl.className = 'text-2xl font-extrabold text-navy-900';
+                }
+            }
+
+            if (chartContainer) {
+                const width = 560, height = 160, padX = 28, padY = 22;
+                const vals = sorted.map(w => w.weight);
+                const minV = Math.min(...vals), maxV = Math.max(...vals);
+                const range = Math.max(0.6, maxV - minV);
+                const points = sorted.map((w, i) => ({
+                    x: sorted.length === 1 ? width / 2 : padX + (i / (sorted.length - 1)) * (width - padX * 2),
+                    y: height - padY - ((w.weight - minV) / range) * (height - padY * 2)
+                }));
+                const polylinePts = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+                const dots = points.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2.5" />`).join('');
+                chartContainer.innerHTML = `
+                    <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
+                        <defs>
+                            <linearGradient id="weightLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#FB923C" />
+                                <stop offset="100%" stop-color="#F43F5E" />
+                            </linearGradient>
+                        </defs>
+                        <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="#E2E8F0" stroke-width="1.5" />
+                        ${sorted.length > 1 ? `<polyline fill="none" stroke="url(#weightLineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePts}" />` : ''}
+                        ${dots}
+                    </svg>
+                `;
+            }
+
+            if (historyList) {
+                historyList.innerHTML = [...sorted].reverse().map(item => `
+                    <div class="bg-white rounded-2xl px-4 py-3 shadow-card border border-slate-100 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-bold text-slate-400">${capitalize(formatDutchDate(item.date))}</p>
+                            <p class="text-base font-extrabold text-navy-900">${item.weight.toFixed(1)} kg</p>
+                        </div>
+                        <button type="button" onclick="deleteWeightEntry('${item.date}')" aria-label="Verwijder meting" class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center transition-all cursor-pointer">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                            </svg>
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function saveWeightEntry() {
+            const dateInput = document.getElementById('weight-date-input');
+            const valInput = document.getElementById('weight-value-input');
+            const date = normalizeDateStr(dateInput ? dateInput.value : '') || getDateStr(0);
+            const weight = parseFloat(String(valInput ? valInput.value : '').replace(',', '.'));
+            if (isNaN(weight) || weight <= 0) return;
+
+            const idx = weights.findIndex(w => w.date === date);
+            if (idx !== -1) weights[idx] = { date, weight };
+            else weights.push({ date, weight });
+            weights.sort((a, b) => a.date.localeCompare(b.date));
+            saveWeightsToStorage();
+            updateWeightReminder();
+            syncToGoogleSheet({ type: 'weight', weight: { date, weight } });
+            if (valInput) valInput.value = '';
+
+            const box = document.getElementById('weight-feedback-box');
+            const text = document.getElementById('weight-feedback-text');
+            if (box && text) {
+                text.textContent = WEIGHT_FEEDBACK_MESSAGES[Math.floor(Math.random() * WEIGHT_FEEDBACK_MESSAGES.length)];
+                box.classList.remove('hidden');
+            }
+            renderGewicht();
+        }
+
+        function deleteWeightEntry(dateStr) {
+            weights = weights.filter(w => w.date !== dateStr);
+            saveWeightsToStorage();
+            updateWeightReminder();
+            syncToGoogleSheet({ type: 'deleteWeight', date: dateStr });
+            renderGewicht();
         }
 
         function openSettingsModal() {
             const modal = document.getElementById('settings-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+            if (!modal) return;
+            newActivityIcon = null;
+            onNewActivityInput();
+            renderSettingsActivities();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function onNewActivityInput() {
+            const name = (document.getElementById('new-activity-name')?.value || '').trim();
+            const val = document.getElementById('new-activity-value')?.value || 'zelfzorg';
+            const picker = document.getElementById('new-activity-icon-picker');
+            const label = document.getElementById('new-activity-selected-icon-label');
+            const suggested = getSuggestedIconKeys(name, val, newActivityIcon);
+            const activeKey = newActivityIcon || suggested[0] || 'sparkles';
+            if (label) label.textContent = newActivityIcon ? newActivityIcon : 'Automatisch';
+            if (picker) {
+                picker.innerHTML = renderIconPickerHtml(activeKey, suggested, k => `selectNewActivityIcon('${k}')`);
             }
+        }
+
+        function selectNewActivityIcon(iconKey) {
+            newActivityIcon = iconKey;
+            onNewActivityInput();
+        }
+
+        function addCustomActivity() {
+            const nameEl = document.getElementById('new-activity-name');
+            const valEl = document.getElementById('new-activity-value');
+            const label = (nameEl?.value || '').trim();
+            if (!label) return;
+            const valId = valEl?.value || 'zelfzorg';
+            const id = label.toLowerCase().replace(/[^a-z0-9]+/g, '_') + '_' + Date.now().toString(36).slice(-3);
+            const icon = newActivityIcon || guessActivityIcon(label, 'sparkles');
+            activitiesList.push({ id, label, icon, values: [valId] });
+            saveActivitiesToStorage();
+            if (nameEl) nameEl.value = '';
+            newActivityIcon = null;
+            onNewActivityInput();
+            renderSettingsActivities();
+            renderActivities();
+        }
+
+        function deleteCustomActivity(id) {
+            activitiesList = activitiesList.filter(a => a.id !== id);
+            selectedActivities.delete(id);
+            saveActivitiesToStorage();
+            renderSettingsActivities();
+            renderActivities();
+        }
+
+        function renderSettingsActivities() {
+            const list = document.getElementById('settings-activities-list');
+            if (!list) return;
+            list.innerHTML = activitiesList.map(act => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-8 h-8 rounded-xl bg-white text-brand-rose flex items-center justify-center shadow-sm shrink-0">${ICONS[act.icon] || ICONS.sparkles}</span>
+                        <span class="text-xs font-bold text-navy-900 truncate">${act.label}</span>
+                    </div>
+                    <button type="button" onclick="deleteCustomActivity('${act.id}')" aria-label="Verwijder ${act.label}" class="w-7 h-7 rounded-xl bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center shrink-0 transition-all cursor-pointer">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
         }
 
         function closeSettingsModal() {
