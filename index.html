@@ -212,6 +212,29 @@
                 </div>
             </div>
 
+            <!-- Automatische weeg-herinnering (alleen zichtbaar op zaterdag & 1 januari) -->
+            <div id="weight-reminder-card" class="hidden bg-white rounded-3xl p-4 shadow-card border border-sky-100 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-10 h-10 rounded-2xl bg-sky-50 text-brand-sky flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 17l6-6 4 4 8-8"></path>
+                            <path d="M14 7h7v7"></path>
+                        </svg>
+                    </span>
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-navy-900">Wekelijkse check-in: gewicht</p>
+                        <p class="text-[11px] text-slate-500 truncate">Het is weegdag — helemaal mild en zonder druk.</p>
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    onclick="switchView('gewicht')"
+                    class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-brand-sky text-xs font-bold shrink-0 transition-all cursor-pointer"
+                >
+                    Invullen
+                </button>
+            </div>
+
             <!-- STEP 1: Gevoel (5 strakke gezichtjes naast elkaar, zonder tekst) -->
             <div id="step-card-1" class="step-animate-in bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-6">
                 <div>
@@ -348,7 +371,7 @@
 
             <!-- Subtle local preview notice for mobile -->
             <p class="text-center text-[11px] text-slate-400 pt-1">
-                Preview-modus: je gegevens worden nu veilig lokaal bewaard. Later koppelen we gratis cloudsync voor al je apparaten.
+                <span id="sync-status-label">Beveiligd & gekoppeld aan jouw Google Sheet</span>
             </p>
         </section>
 
@@ -781,6 +804,7 @@
         ];
 
         // ---------- STATE ----------
+        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwbwujFM5LSYyPXWukYnqP5VhMIKdqi3c38JSSwjqOPjOv17Fi7gqlm2FLiVaYpjJ47og/exec';
         const STORAGE_KEY = 'mijn_dagboek_entries_v1';
         const ACTIVITIES_STORAGE_KEY = 'mijn_dagboek_activities_v1';
         const WEIGHTS_STORAGE_KEY = 'yljapp_weights_v1';
@@ -941,6 +965,7 @@
             }
             weights.sort((a, b) => a.date.localeCompare(b.date));
             saveWeightsToStorage();
+            syncToGoogleSheet({ type: 'weight', weight: { date: dateStr, weight: rawVal } });
 
             const fbBox = document.getElementById('weight-feedback-box');
             const fbText = document.getElementById('weight-feedback-text');
@@ -949,125 +974,71 @@
                 fbBox.classList.remove('hidden');
             }
             renderGewicht();
+            updateWeightReminder();
         }
 
         function deleteWeightEntry(dateStr) {
             weights = weights.filter(w => w.date !== dateStr);
             saveWeightsToStorage();
+            syncToGoogleSheet({ type: 'deleteWeight', date: dateStr });
             renderGewicht();
+            updateWeightReminder();
         }
 
-        function renderGewicht() {
-            const dateInput = document.getElementById('weight-date-input');
-            if (dateInput && !dateInput.value) {
-                dateInput.value = getDateStr(0);
-            }
+        function updateWeightReminder() {
+            const card = document.getElementById('weight-reminder-card');
+            if (!card) return;
+            const todayStr = getDateStr(0);
+            const alreadyLogged = weights.some(w => w.date === todayStr);
+            const show = isWeightCheckInDay(todayStr) && !alreadyLogged;
+            card.classList.toggle('hidden', !show);
+        }
 
-            const sortedAsc = [...weights].sort((a, b) => a.date.localeCompare(b.date));
-            const sortedDesc = [...sortedAsc].reverse();
+        function setSyncStatus(text) {
+            const el = document.getElementById('sync-status-label');
+            if (el) el.textContent = text;
+        }
 
-            const latestEl = document.getElementById('weight-latest-stat');
-            const diffEl = document.getElementById('weight-diff-stat');
-            const chartCountEl = document.getElementById('weight-chart-count');
-            const listLabelEl = document.getElementById('weight-list-label');
-
-            if (sortedAsc.length > 0) {
-                const latest = sortedAsc[sortedAsc.length - 1];
-                latestEl.textContent = `${latest.weight.toFixed(1)} kg`;
-                if (sortedAsc.length > 1) {
-                    const prev = sortedAsc[sortedAsc.length - 2];
-                    const diff = latest.weight - prev.weight;
-                    const sign = diff > 0 ? '+' : '';
-                    diffEl.textContent = `${sign}${diff.toFixed(1)} kg`;
-                    diffEl.className = `text-2xl font-extrabold ${diff <= 0 ? 'text-emerald-600' : 'text-orange-500'}`;
-                } else {
-                    diffEl.textContent = 'Start';
-                    diffEl.className = 'text-2xl font-extrabold text-slate-400';
-                }
-            } else {
-                latestEl.textContent = '—';
-                diffEl.textContent = '—';
-                diffEl.className = 'text-2xl font-extrabold text-navy-900';
-            }
-
-            chartCountEl.textContent = `${sortedAsc.length} ${sortedAsc.length === 1 ? 'meting' : 'metingen'}`;
-            listLabelEl.textContent = `${sortedAsc.length} bewaard`;
-
-            // Render SVG line chart
-            const chartContainer = document.getElementById('weight-chart-container');
-            if (sortedAsc.length === 0) {
-                chartContainer.innerHTML = `<p class="text-xs text-slate-400 text-center px-4">Zodra je je eerste gewicht invult (bijv. op 1 januari), zie je hier vanzelf je verloop.</p>`;
-            } else if (sortedAsc.length === 1) {
-                const only = sortedAsc[0];
-                chartContainer.innerHTML = `
-                    <div class="text-center space-y-1">
-                        <span class="inline-flex w-4 h-4 rounded-full bg-brand-rose shadow-sm"></span>
-                        <p class="text-xs font-bold text-navy-900">${only.weight.toFixed(1)} kg</p>
-                        <p class="text-[11px] text-slate-400">Vul volgende week nog een meting in om een lijn te zien.</p>
-                    </div>
-                `;
-            } else {
-                const w = 320, h = 140, padX = 28, padY = 20;
-                const vals = sortedAsc.map(x => x.weight);
-                const minV = Math.min(...vals) - 0.5;
-                const maxV = Math.max(...vals) + 0.5;
-                const rangeV = Math.max(1, maxV - minV);
-
-                const points = sortedAsc.map((item, i) => {
-                    const x = padX + (i / (sortedAsc.length - 1)) * (w - padX * 2);
-                    const y = padY + (1 - (item.weight - minV) / rangeV) * (h - padY * 2);
-                    return { x, y, ...item };
+        async function syncToGoogleSheet(payload) {
+            if (!GOOGLE_SHEET_URL) return;
+            try {
+                setSyncStatus('Opslaan in Google Sheet...');
+                await fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
                 });
-
-                const polyline = points.map(p => `${p.x},${p.y}`).join(' ');
-                const area = `${points[0].x},${h - padY} ${polyline} ${points[points.length - 1].x},${h - padY}`;
-
-                chartContainer.innerHTML = `
-                    <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
-                        <defs>
-                            <linearGradient id="wArea" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.22"/>
-                                <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                        <polygon points="${area}" fill="url(#wArea)" />
-                        <polyline points="${polyline}" fill="none" stroke="#F43F5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-                        ${points.map(p => `
-                            <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#FFFFFF" stroke="#F43F5E" stroke-width="2.5" />
-                            <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="#1E293B">${p.weight.toFixed(1)}</text>
-                        `).join('')}
-                    </svg>
-                `;
+                setSyncStatus('Bijgewerkt in jouw Google Sheet');
+            } catch (e) {
+                console.warn('Cloudsync mislukt (lokaal wel opgeslagen):', e);
+                setSyncStatus('Lokaal opgeslagen (geen verbinding)');
             }
+        }
 
-            // Render history list
-            const listEl = document.getElementById('weight-history-list');
-            if (sortedDesc.length === 0) {
-                listEl.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-xs text-slate-500 border border-slate-100 shadow-card">Nog geen weegmomenten opgeslagen.</div>`;
-            } else {
-                listEl.innerHTML = sortedDesc.map((item, idx) => {
-                    const prev = sortedDesc[idx + 1];
-                    let diffBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Start</span>`;
-                    if (prev) {
-                        const diff = item.weight - prev.weight;
-                        const sign = diff > 0 ? '+' : '';
-                        diffBadge = `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${diff <= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-orange-50 text-orange-700'}">${sign}${diff.toFixed(1)} kg</span>`;
-                    }
-                    return `
-                        <div class="bg-white rounded-2xl px-4 py-3 shadow-card border border-slate-100/80 flex items-center justify-between gap-3">
-                            <div>
-                                <p class="text-sm font-bold text-navy-900">${item.weight.toFixed(1)} kg</p>
-                                <p class="text-xs text-slate-400">${capitalize(formatDutchDate(item.date))}</p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                ${diffBadge}
-                                <button type="button" onclick="deleteWeightEntry('${item.date}')" aria-label="Verwijder meting" class="w-7 h-7 rounded-xl bg-slate-50 text-slate-400 hover:text-red-500 flex items-center justify-center transition-colors cursor-pointer">
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+        async function loadFromGoogleSheet() {
+            if (!GOOGLE_SHEET_URL) return;
+            try {
+                setSyncStatus('Synchroniseren met Google Sheet...');
+                const res = await fetch(GOOGLE_SHEET_URL);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (Array.isArray(data.entries) && data.entries.length > 0) {
+                    entries = data.entries.sort((a, b) => b.date.localeCompare(a.date));
+                    saveEntriesToStorage();
+                }
+                if (Array.isArray(data.weights)) {
+                    weights = data.weights.sort((a, b) => a.date.localeCompare(b.date));
+                    saveWeightsToStorage();
+                }
+                hydrateTodayForm(activeDateStr);
+                updateWeightReminder();
+                if (!document.getElementById('view-overzicht').classList.contains('hidden')) renderOverzicht();
+                if (!document.getElementById('view-gewicht').classList.contains('hidden')) renderGewicht();
+                setSyncStatus('Gesynchroniseerd met jouw Google Sheet');
+            } catch (e) {
+                console.warn('Kon Google Sheet nog niet ophalen:', e);
+                setSyncStatus('Lokaal opgeslagen (geen verbinding)');
             }
         }
 
@@ -1400,6 +1371,7 @@
             // Sort newest first
             entries.sort((a, b) => b.date.localeCompare(a.date));
             saveEntriesToStorage();
+            syncToGoogleSheet({ type: 'entry', entry: newEntry });
             updateStreakBadge();
             showInsightModal(newEntry);
         }
@@ -1738,6 +1710,8 @@
             loadEntries();
             loadWeights();
             hydrateTodayForm();
+            updateWeightReminder();
+            loadFromGoogleSheet();
 
             if ('serviceWorker' in navigator) {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
