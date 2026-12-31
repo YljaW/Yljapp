@@ -243,12 +243,18 @@
                         <p class="text-xs text-slate-500">Eén klein lichtpuntje maakt al verschil</p>
                     </div>
                 </div>
-                <input
-                    type="text"
-                    id="gratitude-input"
-                    placeholder="Bijv. een fijn kopje koffie in de zon, of even rust..."
-                    class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-pink/20 focus:border-brand-pink transition-all"
+                <div id="gratitude-inputs-list" class="space-y-2.5"></div>
+                <button
+                    type="button"
+                    onclick="addGratitudeField()"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-pink hover:text-rose-600 transition-colors cursor-pointer"
                 >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Nog iets toevoegen</span>
+                </button>
                 <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <button type="button" onclick="toggleGratitudeSuggestions()" class="text-xs font-semibold text-slate-400 hover:text-brand-pink transition-colors cursor-pointer">
@@ -654,6 +660,71 @@
         let activeDateStr = null;
         let newActivityIcon = null;
         let editingActivityId = null;
+        let gratitudeItems = [''];
+
+        function parseGratitudeText(raw) {
+            if (!raw) return [''];
+            const lines = String(raw).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            return lines.length > 0 ? lines : [''];
+        }
+
+        function renderGratitudeFields() {
+            const container = document.getElementById('gratitude-inputs-list');
+            if (!container) return;
+            if (!Array.isArray(gratitudeItems) || gratitudeItems.length === 0) gratitudeItems = [''];
+            container.innerHTML = gratitudeItems.map((val, idx) => {
+                const escaped = String(val || '').replace(/"/g, '&quot;');
+                const placeholder = idx === 0
+                    ? 'Bijv. een fijn kopje koffie in de zon, of even rust...'
+                    : 'Nog een klein lichtpuntje...';
+                return `
+                    <div class="flex items-center gap-2">
+                        <input
+                            type="text"
+                            data-gratitude-idx="${idx}"
+                            value="${escaped}"
+                            oninput="updateGratitudeItem(${idx}, this.value)"
+                            placeholder="${placeholder}"
+                            class="flex-1 px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-pink/20 focus:border-brand-pink transition-all"
+                        >
+                        ${gratitudeItems.length > 1 ? `
+                            <button
+                                type="button"
+                                onclick="removeGratitudeField(${idx})"
+                                aria-label="Verwijder dit puntje"
+                                class="w-9 h-9 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center shrink-0 transition-all cursor-pointer"
+                            >
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateGratitudeItem(idx, value) {
+            gratitudeItems[idx] = value;
+        }
+
+        function addGratitudeField() {
+            gratitudeItems.push('');
+            renderGratitudeFields();
+            const newIdx = gratitudeItems.length - 1;
+            const input = document.querySelector(`[data-gratitude-idx="${newIdx}"]`);
+            if (input) input.focus();
+        }
+
+        function removeGratitudeField(idx) {
+            if (gratitudeItems.length <= 1) {
+                gratitudeItems = [''];
+            } else {
+                gratitudeItems.splice(idx, 1);
+            }
+            renderGratitudeFields();
+        }
 
         const ACTIVITY_ICON_KEYS = [
             'footprints', 'heart', 'users', 'moon', 'sparkles', 'briefcase',
@@ -1175,8 +1246,16 @@
         }
 
         function useGratitudeSuggestion(text) {
-            const input = document.getElementById('gratitude-input');
-            if (input) { input.value = text; input.focus(); }
+            const emptyIdx = gratitudeItems.findIndex(item => !String(item || '').trim());
+            let targetIdx = emptyIdx >= 0 ? emptyIdx : gratitudeItems.length;
+            if (targetIdx === gratitudeItems.length) {
+                gratitudeItems.push(text);
+            } else {
+                gratitudeItems[targetIdx] = text;
+            }
+            renderGratitudeFields();
+            const input = document.querySelector(`[data-gratitude-idx="${targetIdx}"]`);
+            if (input) input.focus();
         }
 
         function selectEmotion(id) {
@@ -1412,14 +1491,15 @@
             if (existing) {
                 selectedEmotions = new Set(existing.emotions || []);
                 selectedActivities = new Set(existing.activities || []);
-                document.getElementById('gratitude-input').value = existing.gratitude || '';
+                gratitudeItems = parseGratitudeText(existing.gratitude);
             } else {
                 selectedEmotions = new Set();
                 selectedActivities = new Set();
-                document.getElementById('gratitude-input').value = '';
+                gratitudeItems = [''];
             }
             renderEmotions();
             renderActivities();
+            renderGratitudeFields();
             goToStep(1);
             updateStreakBadge();
         }
@@ -1456,7 +1536,7 @@
                 values: deriveValuesFromActivities(activityArr),
                 activities: activityArr,
                 note: '',
-                gratitude: document.getElementById('gratitude-input').value.trim()
+                gratitude: gratitudeItems.map(s => String(s || '').trim()).filter(Boolean).join('\n')
             };
             const existingIdx = entries.findIndex(e => e.date === entryDate);
             if (existingIdx >= 0) entries[existingIdx] = newEntry;
@@ -1712,7 +1792,7 @@
                             </div>
                             <div class="flex flex-wrap gap-1.5 mb-2">${emBadges}${valChips}</div>
                             ${entry.note ? `<p class="text-xs text-navy-800 font-medium mb-1.5 leading-relaxed">${entry.note}</p>` : ''}
-                            ${entry.gratitude ? `<div class="flex items-start gap-1.5 mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600"><span class="text-brand-pink shrink-0 mt-0.5">${ICONS.heart.replace('w-5 h-5', 'w-3.5 h-3.5')}</span><span class="italic leading-relaxed">${entry.gratitude}</span></div>` : ''}
+                            ${entry.gratitude ? `<div class="flex items-start gap-1.5 mt-2 pt-2 border-t border-slate-100 text-xs text-slate-600"><span class="text-brand-pink shrink-0 mt-0.5">${ICONS.heart.replace('w-5 h-5', 'w-3.5 h-3.5')}</span><div class="space-y-0.5 italic leading-relaxed">${String(entry.gratitude).split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(line => `<p>${line}</p>`).join('')}</div></div>` : ''}
                         </div>
                     </article>
                 `;
