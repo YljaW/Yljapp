@@ -211,6 +211,50 @@
         <p class="text-sm font-bold tracking-tight text-slate-600">YljApp</p>
     </div>
 
+    <!-- EENMALIG TOEGANGSSCHERM (alleen zichtbaar als dit apparaat de code nog niet kent) -->
+    <div id="auth-overlay" class="fixed inset-0 z-[9998] hidden items-center justify-center p-5 bg-[#FFF1EB]">
+        <div class="animate-modal bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-white text-center space-y-5">
+            <div class="w-16 h-16 mx-auto rounded-2xl overflow-hidden">
+                <svg viewBox="0 0 512 512" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="authGrad" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="452" y2="452">
+                            <stop offset="0%" stop-color="#38BDF8"/>
+                            <stop offset="55%" stop-color="#F43F5E"/>
+                            <stop offset="100%" stop-color="#FB923C"/>
+                        </linearGradient>
+                        <mask id="authMask">
+                            <rect width="512" height="512" fill="white"/>
+                            <line x1="256" y1="295" x2="130" y2="495" stroke="black" stroke-width="110" stroke-linecap="butt"/>
+                        </mask>
+                    </defs>
+                    <rect width="512" height="512" rx="112" fill="#FFF1EB"/>
+                    <circle cx="256" cy="256" r="168" fill="none" stroke="url(#authGrad)" stroke-width="44" mask="url(#authMask)"/>
+                    <path d="M186 196 Q206 168 226 196" fill="none" stroke="url(#authGrad)" stroke-width="26" stroke-linecap="round"/>
+                    <path d="M286 196 Q306 168 326 196" fill="none" stroke="url(#authGrad)" stroke-width="26" stroke-linecap="round"/>
+                    <path d="M180 245 A76 72 0 0 0 332 245" fill="none" stroke="url(#authGrad)" stroke-width="46" stroke-linecap="round"/>
+                    <path d="M242 328 L162 456" fill="none" stroke="url(#authGrad)" stroke-width="46" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="space-y-1">
+                <h2 class="text-xl font-extrabold text-navy-900">Privé-toegang</h2>
+                <p class="text-xs text-slate-500">Vul je geheime code één keer in op dit apparaat. Daarna onthoudt YljApp hem automatisch.</p>
+            </div>
+            <form onsubmit="submitSecretCode(event)" class="space-y-3">
+                <input
+                    type="password"
+                    id="secret-code-input"
+                    placeholder="Jouw geheime code..."
+                    autocomplete="current-password"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm font-semibold text-navy-900 text-center placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-rose/25 focus:border-brand-rose transition-all"
+                >
+                <p id="secret-code-error" class="hidden text-xs font-semibold text-rose-500"></p>
+                <button type="submit" id="secret-code-btn" class="btn-sunrise w-full py-3.5 rounded-2xl text-white font-bold text-sm shadow-btn cursor-pointer">
+                    Ontgrendelen
+                </button>
+            </form>
+        </div>
+    </div>
+
     <header class="w-full max-w-2xl mx-auto px-5 pt-6 pb-2 flex items-center justify-between">
         <div class="flex items-center gap-2">
             <span id="streak-badge" class="glow-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-card border border-white text-xs font-semibold text-navy-800">
@@ -610,7 +654,10 @@
                 </div>
             </div>
             <div id="settings-activities-list" class="space-y-2 overflow-y-auto flex-1 pr-1"></div>
-            <button type="button" onclick="closeSettingsModal()" class="mt-4 w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer">Klaar</button>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <button type="button" onclick="resetSecretCode()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-500 transition-colors cursor-pointer">Code opnieuw instellen</button>
+                <button type="button" onclick="closeSettingsModal()" class="px-6 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer">Klaar</button>
+            </div>
         </div>
     </div>
 
@@ -684,6 +731,7 @@
         const ACTIVITIES_PRESET_KEY = 'yljapp_activities_preset_v2';
         const WEIGHTS_STORAGE_KEY = 'yljapp_weights_v1';
         const DARK_MODE_KEY = 'yljapp_dark_mode_v1';
+        const SECRET_CODE_KEY = 'yljapp_secret_code_v1';
 
         const EMOTIONS = [
             { id: 'blij', label: 'Blij / Dankbaar', icon: 'faceGreat', color: '#F59E0B', bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-300', ring: 'ring-amber-400/30' },
@@ -772,6 +820,69 @@
         let gratitudeItems = [''];
         let lastDeleted = null;
         let undoTimer = null;
+
+        function getSecretCode() {
+            try { return (localStorage.getItem(SECRET_CODE_KEY) || '').trim(); } catch (e) { return ''; }
+        }
+
+        function showAuthOverlay(errorMsg = '') {
+            const overlay = document.getElementById('auth-overlay');
+            const errEl = document.getElementById('secret-code-error');
+            const input = document.getElementById('secret-code-input');
+            if (!overlay) return;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            if (errEl) {
+                errEl.textContent = errorMsg;
+                errEl.classList.toggle('hidden', !errorMsg);
+            }
+            if (input) setTimeout(() => input.focus(), 100);
+        }
+
+        function hideAuthOverlay() {
+            const overlay = document.getElementById('auth-overlay');
+            if (!overlay) return;
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        function resetSecretCode() {
+            try { localStorage.removeItem(SECRET_CODE_KEY); } catch (e) {}
+            closeSettingsModal();
+            showAuthOverlay('');
+        }
+
+        async function submitSecretCode(e) {
+            e.preventDefault();
+            const input = document.getElementById('secret-code-input');
+            const btn = document.getElementById('secret-code-btn');
+            const errEl = document.getElementById('secret-code-error');
+            const code = (input ? input.value : '').trim();
+            if (!code) {
+                if (errEl) { errEl.textContent = 'Vul eerst je code in.'; errEl.classList.remove('hidden'); }
+                return;
+            }
+            if (btn) { btn.disabled = true; btn.textContent = 'Controleren...'; }
+            if (errEl) errEl.classList.add('hidden');
+
+            try {
+                const res = await fetch(`${GOOGLE_SHEET_URL}?code=${encodeURIComponent(code)}`);
+                const data = await res.json();
+                if (data && data.ok === false && data.error === 'unauthorized') {
+                    if (errEl) { errEl.textContent = 'Deze code klopt niet. Probeer het opnieuw.'; errEl.classList.remove('hidden'); }
+                } else {
+                    try { localStorage.setItem(SECRET_CODE_KEY, code); } catch (err) {}
+                    hideAuthOverlay();
+                    await loadFromGoogleSheet();
+                }
+            } catch (err) {
+                // Bij tijdelijke verbindingsfout code bewaren en lokaal doorgaan
+                try { localStorage.setItem(SECRET_CODE_KEY, code); } catch (err2) {}
+                hideAuthOverlay();
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Ontgrendelen'; }
+            }
+        }
 
         function hideAppLoader() {
             const loader = document.getElementById('app-loader');
@@ -1003,12 +1114,13 @@
 
         async function syncToGoogleSheet(payload) {
             if (!GOOGLE_SHEET_URL) return;
+            const code = getSecretCode();
             try {
                 await fetch(GOOGLE_SHEET_URL, {
                     method: 'POST',
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({ ...payload, code })
                 });
                 setSyncStatus('✓ Opgeslagen in de cloud', false);
             } catch (e) {
@@ -1018,10 +1130,19 @@
 
         async function loadFromGoogleSheet() {
             if (!GOOGLE_SHEET_URL) return;
+            const code = getSecretCode();
+            if (!code) {
+                showAuthOverlay('');
+                return;
+            }
             try {
-                const res = await fetch(GOOGLE_SHEET_URL);
+                const res = await fetch(`${GOOGLE_SHEET_URL}?code=${encodeURIComponent(code)}`);
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
+                if (data && data.ok === false && data.error === 'unauthorized') {
+                    showAuthOverlay('Opgeslagen code wordt niet geaccepteerd. Vul hem opnieuw in.');
+                    return;
+                }
                 if (Array.isArray(data.entries)) {
                     entries = dedupeEntriesByDate(data.entries);
                     saveEntriesToStorage();
