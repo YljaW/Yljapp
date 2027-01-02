@@ -57,40 +57,6 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
-        /* Donkere / avondstand */
-        body.dark-mode {
-            background: linear-gradient(180deg, #0F172A 0%, #1E1B4B 55%, #0F172A 100%);
-            color: #E2E8F0;
-        }
-        body.dark-mode .bg-white,
-        body.dark-mode .bg-white\/95,
-        body.dark-mode .bg-white\/90,
-        body.dark-mode .bg-white\/75 {
-            background-color: rgba(30, 41, 59, 0.9) !important;
-            border-color: rgba(51, 65, 85, 0.8) !important;
-        }
-        body.dark-mode .text-navy-900,
-        body.dark-mode .text-navy-800 {
-            color: #F8FAFC !important;
-        }
-        body.dark-mode .text-slate-600,
-        body.dark-mode .text-slate-500 {
-            color: #CBD5E1 !important;
-        }
-        body.dark-mode .bg-slate-50,
-        body.dark-mode .bg-slate-50\/90,
-        body.dark-mode .bg-slate-50\/80,
-        body.dark-mode .bg-slate-100 {
-            background-color: rgba(15, 23, 42, 0.65) !important;
-            border-color: rgba(51, 65, 85, 0.7) !important;
-        }
-        body.dark-mode input,
-        body.dark-mode select {
-            color: #F8FAFC !important;
-        }
-        body.dark-mode #app-loader {
-            background-color: #0F172A;
-        }
 
         /* Laadscherm (zonder schaduw om het logo) */
         #app-loader {
@@ -266,21 +232,9 @@
             </span>
             <button
                 type="button"
-                onclick="toggleDarkMode()"
-                id="dark-mode-btn"
-                aria-label="Avondstand aan/uit"
-                title="Avondstand"
-                class="w-8 h-8 rounded-full bg-white shadow-card border border-white flex items-center justify-center text-slate-400 hover:text-brand-rose transition-all duration-300 cursor-pointer"
-            >
-                <svg id="dark-mode-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                </svg>
-            </button>
-            <button
-                type="button"
                 onclick="openSettingsModal()"
                 aria-label="Instellingen"
-                title="Activiteiten beheren"
+                title="Beheren"
                 class="w-8 h-8 rounded-full bg-white shadow-card border border-white flex items-center justify-center text-rose-400 hover:text-brand-rose hover:rotate-45 transition-all duration-300 cursor-pointer"
             >
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -343,9 +297,9 @@
             <div id="step-card-1" class="step-animate-in bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-white space-y-6">
                 <div>
                     <h3 class="text-lg font-bold text-navy-900">Hoe voelde ik me vandaag?</h3>
-                    <p class="text-xs text-slate-500 mt-1">Tik op het gezichtje dat het beste past bij jouw dag</p>
+                    <p class="text-xs text-slate-500 mt-1">Kies 1, 2 of 3 gevoelens die passen bij vandaag</p>
                 </div>
-                <div id="emotions-grid" class="grid grid-cols-5 gap-2 sm:gap-3 py-2"></div>
+                <div id="emotions-grid" class="space-y-4"></div>
                 <div id="step-1-next-wrap" class="hidden pt-1">
                     <button
                         type="button"
@@ -492,11 +446,18 @@
                         class="px-3.5 py-2.5 rounded-2xl bg-white border border-slate-100 shadow-card text-xs font-semibold text-navy-800 focus:outline-none focus:ring-2 focus:ring-brand-rose/20"
                     >
                         <option value="">Alle gevoelens</option>
-                        <option value="blij">Blij / Dankbaar</option>
-                        <option value="rustig">Rustig / Tevreden</option>
-                        <option value="neutraal">Neutraal / Gewoon</option>
+                        <option value="blij">Blij</option>
+                        <option value="dankbaar">Dankbaar</option>
+                        <option value="rustig">Rustig</option>
+                        <option value="trots">Trots</option>
                         <option value="moe">Moe / Leeg</option>
+                        <option value="verdrietig">Verdrietig</option>
+                        <option value="onzeker">Onzeker</option>
+                        <option value="alleen">Alleen</option>
                         <option value="gespannen">Gespannen</option>
+                        <option value="overspoeld">Overspoeld</option>
+                        <option value="boos">Boos / Geïrriteerd</option>
+                        <option value="onrustig">Onrustig</option>
                     </select>
                 </div>
                 <div id="timeline-container" class="space-y-3"></div>
@@ -621,10 +582,10 @@
     <!-- MODAL: INSTELLINGEN -->
     <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-navy-900/40 backdrop-blur-sm">
         <div class="animate-modal bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border border-slate-100 max-h-[85vh] flex flex-col">
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center justify-between mb-3">
                 <div>
-                    <h3 class="text-lg font-extrabold text-navy-900">Activiteiten beheren</h3>
-                    <p class="text-xs text-slate-500">Voeg opties toe, bewerk of verwijder</p>
+                    <h3 class="text-lg font-extrabold text-navy-900">Instellingen</h3>
+                    <p class="text-xs text-slate-500">Beheer je activiteiten en gevoelens</p>
                 </div>
                 <button type="button" onclick="closeSettingsModal()" aria-label="Sluiten" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 transition-all cursor-pointer">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -633,27 +594,61 @@
                     </svg>
                 </button>
             </div>
-            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 mb-4 space-y-2.5">
-                <input type="text" id="new-activity-name" oninput="onNewActivityInput()" placeholder="Nieuwe activiteit, bijv. Lezen of Sporten..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue">
-                <div class="flex items-center gap-2">
-                    <select id="new-activity-value" onchange="onNewActivityInput()" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy-800 focus:outline-none focus:ring-2 focus:ring-brand-blue/20">
-                        <option value="zelfzorg">Waarde: Zelfzorg</option>
-                        <option value="verbinding">Waarde: Verbinding</option>
-                        <option value="bijdrage">Waarde: Bijdrage / Werk</option>
-                        <option value="groei">Waarde: Groei</option>
-                        <option value="plezier">Waarde: Plezier / Rust</option>
-                    </select>
-                    <button type="button" onclick="addCustomActivity()" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">Toevoegen</button>
-                </div>
-                <div class="pt-1 space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-semibold text-slate-500">Icoon kiezen (suggesties eerst)</span>
-                        <span id="new-activity-selected-icon-label" class="text-[10px] font-bold text-brand-blue">Automatisch</span>
-                    </div>
-                    <div id="new-activity-icon-picker"></div>
-                </div>
+
+            <!-- Tabs: Activiteiten / Gevoelens -->
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-slate-100 mb-4 text-xs font-bold">
+                <button id="settings-tab-activities" type="button" onclick="switchSettingsTab('activities')" class="py-2 rounded-xl bg-white text-navy-900 shadow-sm transition-all cursor-pointer">Activiteiten</button>
+                <button id="settings-tab-emotions" type="button" onclick="switchSettingsTab('emotions')" class="py-2 rounded-xl text-slate-500 hover:text-navy-900 transition-all cursor-pointer">Gevoelens</button>
             </div>
-            <div id="settings-activities-list" class="space-y-2 overflow-y-auto flex-1 pr-1"></div>
+
+            <!-- PANEEL 1: ACTIVITEITEN -->
+            <div id="settings-panel-activities" class="flex-1 flex flex-col min-h-0">
+                <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 mb-4 space-y-2.5">
+                    <input type="text" id="new-activity-name" oninput="onNewActivityInput()" placeholder="Nieuwe activiteit, bijv. Lezen of Sporten..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue">
+                    <div class="flex items-center gap-2">
+                        <select id="new-activity-value" onchange="onNewActivityInput()" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy-800 focus:outline-none focus:ring-2 focus:ring-brand-blue/20">
+                            <option value="zelfzorg">Waarde: Zelfzorg</option>
+                            <option value="verbinding">Waarde: Verbinding</option>
+                            <option value="bijdrage">Waarde: Bijdrage / Werk</option>
+                            <option value="groei">Waarde: Groei</option>
+                            <option value="plezier">Waarde: Plezier / Rust</option>
+                        </select>
+                        <button type="button" onclick="addCustomActivity()" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">Toevoegen</button>
+                    </div>
+                    <div class="pt-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-slate-500">Icoon kiezen (suggesties eerst)</span>
+                            <span id="new-activity-selected-icon-label" class="text-[10px] font-bold text-brand-blue">Automatisch</span>
+                        </div>
+                        <div id="new-activity-icon-picker"></div>
+                    </div>
+                </div>
+                <div id="settings-activities-list" class="space-y-2 overflow-y-auto flex-1 pr-1"></div>
+            </div>
+
+            <!-- PANEEL 2: GEVOELENS -->
+            <div id="settings-panel-emotions" class="hidden flex-1 flex flex-col min-h-0">
+                <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 mb-4 space-y-2.5">
+                    <input type="text" id="new-emotion-name" placeholder="Nieuw gevoel, bijv. Opgelucht of Trots..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-navy-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue">
+                    <div class="flex items-center gap-2">
+                        <select id="new-emotion-group" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-navy-800 focus:outline-none focus:ring-2 focus:ring-brand-blue/20">
+                            <option value="licht">Groep: Licht & ruimte</option>
+                            <option value="zwaar">Groep: Zwaar & kwetsbaar</option>
+                            <option value="spanning">Groep: Spanning & onrust</option>
+                        </select>
+                        <button type="button" onclick="addCustomEmotion()" class="px-4 py-2 rounded-xl bg-brand-blue hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">Toevoegen</button>
+                    </div>
+                    <div class="pt-1 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-semibold text-slate-500">Icoon kiezen</span>
+                            <span id="new-emotion-selected-icon-label" class="text-[10px] font-bold text-brand-blue">Standaard</span>
+                        </div>
+                        <div id="new-emotion-icon-picker"></div>
+                    </div>
+                </div>
+                <div id="settings-emotions-list" class="space-y-2 overflow-y-auto flex-1 pr-1"></div>
+            </div>
+
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                 <button type="button" onclick="resetSecretCode()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-500 transition-colors cursor-pointer">Code opnieuw instellen</button>
                 <button type="button" onclick="closeSettingsModal()" class="px-6 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-navy-800 font-semibold text-sm transition-all cursor-pointer">Klaar</button>
@@ -703,6 +698,14 @@
             faceNeutral: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="15" x2="16" y2="15"></line><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>`,
             faceTired: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 16s-1.5-2-4-2-4 2-4 2"></path><line x1="8" y1="9" x2="10" y2="9"></line><line x1="14" y1="9" x2="16" y2="9"></line></svg>`,
             faceStressed: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m8 16 1.3-1.2 1.4 1.2 1.3-1.2 1.3 1.2 1.4-1.2 1.3 1.2"></path><path d="m8 8 2 2"></path><path d="m16 8-2 2"></path></svg>`,
+            faceSad: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 16s-1.5-2-4-2-4 2-4 2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line><path d="M9 12.5v1.5"></path></svg>`,
+            faceAngry: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M16 16s-1.5-2-4-2-4 2-4 2"></path><path d="M7.5 8 10 9"></path><path d="m16.5 8-2.5 1"></path><circle cx="9" cy="11" r=".5" fill="currentColor"></circle><circle cx="15" cy="11" r=".5" fill="currentColor"></circle></svg>`,
+            faceUnsure: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9 16c1.5-.8 4.5-1.4 6-1"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>`,
+            faceSleepy: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 10c.5.7 1.5.7 2 0"></path><path d="M14 10c.5.7 1.5.7 2 0"></path><circle cx="12" cy="15.5" r="1.5"></circle></svg>`,
+            faceSurprised: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line><circle cx="12" cy="15" r="2"></circle></svg>`,
+            faceWink: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><path d="M14 9.5c.5-.8 1.5-.8 2 0"></path></svg>`,
+            faceLove: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5"></path><path d="M8.5 9.5 7.7 8.7a1 1 0 0 1 1.4-1.4l.4.4.4-.4a1 1 0 0 1 1.4 1.4l-.8.8Z" fill="currentColor"></path><path d="M15.5 9.5 14.7 8.7a1 1 0 0 1 1.4-1.4l.4.4.4-.4a1 1 0 0 1 1.4 1.4l-.8.8Z" fill="currentColor"></path></svg>`,
+            faceProud: `<svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 15s1.5 1.8 4 1.8 4-1.8 4-1.8"></path><rect x="6.5" y="8" width="4.5" height="3" rx="1"></rect><rect x="13" y="8" width="4.5" height="3" rx="1"></rect><line x1="11" y1="9.5" x2="13" y2="9.5"></line></svg>`,
             heart: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>`,
             shield: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
             users: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
@@ -725,28 +728,58 @@
             film: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18"></path><path d="M3 7.5h4"></path><path d="M3 12h18"></path><path d="M3 16.5h4"></path><path d="M17 3v18"></path><path d="M17 7.5h4"></path><path d="M17 16.5h4"></path></svg>`
         };
 
-        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwbwujFM5LSYyPXWukYnqP5VhMIKdqi3c38JSSwjqOPjOv17Fi7gqlm2FLiVaYpjJ47og/exec';
+        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwv8rG6T2k5v5B425n0bK4eH1iT5E1p_n8vY5T5n4M4V6/exec';
         const STORAGE_KEY = 'yljapp_entries_v1';
         const ACTIVITIES_STORAGE_KEY = 'yljapp_activities_v1';
-        const ACTIVITIES_PRESET_KEY = 'yljapp_activities_preset_v2';
+        const ACTIVITIES_PRESET_KEY = 'yljapp_activities_preset_v1';
+        const EMOTIONS_STORAGE_KEY = 'yljapp_emotions_v1';
         const WEIGHTS_STORAGE_KEY = 'yljapp_weights_v1';
-        const DARK_MODE_KEY = 'yljapp_dark_mode_v1';
         const SECRET_CODE_KEY = 'yljapp_secret_code_v1';
-
-        const EMOTIONS = [
-            { id: 'blij', label: 'Blij / Dankbaar', icon: 'faceGreat', color: '#F59E0B', bg: 'bg-amber-50', text: 'text-amber-600', border: 'border-amber-300', ring: 'ring-amber-400/30' },
-            { id: 'rustig', label: 'Rustig / Tevreden', icon: 'faceGood', color: '#10B981', bg: 'bg-emerald-50', text: 'text-emerald-600', border: 'border-emerald-300', ring: 'ring-emerald-400/30' },
-            { id: 'neutraal', label: 'Neutraal / Gewoon', icon: 'faceNeutral', color: '#0EA5E9', bg: 'bg-sky-50', text: 'text-sky-600', border: 'border-sky-300', ring: 'ring-sky-400/30' },
-            { id: 'moe', label: 'Moe / Leeg', icon: 'faceTired', color: '#8B5CF6', bg: 'bg-violet-50', text: 'text-violet-600', border: 'border-violet-300', ring: 'ring-violet-400/30' },
-            { id: 'gespannen', label: 'Gespannen / Overprikkeld', icon: 'faceStressed', color: '#F43F5E', bg: 'bg-rose-50', text: 'text-rose-600', border: 'border-rose-300', ring: 'ring-rose-400/30' }
+        const EMOTION_ICON_KEYS = [
+            'faceGreat', 'faceGood', 'faceWink', 'faceLove', 'faceProud',
+            'faceNeutral', 'faceUnsure', 'faceTired', 'faceSleepy',
+            'faceSad', 'faceStressed', 'faceAngry', 'faceSurprised',
+            'heart', 'sparkles', 'moon', 'shield', 'sprout'
         ];
+
+        const EMOTION_GROUPS = [
+            { id: 'licht', title: 'Licht & ruimte', dot: 'bg-emerald-400' },
+            { id: 'zwaar', title: 'Zwaar & kwetsbaar', dot: 'bg-violet-400' },
+            { id: 'spanning', title: 'Spanning & onrust', dot: 'bg-rose-400' }
+        ];
+
+        const EMOTION_GROUP_STYLES = {
+            licht: { color: '#10B981', bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-300', ring: 'ring-emerald-400/30', activeBg: 'bg-emerald-500' },
+            zwaar: { color: '#8B5CF6', bg: 'bg-violet-50', text: 'text-violet-700', border: 'border-violet-300', ring: 'ring-violet-400/30', activeBg: 'bg-violet-500' },
+            spanning: { color: '#F43F5E', bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-300', ring: 'ring-rose-400/30', activeBg: 'bg-rose-500' }
+        };
+
+        const DEFAULT_EMOTIONS = [
+            // Groep 1: Licht & ruimte
+            { id: 'blij', group: 'licht', label: 'Blij', icon: 'faceGreat', color: '#F59E0B', bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-300', ring: 'ring-amber-400/30', activeBg: 'bg-amber-500' },
+            { id: 'dankbaar', group: 'licht', label: 'Dankbaar', icon: 'heart', color: '#EC4899', bg: 'bg-pink-50', text: 'text-pink-700', border: 'border-pink-300', ring: 'ring-pink-400/30', activeBg: 'bg-pink-500' },
+            { id: 'rustig', group: 'licht', label: 'Rustig', icon: 'faceGood', color: '#10B981', bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-300', ring: 'ring-emerald-400/30', activeBg: 'bg-emerald-500' },
+            { id: 'trots', group: 'licht', label: 'Trots', icon: 'sparkles', color: '#0EA5E9', bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-300', ring: 'ring-sky-400/30', activeBg: 'bg-sky-500' },
+            // Groep 2: Zwaar & kwetsbaar
+            { id: 'moe', group: 'zwaar', label: 'Moe / Leeg', icon: 'faceTired', color: '#8B5CF6', bg: 'bg-violet-50', text: 'text-violet-700', border: 'border-violet-300', ring: 'ring-violet-400/30', activeBg: 'bg-violet-500' },
+            { id: 'verdrietig', group: 'zwaar', label: 'Verdrietig', icon: 'faceNeutral', color: '#6366F1', bg: 'bg-indigo-50', text: 'text-indigo-700', border: 'border-indigo-300', ring: 'ring-indigo-400/30', activeBg: 'bg-indigo-500' },
+            { id: 'onzeker', group: 'zwaar', label: 'Onzeker', icon: 'faceNeutral', color: '#64748B', bg: 'bg-slate-100', text: 'text-slate-700', border: 'border-slate-300', ring: 'ring-slate-400/30', activeBg: 'bg-slate-600' },
+            { id: 'alleen', group: 'zwaar', label: 'Alleen', icon: 'moon', color: '#7C3AED', bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-300', ring: 'ring-purple-400/30', activeBg: 'bg-purple-500' },
+            // Groep 3: Spanning & onrust
+            { id: 'gespannen', group: 'spanning', label: 'Gespannen', icon: 'faceStressed', color: '#F43F5E', bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-300', ring: 'ring-rose-400/30', activeBg: 'bg-rose-500' },
+            { id: 'overspoeld', group: 'spanning', label: 'Overspoeld', icon: 'faceStressed', color: '#E11D48', bg: 'bg-rose-50', text: 'text-rose-700', border: 'border-rose-300', ring: 'ring-rose-400/30', activeBg: 'bg-rose-600' },
+            { id: 'boos', group: 'spanning', label: 'Boos / Geïrriteerd', icon: 'faceStressed', color: '#EA580C', bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-300', ring: 'ring-orange-400/30', activeBg: 'bg-orange-500' },
+            { id: 'onrustig', group: 'spanning', label: 'Onrustig', icon: 'faceNeutral', color: '#D97706', bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-300', ring: 'ring-amber-400/30', activeBg: 'bg-amber-500' }
+        ];
+
+        let EMOTIONS = [...DEFAULT_EMOTIONS];
 
         const VALUES = [
             { id: 'zelfzorg', label: 'Zelfzorg', icon: 'shield', color: '#10B981', bg: 'bg-emerald-50', text: 'text-emerald-700' },
             { id: 'verbinding', label: 'Verbinding', icon: 'users', color: '#EC4899', bg: 'bg-pink-50', text: 'text-pink-700' },
-            { id: 'bijdrage', label: 'Bijdrage / Werk', icon: 'briefcase', color: '#2563EB', bg: 'bg-blue-50', text: 'text-blue-700' },
-            { id: 'groei', label: 'Groei', icon: 'trendingUp', color: '#8B5CF6', bg: 'bg-violet-50', text: 'text-violet-700' },
-            { id: 'plezier', label: 'Plezier / Rust', icon: 'sparkles', color: '#F97316', bg: 'bg-orange-50', text: 'text-orange-700' }
+            { id: 'bijdrage', label: 'Bijdrage / Werk', icon: 'briefcase', color: '#F97316', bg: 'bg-orange-50', text: 'text-orange-700' },
+            { id: 'groei', label: 'Groei', icon: 'trendingUp', color: '#0EA5E9', bg: 'bg-sky-50', text: 'text-sky-700' },
+            { id: 'plezier', label: 'Plezier / Rust', icon: 'sparkles', color: '#8B5CF6', bg: 'bg-violet-50', text: 'text-violet-700' }
         ];
 
         const ACTIVITIES = [
@@ -764,10 +797,18 @@
 
         const INSIGHTS_BY_EMOTION = {
             blij: ['Wat fijn dat je dit lichtpuntje hebt opgemerkt. Je hoeft het niet vast te houden om het waardevol te laten zijn.', 'Een mooie dag mag er precies zo zijn als hij is.'],
+            dankbaar: ['Stilstaan bij waar je dankbaar voor bent geeft lucht en zachtheid aan de dag.'],
             rustig: ['Rust is geen stilstand; het is de ruimte waarin je weer kunt ademen.', 'Fijn dat er vandaag wat meer kalmte was.'],
+            trots: ['Mooi dat je dit bij jezelf opmerkt. Kleine overwinningen verdienen ook erkenning.'],
             neutraal: ['Een gewone dag is ook een geslaagde dag. Niet alles hoeft groots of bijzonder te zijn.', 'Even inchecken op een neutrale dag helpt je om subtiele signalen te blijven horen.'],
             moe: ['Vermoeidheid is een signaal, geen falen. Je hoeft vandaag niet alles op te lossen.', 'Zelfs een kleine stap — of juist even niets — is genoeg voor vandaag.'],
-            gespannen: ['Er zat spanning in je dag. Je mag die erkennen zonder er meteen tegen te vechten.', 'Even vertragen en je schouders laten zakken is al een vorm van zorg.']
+            verdrietig: ['Verdriet mag er zijn. Je hoeft het niet weg te duwen; even erkennen is al een vorm van zorg.'],
+            onzeker: ['Onzekerheid hoort bij het mens-zijn. Je hoeft niet alles zeker te weten om mild voor jezelf te zijn.'],
+            alleen: ['Je alleen voelen kan zwaar zijn. Fijn dat je vandaag toch even contact maakte met jezelf.'],
+            gespannen: ['Er zat spanning in je dag. Je mag die erkennen zonder er meteen tegen te vechten.', 'Even vertragen en je schouders laten zakken is al een vorm van zorg.'],
+            overspoeld: ['Als alles tegelijk komt, is één kleine stap — of even op de pauzeknop drukken — al genoeg.'],
+            boos: ['Boosheid of irritatie laat vaak zien dat een grens of behoefte belangrijk voor je is.'],
+            onrustig: ['Er zat onrust in de dag. Even ademhalen en hier blijven zonder oordeel is al een goed begin.']
         };
 
         const VALUE_ADDONS = {
@@ -817,6 +858,8 @@
         let activeDateStr = null;
         let newActivityIcon = null;
         let editingActivityId = null;
+        let newEmotionIcon = 'faceGood';
+        let editingEmotionId = null;
         let gratitudeItems = [''];
         let lastDeleted = null;
         let undoTimer = null;
@@ -889,22 +932,6 @@
             if (loader && !loader.classList.contains('loader-hidden')) {
                 loader.classList.add('loader-hidden');
             }
-        }
-
-        function applyDarkMode(enabled) {
-            document.body.classList.toggle('dark-mode', enabled);
-            const icon = document.getElementById('dark-mode-icon');
-            if (icon) {
-                icon.innerHTML = enabled
-                    ? `<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>`
-                    : `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>`;
-            }
-        }
-
-        function toggleDarkMode() {
-            const next = !document.body.classList.contains('dark-mode');
-            applyDarkMode(next);
-            try { localStorage.setItem(DARK_MODE_KEY, next ? '1' : '0'); } catch (e) {}
         }
 
         function showUndoToast(label, payload) {
@@ -1157,6 +1184,16 @@
                     weights = Array.from(wMap.values()).sort((a, b) => a.date.localeCompare(b.date));
                     saveWeightsToStorage();
                 }
+                if (data.settings && typeof data.settings === 'object') {
+                    if (Array.isArray(data.settings.activities) && data.settings.activities.length > 0) {
+                        activitiesList = data.settings.activities;
+                        try { localStorage.setItem(ACTIVITIES_STORAGE_KEY, JSON.stringify(activitiesList)); } catch (err) {}
+                    }
+                    if (Array.isArray(data.settings.emotions) && data.settings.emotions.length > 0) {
+                        EMOTIONS = data.settings.emotions;
+                        try { localStorage.setItem(EMOTIONS_STORAGE_KEY, JSON.stringify(EMOTIONS)); } catch (err) {}
+                    }
+                }
                 hydrateTodayForm(activeDateStr);
                 updateWeightReminder();
                 if (!document.getElementById('view-overzicht').classList.contains('hidden')) renderOverzicht();
@@ -1184,6 +1221,27 @@
 
         function saveActivitiesToStorage() {
             try { localStorage.setItem(ACTIVITIES_STORAGE_KEY, JSON.stringify(activitiesList)); } catch (e) {}
+            syncToGoogleSheet({ type: 'settings', key: 'activities', value: activitiesList });
+        }
+
+        function loadEmotions() {
+            try {
+                const raw = localStorage.getItem(EMOTIONS_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        EMOTIONS = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {}
+            EMOTIONS = [...DEFAULT_EMOTIONS];
+            saveEmotionsToStorage();
+        }
+
+        function saveEmotionsToStorage() {
+            try { localStorage.setItem(EMOTIONS_STORAGE_KEY, JSON.stringify(EMOTIONS)); } catch (e) {}
+            syncToGoogleSheet({ type: 'settings', key: 'emotions', value: EMOTIONS });
         }
 
         function loadWeights() {
@@ -1304,11 +1362,30 @@
         function renderEmotions() {
             const grid = document.getElementById('emotions-grid');
             if (!grid) return;
-            grid.innerHTML = EMOTIONS.map(em => {
-                const isSelected = selectedEmotions.has(em.id);
-                return `<button type="button" onclick="selectEmotion('${em.id}')" aria-label="${em.label}" title="${em.label}" class="chip-btn aspect-square w-full rounded-2xl border flex items-center justify-center cursor-pointer transition-all ${
-                    isSelected ? `selected-card ${em.bg} ${em.text} ${em.border} ring-2 ${em.ring}` : 'bg-slate-50/80 text-slate-400 border-slate-200/60 hover:bg-white hover:border-slate-300'
-                }">${ICONS[em.icon]}</button>`;
+            grid.innerHTML = EMOTION_GROUPS.map(group => {
+                const groupItems = EMOTIONS.filter(em => em.group === group.id);
+                return `
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full ${group.dot}"></span>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${group.title}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${groupItems.map(em => {
+                                const isSelected = selectedEmotions.has(em.id);
+                                const rawIcon = ICONS[em.icon] || ICONS.sparkles;
+                                const smallIcon = rawIcon.replace(/w-8 h-8/g, 'w-4 h-4').replace(/w-5 h-5/g, 'w-4 h-4');
+                                return `<button type="button" onclick="selectEmotion('${em.id}')" aria-pressed="${isSelected}" class="chip-btn inline-flex items-center gap-2 pl-2 pr-3.5 py-2 rounded-2xl border text-xs font-semibold cursor-pointer ${
+                                    isSelected
+                                        ? `${em.activeBg} text-white border-transparent shadow-sm scale-[1.02]`
+                                        : 'bg-white text-slate-700 border-slate-200/70 hover:border-slate-300 shadow-card'
+                                }"><span class="w-7 h-7 rounded-xl inline-flex items-center justify-center shrink-0 ${
+                                    isSelected ? 'bg-white/20 text-white' : `${em.bg} ${em.text}`
+                                }">${smallIcon}</span><span>${em.label}</span></button>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
             }).join('');
             const nextWrap = document.getElementById('step-1-next-wrap');
             if (nextWrap) nextWrap.classList.toggle('hidden', selectedEmotions.size === 0);
@@ -1334,17 +1411,24 @@
             if (!preview) return;
             const list = Array.from(selectedEmotions).map(id => EMOTIONS.find(e => e.id === id)).filter(Boolean);
             preview.innerHTML = list.length === 0 ? '<span>Nog geen gevoel gekozen</span>'
-                : list.map(em => `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl ${em.bg} ${em.text}" title="${em.label}">${ICONS[em.icon].replace('w-8 h-8', 'w-4 h-4')}</span>`).join('') + `<span class="text-slate-500">${list.map(e => e.label).join(' & ')}</span>`;
+                : `<div class="flex flex-wrap gap-1.5">${list.map(em => {
+                    const smallIcon = (ICONS[em.icon] || ICONS.sparkles).replace(/w-8 h-8/g, 'w-3.5 h-3.5').replace(/w-5 h-5/g, 'w-3.5 h-3.5').replace(/w-4 h-4/g, 'w-3.5 h-3.5');
+                    return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-bold ${em.bg} ${em.text}">${smallIcon}<span>${em.label}</span></span>`;
+                }).join('')}</div>`;
         }
 
         function renderSecondEmotionsGrid() {
             const grid = document.getElementById('second-emotions-grid');
             if (!grid) return;
+            grid.className = 'flex flex-wrap gap-1.5';
             grid.innerHTML = EMOTIONS.map(em => {
                 const isSelected = selectedEmotions.has(em.id);
-                return `<button type="button" onclick="toggleAdditionalEmotion('${em.id}')" aria-label="${em.label}" title="${em.label}" class="chip-btn aspect-square w-full rounded-xl border flex items-center justify-center cursor-pointer transition-all ${
-                    isSelected ? `selected-card ${em.bg} ${em.text} ${em.border} ring-2 ${em.ring}` : 'bg-white text-slate-400 border-slate-200/60 hover:border-slate-300'
-                }">${ICONS[em.icon].replace('w-8 h-8', 'w-6 h-6')}</button>`;
+                const smallIcon = (ICONS[em.icon] || ICONS.sparkles).replace(/w-8 h-8/g, 'w-3.5 h-3.5').replace(/w-5 h-5/g, 'w-3.5 h-3.5').replace(/w-4 h-4/g, 'w-3.5 h-3.5');
+                return `<button type="button" onclick="toggleAdditionalEmotion('${em.id}')" class="chip-btn inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1.5 rounded-xl border text-[11px] font-bold cursor-pointer transition-all ${
+                    isSelected
+                        ? `${em.activeBg} text-white border-transparent shadow-sm`
+                        : 'bg-white text-slate-600 border-slate-200/70 hover:border-slate-300'
+                }"><span class="w-5 h-5 rounded-lg inline-flex items-center justify-center shrink-0 ${isSelected ? 'bg-white/20 text-white' : `${em.bg} ${em.text}`}">${smallIcon}</span><span>${em.label}</span></button>`;
             }).join('');
         }
 
@@ -1394,9 +1478,12 @@
         }
 
         function selectEmotion(id) {
-            selectedEmotions = new Set([id]);
+            if (selectedEmotions.has(id)) {
+                selectedEmotions.delete(id);
+            } else {
+                selectedEmotions.add(id);
+            }
             renderEmotions();
-            setTimeout(() => goToStep(2), 180);
         }
 
         function toggleActivity(id) {
@@ -1415,89 +1502,158 @@
         }
 
         function openSettingsModal() {
-            editingActivityId = null; newActivityIcon = null;
-            renderNewActivityIconPicker(); renderSettingsActivitiesList();
+            editingActivityId = null;
+            editingEmotionId = null;
+            newActivityIcon = null;
+            newEmotionIcon = 'faceGood';
+            switchSettingsTab('activities');
+            renderNewActivityIconPicker();
+            renderSettingsActivitiesList();
+            renderNewEmotionIconPicker();
+            renderSettingsEmotionsList();
             const modal = document.getElementById('settings-modal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
         }
 
         function closeSettingsModal() {
             editingActivityId = null;
+            editingEmotionId = null;
             const modal = document.getElementById('settings-modal');
             modal.classList.add('hidden'); modal.classList.remove('flex');
         }
 
-        function onNewActivityInput() { renderNewActivityIconPicker(); }
-        function selectNewActivityIcon(iconKey) { newActivityIcon = iconKey; renderNewActivityIconPicker(); }
+        function switchSettingsTab(tab) {
+            const btnAct = document.getElementById('settings-tab-activities');
+            const btnEm = document.getElementById('settings-tab-emotions');
+            const panelAct = document.getElementById('settings-panel-activities');
+            const panelEm = document.getElementById('settings-panel-emotions');
+            const activeCls = 'py-2 rounded-xl bg-white text-navy-900 shadow-sm transition-all cursor-pointer';
+            const inactiveCls = 'py-2 rounded-xl text-slate-500 hover:text-navy-900 transition-all cursor-pointer';
+            if (tab === 'emotions') {
+                if (btnAct) btnAct.className = inactiveCls;
+                if (btnEm) btnEm.className = activeCls;
+                panelAct?.classList.add('hidden');
+                panelEm?.classList.remove('hidden');
+                renderNewEmotionIconPicker();
+                renderSettingsEmotionsList();
+            } else {
+                if (btnAct) btnAct.className = activeCls;
+                if (btnEm) btnEm.className = inactiveCls;
+                panelEm?.classList.add('hidden');
+                panelAct?.classList.remove('hidden');
+            }
+        }
 
-        function renderNewActivityIconPicker() {
-            const picker = document.getElementById('new-activity-icon-picker');
-            const labelEl = document.getElementById('new-activity-selected-icon-label');
-            const nameVal = document.getElementById('new-activity-name')?.value || '';
-            const valId = document.getElementById('new-activity-value')?.value || 'zelfzorg';
+        function selectNewEmotionIcon(iconKey) {
+            newEmotionIcon = iconKey;
+            renderNewEmotionIconPicker();
+        }
+
+        function renderNewEmotionIconPicker() {
+            const picker = document.getElementById('new-emotion-icon-picker');
+            const labelEl = document.getElementById('new-emotion-selected-icon-label');
             if (!picker) return;
-            const suggested = getSuggestedIconKeys(nameVal, valId, newActivityIcon);
-            const activeIcon = newActivityIcon || suggested[0] || 'sparkles';
-            if (labelEl) labelEl.textContent = newActivityIcon ? `Gekozen: ${activeIcon}` : `Suggestie: ${activeIcon}`;
-            picker.innerHTML = renderIconPickerHtml(activeIcon, suggested, (k) => `selectNewActivityIcon('${k}')`);
+            if (labelEl) labelEl.textContent = `Gekozen: ${newEmotionIcon}`;
+            picker.innerHTML = `<div class="flex flex-wrap gap-1.5">${EMOTION_ICON_KEYS.map(key => {
+                const active = key === newEmotionIcon;
+                const small = (ICONS[key] || ICONS.sparkles).replace(/w-8 h-8/g, 'w-4 h-4').replace(/w-5 h-5/g, 'w-4 h-4');
+                return `<button type="button" onclick="selectNewEmotionIcon('${key}')" title="${key}" class="w-8 h-8 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
+                    active ? 'bg-brand-blue text-white border-brand-blue shadow-sm scale-105' : 'bg-white text-slate-500 border-slate-200/80 hover:border-slate-300'
+                }">${small}</button>`;
+            }).join('')}</div>`;
         }
 
-        function toggleEditActivity(id) {
-            editingActivityId = editingActivityId === id ? null : id;
-            renderSettingsActivitiesList();
+        function toggleEditEmotion(id) {
+            editingEmotionId = editingEmotionId === id ? null : id;
+            renderSettingsEmotionsList();
         }
 
-        function updateActivityValue(id, newValueId) {
-            const act = activitiesList.find(a => a.id === id);
-            if (!act) return;
-            const current = Array.isArray(act.values) ? [...act.values] : [];
-            const idx = current.indexOf(newValueId);
-            if (idx >= 0) current.splice(idx, 1); else current.push(newValueId);
-            act.values = current;
-            saveActivitiesToStorage(); renderActivities(); renderSettingsActivitiesList();
+        function updateEmotionGroup(id, newGroup) {
+            const em = EMOTIONS.find(e => e.id === id);
+            if (!em) return;
+            const style = EMOTION_GROUP_STYLES[newGroup] || EMOTION_GROUP_STYLES.licht;
+            em.group = newGroup;
+            Object.assign(em, style);
+            saveEmotionsToStorage();
+            renderEmotions();
+            renderSettingsEmotionsList();
         }
 
-        function updateActivityIcon(id, iconKey) {
-            const act = activitiesList.find(a => a.id === id);
-            if (!act) return;
-            act.icon = iconKey;
-            saveActivitiesToStorage(); renderActivities(); renderSettingsActivitiesList();
+        function updateEmotionIcon(id, iconKey) {
+            const em = EMOTIONS.find(e => e.id === id);
+            if (!em) return;
+            em.icon = iconKey;
+            saveEmotionsToStorage();
+            renderEmotions();
+            renderSettingsEmotionsList();
         }
 
-        function renderSettingsActivitiesList() {
-            const listEl = document.getElementById('settings-activities-list');
+        function addCustomEmotion() {
+            const nameInput = document.getElementById('new-emotion-name');
+            const groupSelect = document.getElementById('new-emotion-group');
+            const label = (nameInput?.value || '').trim();
+            if (!label) return;
+            const group = groupSelect?.value || 'licht';
+            const style = EMOTION_GROUP_STYLES[group] || EMOTION_GROUP_STYLES.licht;
+            EMOTIONS.push({
+                id: 'em_' + Date.now(),
+                group,
+                label,
+                icon: newEmotionIcon || 'faceGood',
+                ...style
+            });
+            nameInput.value = '';
+            saveEmotionsToStorage();
+            renderEmotions();
+            renderSettingsEmotionsList();
+        }
+
+        function deleteCustomEmotion(id) {
+            if (EMOTIONS.length <= 1) return;
+            EMOTIONS = EMOTIONS.filter(e => e.id !== id);
+            selectedEmotions.delete(id);
+            saveEmotionsToStorage();
+            renderEmotions();
+            renderSettingsEmotionsList();
+        }
+
+        function renderSettingsEmotionsList() {
+            const listEl = document.getElementById('settings-emotions-list');
             if (!listEl) return;
-            listEl.innerHTML = activitiesList.map(act => {
-                const iconKey = ICONS[act.icon] ? act.icon : 'sparkles';
-                const currentValId = (act.values && act.values[0]) || 'zelfzorg';
-                const valLabels = (act.values || []).map(vId => VALUES.find(v => v.id === vId)?.label).filter(Boolean).join(', ');
-                const isEditing = editingActivityId === act.id;
-                const suggestedIcons = getSuggestedIconKeys(act.label, currentValId, iconKey);
+            listEl.innerHTML = EMOTIONS.map(em => {
+                const iconKey = ICONS[em.icon] ? em.icon : 'sparkles';
+                const small = ICONS[iconKey].replace(/w-8 h-8/g, 'w-4 h-4').replace(/w-5 h-5/g, 'w-4 h-4');
+                const groupObj = EMOTION_GROUPS.find(g => g.id === em.group);
+                const isEditing = editingEmotionId === em.id;
                 return `<div class="rounded-2xl bg-slate-50 border border-slate-100 p-3 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-8 h-8 rounded-xl bg-white border border-slate-200/70 text-navy-800 flex items-center justify-center shrink-0">${ICONS[iconKey]}</span>
+                            <span class="w-8 h-8 rounded-xl ${em.bg} ${em.text} flex items-center justify-center shrink-0">${small}</span>
                             <div class="min-w-0">
-                                <p class="text-xs font-bold text-navy-900 truncate">${act.label}</p>
-                                <p class="text-[11px] text-slate-400 truncate">${valLabels || 'Geen waarde'}</p>
+                                <p class="text-xs font-bold text-navy-900 truncate">${em.label}</p>
+                                <p class="text-[11px] text-slate-400 truncate">${groupObj ? groupObj.title : ''}</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="toggleEditActivity('${act.id}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200/80 text-[11px] font-bold text-navy-800 hover:border-brand-blue hover:text-brand-blue transition-all cursor-pointer">${isEditing ? 'Sluiten' : 'Bewerken'}</button>
-                            <button type="button" onclick="deleteCustomActivity('${act.id}')" aria-label="Verwijder ${act.label}" class="w-7 h-7 rounded-xl bg-white border border-slate-200/70 text-slate-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center shrink-0 transition-all cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>
+                            <button type="button" onclick="toggleEditEmotion('${em.id}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200/80 text-[11px] font-bold text-navy-800 hover:border-brand-blue hover:text-brand-blue transition-all cursor-pointer">${isEditing ? 'Sluiten' : 'Bewerken'}</button>
+                            <button type="button" onclick="deleteCustomEmotion('${em.id}')" aria-label="Verwijder ${em.label}" class="w-7 h-7 rounded-xl bg-white border border-slate-200/70 text-slate-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center shrink-0 transition-all cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>
                         </div>
                     </div>
                     ${isEditing ? `<div class="pt-2 border-t border-slate-200/70 space-y-2.5">
                         <div>
-                            <div class="flex items-center justify-between mb-1"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">ACT-categorieën</span><span class="text-[10px] text-slate-400">Meerdere mogelijk</span></div>
-                            <div class="flex flex-wrap gap-1.5">${VALUES.map(v => {
-                                const active = (act.values || []).includes(v.id);
-                                return `<button type="button" onclick="updateActivityValue('${act.id}', '${v.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition-all cursor-pointer ${active ? `${v.bg} ${v.text} border-current shadow-sm` : 'bg-white text-slate-400 border-slate-200/80 hover:border-slate-300 hover:text-navy-800'}"><span>${v.label}</span></button>`;
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Groep</span>
+                            <div class="flex flex-wrap gap-1.5">${EMOTION_GROUPS.map(g => {
+                                const active = em.group === g.id;
+                                return `<button type="button" onclick="updateEmotionGroup('${em.id}', '${g.id}')" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition-all cursor-pointer ${active ? 'bg-brand-blue text-white border-brand-blue shadow-sm' : 'bg-white text-slate-500 border-slate-200/80 hover:border-slate-300'}">${g.title}</button>`;
                             }).join('')}</div>
                         </div>
                         <div>
-                            <div class="flex items-center justify-between mb-1"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Icoon & suggesties</span><span class="text-[10px] text-slate-400">Oranje stip = suggestie</span></div>
-                            ${renderIconPickerHtml(iconKey, suggestedIcons, (k) => `updateActivityIcon('${act.id}', '${k}')`)}
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Icoon</span>
+                            <div class="flex flex-wrap gap-1.5">${EMOTION_ICON_KEYS.map(k => {
+                                const active = k === iconKey;
+                                const kIcon = ICONS[k].replace(/w-8 h-8/g, 'w-4 h-4').replace(/w-5 h-5/g, 'w-4 h-4');
+                                return `<button type="button" onclick="updateEmotionIcon('${em.id}', '${k}')" class="w-8 h-8 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${active ? 'bg-brand-blue text-white border-brand-blue shadow-sm' : 'bg-white text-slate-500 border-slate-200/80 hover:border-slate-300'}">${kIcon}</button>`;
+                            }).join('')}</div>
                         </div>
                     </div>` : ''}
                 </div>`;
@@ -1521,6 +1677,92 @@
             activitiesList = activitiesList.filter(a => a.id !== id);
             selectedActivities.delete(id);
             saveActivitiesToStorage(); renderActivities(); renderSettingsActivitiesList();
+        }
+
+        function onNewActivityInput() {
+            renderNewActivityIconPicker();
+        }
+
+        function selectNewActivityIcon(iconKey) {
+            newActivityIcon = iconKey;
+            renderNewActivityIconPicker();
+        }
+
+        function renderNewActivityIconPicker() {
+            const picker = document.getElementById('new-activity-icon-picker');
+            const labelEl = document.getElementById('new-activity-selected-icon-label');
+            const nameVal = (document.getElementById('new-activity-name')?.value || '').trim();
+            const valId = document.getElementById('new-activity-value')?.value || 'zelfzorg';
+            if (!picker) return;
+            const suggested = getSuggestedIconKeys(nameVal, valId, newActivityIcon);
+            const activeKey = newActivityIcon || suggested[0] || 'sparkles';
+            if (labelEl) labelEl.textContent = newActivityIcon ? `Gekozen: ${newActivityIcon}` : 'Automatisch';
+            picker.innerHTML = renderIconPickerHtml(activeKey, suggested, k => `selectNewActivityIcon('${k}')`);
+        }
+
+        function toggleEditActivity(id) {
+            editingActivityId = editingActivityId === id ? null : id;
+            renderSettingsActivitiesList();
+        }
+
+        function updateActivityValue(id, newValId) {
+            const act = activitiesList.find(a => a.id === id);
+            if (!act) return;
+            act.values = [newValId];
+            saveActivitiesToStorage();
+            renderActivities();
+            renderSettingsActivitiesList();
+        }
+
+        function updateActivityIcon(id, iconKey) {
+            const act = activitiesList.find(a => a.id === id);
+            if (!act) return;
+            act.icon = iconKey;
+            saveActivitiesToStorage();
+            renderActivities();
+            renderSettingsActivitiesList();
+        }
+
+        function renderSettingsActivitiesList() {
+            const listEl = document.getElementById('settings-activities-list');
+            if (!listEl) return;
+            listEl.innerHTML = activitiesList.map(act => {
+                const iconKey = ICONS[act.icon] ? act.icon : 'sparkles';
+                const valId = (act.values || [])[0] || 'zelfzorg';
+                const valObj = VALUES.find(v => v.id === valId);
+                const valBg = valObj ? valObj.bg : 'bg-slate-100';
+                const valText = valObj ? valObj.text : 'text-slate-500';
+                const isEditing = editingActivityId === act.id;
+                const suggested = getSuggestedIconKeys(act.label, valId, iconKey);
+                return `<div class="rounded-2xl bg-slate-50 border border-slate-100 p-3 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-8 h-8 rounded-xl ${valBg} ${valText} flex items-center justify-center shrink-0">${ICONS[iconKey]}</span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-navy-900 truncate">${act.label}</p>
+                                <p class="text-[11px] text-slate-400 truncate">${valObj ? valObj.label : ''}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="toggleEditActivity('${act.id}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200/80 text-[11px] font-bold text-navy-800 hover:border-brand-blue hover:text-brand-blue transition-all cursor-pointer">${isEditing ? 'Sluiten' : 'Bewerken'}</button>
+                            <button type="button" onclick="deleteCustomActivity('${act.id}')" aria-label="Verwijder ${act.label}" class="w-7 h-7 rounded-xl bg-white border border-slate-200/70 text-slate-400 hover:text-red-500 hover:border-red-200 flex items-center justify-center shrink-0 transition-all cursor-pointer"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg></button>
+                        </div>
+                    </div>
+                    ${isEditing ? `<div class="pt-2 border-t border-slate-200/70 space-y-2.5">
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Waarde</span>
+                            <div class="flex flex-wrap gap-1.5">${VALUES.map(v => {
+                                const active = valId === v.id;
+                                return `<button type="button" onclick="updateActivityValue('${act.id}', '${v.id}')" class="px-2.5 py-1.5 rounded-xl border text-[11px] font-bold transition-all cursor-pointer ${active ? 'bg-brand-blue text-white border-brand-blue shadow-sm' : 'bg-white text-slate-500 border-slate-200/80 hover:border-slate-300'}">${v.label}</button>`;
+                            }).join('')}</div>
+                        </div>
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Icoon</span>
+                            ${renderIconPickerHtml(iconKey, suggested, k => `updateActivityIcon('${act.id}', '${k}')`)}
+                        </div>
+                    </div>` : ''}
+                </div>`;
+            }).join('');
         }
 
         function goToStep(step) {
@@ -1759,7 +2001,7 @@
         }
 
         window.onload = function() {
-            try { if (localStorage.getItem(DARK_MODE_KEY) === '1') applyDarkMode(true); } catch (e) {}
+            loadEmotions();
             loadActivities();
             loadEntries();
             loadWeights();
